@@ -110,6 +110,12 @@ El símbolo ! indica un argumento obligatorio. Los valores tras = proceden de se
 - [NeuVirtualList](#virtual-list) · 20
 - [NeuSectionList](#section-list) · 20
 - [NeuDataView](#data-view) · 21
+- [NeuMenu](#menu) · 22
+- [NeuContextMenu](#context-menu) · 22
+- [NeuPopover](#popover) · 22
+- [NeuSelect](#select) · 23
+- [NeuTreeSelect](#tree-select) · 23
+- [NeuCascadeSelect](#cascade-select) · 23
 
 ## badge
 
@@ -643,7 +649,7 @@ Escena 10 · [neu-textarea](https://github.com/PedroMorenoTrujillo/neural-native
 Escena 10 · [neu-password](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/password/password.ts) · [NeuPassword](src/password.tsx) · referencia `33e8f38`
 
 - Angular `model value = ''` · `input label<string> = !` · `input disabled = false` · `input readonly = false` · `input invalid = false` · `input touched = false` · `input hint = ''` · `input required = false` · `input requiredLabel = 'Required'` · `input error = ''` · `output touch<void>` · `model revealed = false` · `input showLabel = 'Show password'` · `input hideLabel = 'Hide password'`
-- React `revealed: boolean` · `defaultRevealed: boolean` · `onRevealedChange: ((v: boolean) => void)` · `showLabel: string` · `hideLabel: string` · `label: string = !` · `value: string` · `defaultValue: string` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string` · `error: string` · `hint: string`
+- React `revealed: boolean` · `defaultRevealed: boolean` · `onRevealedChange: ((v: boolean) => void)` · `showLabel: string` · `hideLabel: string` · `label: string = !` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string = 'Required'` · `error: string` · `hint: string = ''`
 - Modelos y salidas `value → defaultValue, onValueChange` · `revealed → defaultRevealed, onRevealedChange` · `touch → onTouch`
 - CSS `--neu-border → border (#a5afbf)` · `--neu-control-radius → radius * 5 / 6 (10px)` · `--neu-danger-ink → neuTonePalette(t, "danger").ink (#b3261e)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-surface → surface (#ffffff)` · `--neu-text → text (#172033)`
 - Lecturas React — · módulos `control` · `icon-button` · `text-field`
@@ -660,7 +666,7 @@ Escena 10 · [neu-password](https://github.com/PedroMorenoTrujillo/neural-native
 Escena 11 · [neu-input-mask](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/input-mask/input-mask.ts) · [NeuInputMask](src/input-mask.tsx) · referencia `33e8f38`
 
 - Angular `model value = ''` · `input label<string> = !` · `input disabled = false` · `input readonly = false` · `input invalid = false` · `input touched = false` · `input hint = ''` · `input required = false` · `input requiredLabel = 'Required'` · `input error = ''` · `output touch<void>` · `input mask<string> = !` · `input keyboardType<'default' &#124; 'numeric' &#124; 'phone-pad'> = 'default'`
-- React `mask: string = !` · `keyboardType: "default" &#124; "numeric" &#124; "phone-pad"` · `label: string = !` · `value: string` · `defaultValue: string` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string` · `error: string` · `hint: string`
+- React `mask: string = !` · `keyboardType: "default" &#124; "numeric" &#124; "phone-pad"` · `label: string = !` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string = 'Required'` · `error: string` · `hint: string = ''`
 - Modelos y salidas `value → defaultValue, onValueChange` · `touch → onTouch`
 - CSS `--neu-border → border (#a5afbf)` · `--neu-control-radius → radius * 5 / 6 (10px)` · `--neu-danger-ink → neuTonePalette(t, "danger").ink (#b3261e)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-surface → surface (#ffffff)` · `--neu-text → text (#172033)`
 - Lecturas React `muted` · módulos `text-field`
@@ -694,7 +700,7 @@ Escena 11 · [neu-number-input](https://github.com/PedroMorenoTrujillo/neural-na
 Escena 11 · [neu-inline-editor](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/inline-editor/inline-editor.ts) · [NeuInlineEditor](src/inline-editor.tsx) · referencia `33e8f38`
 
 - Angular `model value = ''` · `input label<string> = !` · `input disabled = false` · `input readonly = false` · `input invalid = false` · `input touched = false` · `input hint = ''` · `input required = false` · `input requiredLabel = 'Required'` · `input error = ''` · `output touch<void>` · `model editing = false` · `input placeholder = 'Tap to edit'` · `input saveLabel = 'Save'` · `input cancelLabel = 'Cancel'` · `output saved<string>` · `output cancelled<void>`
-- React `editing: boolean` · `defaultEditing: boolean` · `onEditingChange: ((v: boolean) => void)` · `placeholder: string` · `saveLabel: string` · `cancelLabel: string` · `onSaved: ((v: string) => void)` · `onCancelled: (() => void)` · `label: string = !` · `value: string` · `defaultValue: string` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string` · `error: string` · `hint: string`
+- React `editing: boolean` · `defaultEditing: boolean` · `onEditingChange: ((v: boolean) => void)` · `placeholder: string = ''` · `saveLabel: string` · `cancelLabel: string` · `onSaved: ((v: string) => void)` · `onCancelled: (() => void)` · `label: string = !` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string = 'Required'` · `error: string` · `hint: string = ''`
 - Modelos y salidas `value → defaultValue, onValueChange` · `editing → defaultEditing, onEditingChange` · `touch → onTouch` · `saved → onSaved` · `cancelled → onCancelled`
 - CSS `--neu-border → border (#a5afbf)` · `--neu-control-radius → radius * 5 / 6 (10px)` · `--neu-danger-ink → neuTonePalette(t, "danger").ink (#b3261e)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-surface → surface (#ffffff)` · `--neu-text → text (#172033)`
 - Lecturas React — · módulos `button` · `control` · `styles` · `text-field`
@@ -711,7 +717,7 @@ Escena 11 · [neu-inline-editor](https://github.com/PedroMorenoTrujillo/neural-n
 Escena 12 · [neu-autocomplete](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/autocomplete/autocomplete.ts) · [NeuAutocomplete](src/autocomplete.tsx) · referencia `33e8f38`
 
 - Angular `model value = ''` · `input label<string> = !` · `input disabled = false` · `input readonly = false` · `input invalid = false` · `input touched = false` · `input hint = ''` · `input required = false` · `input requiredLabel = 'Required'` · `input error = ''` · `output touch<void>` · `input options<readonly NeuOption[]> = []` · `input emptyLabel = 'No matches'` · `input minLength = 1`
-- React `options: readonly NeuOption[]` · `emptyLabel: string` · `minLength: number` · `label: string = !` · `value: string` · `defaultValue: string` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string` · `error: string` · `hint: string`
+- React `options: readonly NeuOption[] = []` · `emptyLabel: string = 'No matches'` · `minLength: number = 1` · `label: string = !` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string = 'Required'` · `error: string` · `hint: string = ''`
 - Modelos y salidas `value → defaultValue, onValueChange` · `touch → onTouch`
 - CSS `--neu-accent → accent (#3155d9)` · `--neu-border → border (#a5afbf)` · `--neu-control-radius → radius * 5 / 6 (10px)` · `--neu-danger-ink → neuTonePalette(t, "danger").ink (#b3261e)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-surface → surface (#ffffff)` · `--neu-text → text (#172033)`
 - Lecturas React — · módulos `foundation` · `listbox` · `options` · `text-field`
@@ -881,7 +887,7 @@ Escena 16 · [neu-notification-center](https://github.com/PedroMorenoTrujillo/ne
 Escena 17 · [neu-input-otp](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/input-otp/input-otp.ts) · [NeuInputOtp](src/input-otp.tsx) · referencia `33e8f38`
 
 - Angular `model value = ''` · `input label<string> = !` · `input disabled = false` · `input readonly = false` · `input invalid = false` · `input touched = false` · `input hint = ''` · `input required = false` · `input requiredLabel = 'Required'` · `input error = ''` · `output touch<void>` · `input length = 6` · `output completed<string>`
-- React `length: number` · `onCompleted: ((value: string) => void)` · `label: string = !` · `value: string` · `defaultValue: string` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string` · `error: string` · `hint: string`
+- React `length: number` · `onCompleted: ((value: string) => void)` · `label: string = !` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string = 'Required'` · `error: string` · `hint: string = ''`
 - Modelos y salidas `value → defaultValue, onValueChange` · `touch → onTouch` · `completed → onCompleted`
 - CSS `--neu-accent → accent (#3155d9)` · `--neu-border → border (#a5afbf)` · `--neu-danger → danger (#b3261e)` · `--neu-danger-ink → neuTonePalette(t, "danger").ink (#b3261e)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-surface → surface (#ffffff)` · `--neu-text → text (#172033)` · `--neu-tonal → tonal (#e9edfc)`
 - Lecturas React `border` · `danger` · `surface` · `text` · módulos `control` · `numbers` · `styles` · `text-field`
@@ -1027,4 +1033,112 @@ Escena 21 · [neu-data-view](https://github.com/PedroMorenoTrujillo/neural-nativ
 - Movimiento y gestos Angular — · React `Action` · `Animated.Value` · `Animated.createAnimatedComponent` · `Animated.timing` · `Easing.cubic` · `Easing.out` · `onPress` · `onPressed` · `usePresence`
 - Estados y comprobaciones Filtrado, orden inverso con movimiento, búsqueda, actualización, estados, personalización y lista virtual.
 - Rendimiento Escena 21 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 40.9/60.8 y Angular 38.1/41.7. iOS React 33.2/34.7 y Angular 32.3/33.4. Muestra compartida, sin aislar el componente.
+- Límites Quedan variantes sin medir y dispositivos físicos sin probar.
+
+## menu
+
+Escena 22 · [neu-menu](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/menu/menu.ts) · [NeuMenu](src/menu.tsx) · referencia `33e8f38`
+
+- Superficie compartida de Angular en la rama local `feature/anchored-opacity` (`c2e22e5`). El fundido se aplica al contenedor fijo en esa rama y a la ventana emergente en React.
+- Angular `input label<string> = !` · `input showTrigger = true` · `input closeLabel = 'Dismiss menu'` · `input items<readonly NeuOption[]> = []` · `input disabled = false` · `model open = false` · `output activated<string>`
+- React `showTrigger: boolean = true` · `items: readonly import("./foundation").NeuOption[] = []` · `onActivated: ((id: string) => void)` · `label: string = !` · `open: boolean` · `defaultOpen: boolean = false` · `onOpenChange: ((v: boolean) => void)` · `disabled: boolean = false` · `closeLabel: string = 'Dismiss menu'`
+- Modelos y salidas `open → defaultOpen, onOpenChange` · `activated → onActivated`
+- CSS `--neu-border → border` · `--neu-caption-line → fontSize * 1.125 (18px)` · `--neu-caption-size → fontSize * 0.8125 (13px)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-overlay-radius → radius * 4 / 3 (16px)` · `--neu-row-line → fontSize * 1.3125 (21px)` · `--neu-row-size → fontSize * 0.9375 (15px)` · `--neu-surface → surface (#ffffff)` · `--neu-surface-border → surfaceBorder (#e1e6ed)` · `--neu-surface-radius → radius * 4 / 3 (16px)` · `--neu-text → text (#172033)` · `--neu-tonal → tonal (#e9edfc)`
+- Lecturas React `border` · `radius` · `surface` · módulos `anchored-layout` · `anchored-overlay` · `collapse` · `control` · `foundation` · `icon` · `menu-options` · `styles` · `tree-icons`
+- Dependencias Angular `foundation/anchored-overlay` · `foundation/icons` · `foundation/mobile` · `foundation/native-pressable`
+- Eventos y accesibilidad Angular `contentSizeChange` · `layout` · `press` · `requestClose` · `show` · `accessibilityElementsHidden` · `accessibilityLabel` · `accessibilityRole` · `accessibilityState` · `accessibilityViewIsModal` · `importantForAccessibility` · `keyboardShouldPersistTaps` · `keyboardTop`
+- Eventos y accesibilidad React `accessibilityElementsHidden` · `accessibilityLabel` · `accessibilityRole` · `accessibilityState` · `accessibilityViewIsModal` · `importantForAccessibility` · `keyboardDidHide` · `keyboardDidShow` · `keyboardShouldPersistTaps` · `keyboardWillChangeFrame` · `onActivated` · `onClose` · `onContentSizeChange` · `onLayout` · `onOpenChange` · `onPress` · `onRequestClose` · `onShow`
+- Movimiento y gestos Angular `neuPresence` · React `Action` · `Animated.View` · `onPress` · `usePresence`
+- Estados y comprobaciones Apertura por botón, elemento inactivo, elección, cierre controlado y sin disparador. Se midió el fundido al abrir y cerrar, con reducción de movimiento en Android.
+- Rendimiento Escena 22 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.9/33.5 y Angular 32.9/50.2. iOS React 33.0/33.6 y Angular 33.2/34.6. Muestra compartida, sin aislar el componente.
+- Límites Quedan variantes sin medir y dispositivos físicos sin probar.
+
+## context-menu
+
+Escena 22 · [neu-context-menu](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/context-menu/context-menu.ts) · [NeuContextMenu](src/context-menu.tsx) · referencia `33e8f38`
+
+- Superficie compartida de Angular en la rama local `feature/anchored-opacity` (`c2e22e5`). El fundido se aplica al contenedor fijo en esa rama y a la ventana emergente en React.
+- Angular `input label<string> = !` · `input items<readonly NeuOption[]> = []` · `input hint = 'Long press for actions'` · `input actionsLabel = 'Actions'` · `input closeLabel = 'Dismiss actions'` · `input disabled = false` · `model open = false` · `output activated<string>` · `output pressed<void>`
+- React `hint: string = 'Long press for actions'` · `actionsLabel: string = 'Actions'` · `onPressed: (() => void)` · `children: ReactNode` · `items: readonly import("./foundation").NeuOption[] = []` · `onActivated: ((id: string) => void)` · `label: string = !` · `open: boolean` · `defaultOpen: boolean = false` · `onOpenChange: ((v: boolean) => void)` · `disabled: boolean = false` · `closeLabel: string = 'Dismiss actions'`
+- Modelos y salidas `open → defaultOpen, onOpenChange` · `activated → onActivated` · `pressed → onPressed`
+- CSS `--neu-caption-line → fontSize * 1.125 (18px)` · `--neu-caption-size → fontSize * 0.8125 (13px)` · `--neu-heading-size → fontSize * 1.125 (18px)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-overlay-radius → radius * 4 / 3 (16px)` · `--neu-row-line → fontSize * 1.3125 (21px)` · `--neu-row-size → fontSize * 0.9375 (15px)` · `--neu-surface → surface (#ffffff)` · `--neu-surface-border → surfaceBorder (#e1e6ed)` · `--neu-surface-radius → radius * 4 / 3 (16px)` · `--neu-text → text (#172033)` · `--neu-tonal → tonal (#e9edfc)`
+- Lecturas React `radius` · `surface` · módulos `anchored-layout` · `anchored-overlay` · `collapse` · `control` · `foundation` · `icon-button` · `menu-options` · `styles` · `tree-icons`
+- Dependencias Angular `foundation/anchored-overlay` · `foundation/icons` · `foundation/mobile` · `foundation/native-pressable` · `icon-button/icon-button`
+- Eventos y accesibilidad Angular `contentSizeChange` · `layout` · `longPress` · `press` · `pressed` · `requestClose` · `show` · `accessibilityElementsHidden` · `accessibilityHint` · `accessibilityLabel` · `accessibilityRole` · `accessibilityState` · `accessibilityViewIsModal` · `importantForAccessibility` · `keyboardShouldPersistTaps` · `keyboardTop`
+- Eventos y accesibilidad React `accessibilityElementsHidden` · `accessibilityHint` · `accessibilityLabel` · `accessibilityRole` · `accessibilityViewIsModal` · `importantForAccessibility` · `keyboardDidHide` · `keyboardDidShow` · `keyboardShouldPersistTaps` · `keyboardWillChangeFrame` · `onActivated` · `onClose` · `onContentSizeChange` · `onLayout` · `onLongPress` · `onOpenChange` · `onPress` · `onPressed` · `onRequestClose` · `onShow`
+- Movimiento y gestos Angular `neuPresence` · React `Action` · `Animated.View` · `onPress` · `onPressed` · `usePresence`
+- Estados y comprobaciones Pulsación breve, mantenida y botón de acciones, selección y cierre. En Android se observa un píxel en el borde inferior.
+- Rendimiento Escena 22 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.9/33.5 y Angular 32.9/50.2. iOS React 33.0/33.6 y Angular 33.2/34.6. Muestra compartida, sin aislar el componente.
+- Límites Quedan variantes sin medir y dispositivos físicos sin probar.
+
+## popover
+
+Escena 22 · [neu-popover](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/popover/popover.ts) · [NeuPopover](src/popover.tsx) · referencia `33e8f38`
+
+- Superficie compartida de Angular en la rama local `feature/anchored-opacity` (`c2e22e5`). El fundido se aplica al contenedor fijo en esa rama y a la ventana emergente en React.
+- Angular `input label<string> = !` · `input title = ''` · `input closeLabel = 'Close information'` · `input dismissLabel = 'Dismiss information'` · `input disabled = false` · `model open = false`
+- React `title: string = ''` · `dismissLabel: string = 'Dismiss information'` · `children: ReactNode` · `label: string = !` · `open: boolean` · `defaultOpen: boolean = false` · `onOpenChange: ((v: boolean) => void)` · `disabled: boolean = false` · `closeLabel: string = 'Close information'`
+- Modelos y salidas `open → defaultOpen, onOpenChange`
+- CSS `--neu-heading-size → fontSize * 1.125 (18px)` · `--neu-overlay-radius → radius * 4 / 3 (16px)` · `--neu-surface → surface (#ffffff)` · `--neu-surface-border → surfaceBorder (#e1e6ed)` · `--neu-surface-radius → radius * 4 / 3 (16px)` · `--neu-text → text (#172033)`
+- Lecturas React `radius` · `surface` · módulos `anchored-layout` · `anchored-overlay` · `button` · `collapse` · `control` · `foundation` · `icon-button` · `menu-options` · `styles` · `tree-icons`
+- Dependencias Angular `button/button` · `foundation/anchored-overlay` · `foundation/icons` · `icon-button/icon-button`
+- Eventos y accesibilidad Angular `contentSizeChange` · `layout` · `press` · `pressed` · `requestClose` · `show` · `accessibilityElementsHidden` · `accessibilityLabel` · `accessibilityRole` · `accessibilityViewIsModal` · `importantForAccessibility` · `keyboardShouldPersistTaps` · `keyboardTop`
+- Eventos y accesibilidad React `accessibilityElementsHidden` · `accessibilityLabel` · `accessibilityRole` · `accessibilityViewIsModal` · `importantForAccessibility` · `keyboardDidHide` · `keyboardDidShow` · `keyboardShouldPersistTaps` · `keyboardWillChangeFrame` · `onActivated` · `onClose` · `onContentSizeChange` · `onLayout` · `onOpenChange` · `onPress` · `onPressed` · `onRequestClose` · `onShow`
+- Movimiento y gestos Angular `neuPresence` · React `Action` · `Animated.View` · `onPress` · `onPressed` · `usePresence`
+- Estados y comprobaciones Botón tonal, título y contenido proyectado, cierre por icono y fondo, claro y oscuro.
+- Rendimiento Escena 22 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.9/33.5 y Angular 32.9/50.2. iOS React 33.0/33.6 y Angular 33.2/34.6. Muestra compartida, sin aislar el componente.
+- Límites Quedan variantes sin medir y dispositivos físicos sin probar.
+
+## select
+
+Escena 23 · [neu-select](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/select/select.ts) · [NeuSelect](src/select.tsx) · referencia `33e8f38`
+
+- Superficie compartida de Angular en la rama local `feature/anchored-opacity` (`c2e22e5`). El fundido se aplica al contenedor fijo en esa rama y a la ventana emergente en React.
+- Angular `model value = ''` · `input label<string> = !` · `input disabled = false` · `input readonly = false` · `input invalid = false` · `input touched = false` · `input hint = ''` · `input required = false` · `input requiredLabel = 'Required'` · `input error = ''` · `output touch<void>` · `input options<readonly NeuOption[]> = []` · `input placeholder = 'Choose'` · `input closeLabel = 'Dismiss options'` · `input multiple = false` · `model values<readonly string[]> = []` · `input searchable = false` · `input searchLabel = 'Search options'` · `input searchPlaceholder = 'Type to filter'` · `input emptyLabel = 'No matching options'`
+- React `options: readonly NeuOption[] = []` · `multiple: boolean = false` · `values: readonly string[]` · `defaultValues: readonly string[] = []` · `onValuesChange: ((values: readonly string[]) => void)` · `searchable: boolean = false` · `searchLabel: string = 'Search options'` · `searchPlaceholder: string = 'Type to filter'` · `emptyLabel: string = 'No matching options'` · `itemTemplate: ((ctx: NeuSelectItemContext) => ReactNode)` · `selectedTemplate: ((ctx: NeuSelectSelectedContext) => ReactNode)` · `children: ((ctx: NeuSelectItemContext) => ReactNode)` · `placeholder: string = 'Choose'` · `closeLabel: string = 'Dismiss options'` · `label: string = !` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string = 'Required'` · `error: string` · `hint: string = ''`
+- Modelos y salidas `value → defaultValue, onValueChange` · `values → defaultValues, onValuesChange` · `touch → onTouch`
+- CSS `--neu-accent → accent (#3155d9)` · `--neu-border → border (#a5afbf)` · `--neu-control-radius → radius * 5 / 6 (10px)` · `--neu-danger-ink → neuTonePalette(t, "danger").ink (#b3261e)` · `--neu-font-size → fontSize (16px)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-overlay-radius → radius * 4 / 3 (16px)` · `--neu-surface → surface (#ffffff)` · `--neu-surface-border → surfaceBorder (#e1e6ed)` · `--neu-surface-radius → radius * 4 / 3 (16px)` · `--neu-text → text (#172033)`
+- Lecturas React `fontSize` · `muted` · `radius` · `surface` · módulos `anchored-layout` · `anchored-overlay` · `choice-field` · `collapse` · `control` · `foundation` · `icon` · `listbox` · `options` · `styles` · `text-field` · `tree-icons`
+- Dependencias Angular `foundation/anchored-overlay` · `foundation/icons` · `foundation/index` · `foundation/mobile` · `foundation/native-pressable` · `foundation/native-text-input` · `foundation/native-text-sync` · `listbox/listbox`
+- Eventos y accesibilidad Angular `changeText` · `contentSizeChange` · `layout` · `neuralValueChange` · `press` · `requestClose` · `selected` · `show` · `accessibilityElementsHidden` · `accessibilityHint` · `accessibilityLabel` · `accessibilityRole` · `accessibilityState` · `accessibilityValue` · `accessibilityViewIsModal` · `importantForAccessibility` · `keyboardShouldPersistTaps` · `keyboardTop`
+- Eventos y accesibilidad React `accessibilityElementsHidden` · `accessibilityHint` · `accessibilityLabel` · `accessibilityRole` · `accessibilityState` · `accessibilityValue` · `accessibilityViewIsModal` · `importantForAccessibility` · `keyboardDidHide` · `keyboardDidShow` · `keyboardShouldPersistTaps` · `keyboardWillChangeFrame` · `onChangeText` · `onClose` · `onContentSizeChange` · `onLayout` · `onOpen` · `onPress` · `onRequestClose` · `onSelected` · `onShow` · `onTouch` · `onValuesChange`
+- Movimiento y gestos Angular `neuPresence` · React `Action` · `Animated.View` · `onPress` · `usePresence`
+- Estados y comprobaciones Búsqueda con teclado, tildes, selección simple, múltiple y plantilla, reapertura y solo lectura. El teclado predictivo iOS dio una entrada incompleta en un primer recorrido.
+- Rendimiento Escena 23 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 30.0/34.8 y Angular 31.6/36.8. iOS React 32.9/34.5 y Angular 32.0/32.7. Muestra compartida, sin aislar el componente.
+- Límites Quedan variantes sin medir y dispositivos físicos sin probar.
+
+## tree-select
+
+Escena 23 · [neu-tree-select](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/tree-select/tree-select.ts) · [NeuTreeSelect](src/tree-select.tsx) · referencia `33e8f38`
+
+- Superficie compartida de Angular en la rama local `feature/anchored-opacity` (`c2e22e5`). El fundido se aplica al contenedor fijo en esa rama y a la ventana emergente en React.
+- Angular `model value = ''` · `input label<string> = !` · `input disabled = false` · `input readonly = false` · `input invalid = false` · `input touched = false` · `input hint = ''` · `input required = false` · `input requiredLabel = 'Required'` · `input error = ''` · `output touch<void>` · `input nodes<readonly NeuTreeNode[]> = []` · `input leafOnly = true` · `input placeholder = 'Choose item'` · `input closeLabel = 'Dismiss options'` · `input expandLabel = 'Expand'` · `input emptyLabel = 'No items'`
+- React `nodes: readonly NeuTreeNode[] = []` · `leafOnly: boolean = true` · `expandLabel: string = 'Expand'` · `emptyLabel: string = 'No items'` · `placeholder: string = 'Choose item'` · `closeLabel: string = 'Dismiss options'` · `label: string = !` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string = 'Required'` · `error: string` · `hint: string = ''`
+- Modelos y salidas `value → defaultValue, onValueChange` · `touch → onTouch`
+- CSS `--neu-accent → accent (#3155d9)` · `--neu-border → border (#a5afbf)` · `--neu-control-radius → radius * 5 / 6 (10px)` · `--neu-danger-ink → neuTonePalette(t, "danger").ink (#b3261e)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-overlay-radius → radius * 4 / 3 (16px)` · `--neu-surface → surface (#ffffff)` · `--neu-surface-border → surfaceBorder (#e1e6ed)` · `--neu-surface-radius → radius * 4 / 3 (16px)` · `--neu-text → text (#172033)`
+- Lecturas React `muted` · `radius` · `surface` · módulos `anchored-layout` · `anchored-overlay` · `choice-field` · `collapse` · `control` · `icon` · `styles` · `text-field` · `tree` · `tree-icons`
+- Dependencias Angular `foundation/anchored-overlay` · `foundation/icons` · `foundation/mobile` · `foundation/native-pressable` · `foundation/tree` · `tree/tree`
+- Eventos y accesibilidad Angular `contentSizeChange` · `expandedChange` · `layout` · `press` · `requestClose` · `selected` · `show` · `accessibilityElementsHidden` · `accessibilityHint` · `accessibilityLabel` · `accessibilityRole` · `accessibilityState` · `accessibilityValue` · `accessibilityViewIsModal` · `importantForAccessibility` · `keyboardShouldPersistTaps` · `keyboardTop`
+- Eventos y accesibilidad React `accessibilityElementsHidden` · `accessibilityHint` · `accessibilityLabel` · `accessibilityRole` · `accessibilityState` · `accessibilityValue` · `accessibilityViewIsModal` · `importantForAccessibility` · `keyboardDidHide` · `keyboardDidShow` · `keyboardShouldPersistTaps` · `keyboardWillChangeFrame` · `onClose` · `onContentSizeChange` · `onExpandedChange` · `onLayout` · `onOpen` · `onPress` · `onRequestClose` · `onSelected` · `onShow`
+- Movimiento y gestos Angular `neuPresence` · React `Action` · `Animated.View` · `onPress` · `usePresence`
+- Estados y comprobaciones Rama expandida, hoja inactiva, selección y devolución del valor. El cambio de tamaño se contrastó también con la corrección de Angular. En Android hay diferencias de un píxel.
+- Rendimiento Escena 23 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 30.0/34.8 y Angular 31.6/36.8. iOS React 32.9/34.5 y Angular 32.0/32.7. Muestra compartida, sin aislar el componente.
+- Límites Quedan variantes sin medir y dispositivos físicos sin probar.
+
+## cascade-select
+
+Escena 23 · [neu-cascade-select](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/cascade-select/cascade-select.ts) · [NeuCascadeSelect](src/cascade-select.tsx) · referencia `33e8f38`
+
+- Superficie compartida de Angular en la rama local `feature/anchored-opacity` (`c2e22e5`). El fundido se aplica al contenedor fijo en esa rama y a la ventana emergente en React.
+- Angular `model value = ''` · `input label<string> = !` · `input disabled = false` · `input readonly = false` · `input invalid = false` · `input touched = false` · `input hint = ''` · `input required = false` · `input requiredLabel = 'Required'` · `input error = ''` · `output touch<void>` · `input nodes<readonly NeuTreeNode[]> = []` · `input backLabel = 'Back'` · `input placeholder = 'Choose item'` · `input closeLabel = 'Dismiss options'` · `input rootLabel = 'All categories'`
+- React `nodes: readonly NeuTreeNode[] = []` · `backLabel: string = 'Back'` · `rootLabel: string = 'All categories'` · `placeholder: string = 'Choose item'` · `closeLabel: string = 'Dismiss options'` · `label: string = !` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string = 'Required'` · `error: string` · `hint: string = ''`
+- Modelos y salidas `value → defaultValue, onValueChange` · `touch → onTouch`
+- CSS `--neu-border → border (#a5afbf)` · `--neu-caption-line → fontSize * 1.125 (18px)` · `--neu-caption-size → fontSize * 0.8125 (13px)` · `--neu-control-radius → radius * 5 / 6 (10px)` · `--neu-danger-ink → neuTonePalette(t, "danger").ink (#b3261e)` · `--neu-heading-size → fontSize * 1.125 (18px)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-overlay-radius → radius * 4 / 3 (16px)` · `--neu-row-line → fontSize * 1.3125 (21px)` · `--neu-row-size → fontSize * 0.9375 (15px)` · `--neu-surface → surface (#ffffff)` · `--neu-surface-border → surfaceBorder (#e1e6ed)` · `--neu-surface-radius → radius * 4 / 3 (16px)` · `--neu-text → text (#172033)` · `--neu-tonal → tonal (#e9edfc)`
+- Lecturas React `muted` · `radius` · `surface` · `text` · módulos `anchored-layout` · `anchored-overlay` · `choice-field` · `collapse` · `control` · `foundation` · `icon` · `styles` · `text-field` · `tree` · `tree-icons`
+- Dependencias Angular `foundation/anchored-overlay` · `foundation/icons` · `foundation/mobile` · `foundation/native-pressable` · `foundation/tree`
+- Eventos y accesibilidad Angular `contentSizeChange` · `layout` · `press` · `requestClose` · `show` · `accessibilityElementsHidden` · `accessibilityHint` · `accessibilityLabel` · `accessibilityRole` · `accessibilityState` · `accessibilityValue` · `accessibilityViewIsModal` · `importantForAccessibility` · `keyboardShouldPersistTaps` · `keyboardTop`
+- Eventos y accesibilidad React `accessibilityElementsHidden` · `accessibilityHint` · `accessibilityLabel` · `accessibilityRole` · `accessibilityState` · `accessibilityValue` · `accessibilityViewIsModal` · `importantForAccessibility` · `keyboardDidHide` · `keyboardDidShow` · `keyboardShouldPersistTaps` · `keyboardWillChangeFrame` · `onClose` · `onContentSizeChange` · `onLayout` · `onOpen` · `onPress` · `onRequestClose` · `onShow`
+- Movimiento y gestos Angular `neuPresence` · React `Action` · `Animated.View` · `onPress` · `usePresence`
+- Estados y comprobaciones Navegación por nivel, retroceso, hoja desactivada, ruta y selección. En Android difiere un píxel en algunos límites.
+- Rendimiento Escena 23 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 30.0/34.8 y Angular 31.6/36.8. iOS React 32.9/34.5 y Angular 32.0/32.7. Muestra compartida, sin aislar el componente.
 - Límites Quedan variantes sin medir y dispositivos físicos sin probar.

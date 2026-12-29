@@ -2,7 +2,7 @@
 
 Referencia [33e8f38](https://github.com/PedroMorenoTrujillo/neural-native/tree/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src) y catálogo de apps/showcase/src/app/catalogue-data.ts. Se cuentan entradas públicas, no etiquetas internas.
 
-54 de las 73 entradas del catálogo están implementadas y probadas en emulador Android y simulador iOS. Se completaron las 26 sencillas y 28 de las 47 difíciles. Quedan 19 pendientes.
+60 de las 73 entradas del catálogo están implementadas y probadas en emulador Android y simulador iOS. Se completaron las 26 sencillas y 34 de las 47 difíciles. Quedan 13 pendientes.
 
 Theme está implementado como proveedor de esquema y tokens. Foundation se reutiliza parcialmente. Haptics incluye proveedor, control de frecuencia y adaptador opcional. Son tres módulos fuera del catálogo. TabPanel pertenece a Tabs.
 
@@ -62,12 +62,12 @@ Las sencillas permiten composición, formatos y acciones locales. Las difíciles
 | alert | neu-alert | 58 | Probado en Android e iOS |
 | bottom-sheet | neu-bottom-sheet | 128 | Pendiente |
 | confirm-dialog | neu-confirm-dialog | 68 | Pendiente |
-| context-menu | neu-context-menu | 76 | Pendiente |
+| context-menu | neu-context-menu | 76 | Probado en Android e iOS |
 | image-viewer | neu-image-viewer | 309 | Pendiente |
-| menu | neu-menu | 77 | Pendiente |
+| menu | neu-menu | 77 | Probado en Android e iOS |
 | modal | neu-modal | 131 | Pendiente |
 | panel | neu-panel | 44 | Probado en Android e iOS |
-| popover | neu-popover | 46 | Pendiente |
+| popover | neu-popover | 46 | Probado en Android e iOS |
 | sidebar | neu-sidebar | 92 | Pendiente |
 | skeleton | neu-skeleton | 91 | Probado en Android e iOS |
 | slider | neu-slider | 147 | Probado en Android e iOS |
@@ -79,7 +79,7 @@ Las sencillas permiten composición, formatos y acciones locales. Las difíciles
 | Entrada | Selector | Líneas | React Native |
 | --- | --- | ---: | --- |
 | autocomplete | neu-autocomplete | 97 | Probado en Android e iOS |
-| cascade-select | neu-cascade-select | 109 | Pendiente |
+| cascade-select | neu-cascade-select | 109 | Probado en Android e iOS |
 | command-palette | neu-command-palette | 69 | Probado en Android e iOS |
 | date-input | neu-date-input | 101 | Pendiente |
 | filter-bar | neu-filter-bar | 86 | Probado en Android e iOS |
@@ -90,9 +90,9 @@ Las sencillas permiten composición, formatos y acciones locales. Las difíciles
 | input-tags | neu-input-tags | 127 | Probado en Android e iOS |
 | number-input | neu-number-input | 108 | Probado en Android e iOS |
 | password | neu-password | 86 | Probado en Android e iOS |
-| select | neu-select | 143 | Pendiente |
+| select | neu-select | 143 | Probado en Android e iOS |
 | textarea | neu-textarea | 88 | Probado en Android e iOS |
-| tree-select | neu-tree-select | 94 | Pendiente |
+| tree-select | neu-tree-select | 94 | Probado en Android e iOS |
 
 ## Difíciles · Listas, datos, navegación compuesta y virtualización
 

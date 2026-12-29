@@ -7,19 +7,36 @@ global.IS_REACT_ACT_ENVIRONMENT = true;
 let scheme = 'light';
 const motionListeners = new Set();
 let queue = null;
+function nativeHost(name) {
+  return ({ ref, ...props }) =>
+    h(name, {
+      ...props,
+      ref: ref
+        ? (host) => {
+            if (host)
+              host.measureInWindow = (callback) =>
+                name === 'View' ? callback(0, 0, 360, 800) : callback(10, 40, 260, 42);
+            if (typeof ref === 'function') return ref(host);
+            ref.current = host;
+          }
+        : undefined,
+    });
+}
 // Only replace the platform primitives. Render the packed API in the device suite.
 require.cache[require.resolve('react-native')] = {
   loaded: true,
   exports: {
+    Modal: ({ visible, children, ...props }) => (visible ? h('Modal', props, children) : null),
+    Keyboard: { metrics: () => undefined, addListener: () => ({ remove() {} }) },
     FlatList: 'FlatList',
     SectionList: 'SectionList',
     RefreshControl: 'RefreshControl',
     useWindowDimensions: () => ({ width: 360, height: 800, fontScale: 1 }),
-    View: 'View',
+    View: nativeHost('View'),
     Text: 'Text',
     ActivityIndicator: 'ActivityIndicator',
     Image: 'Image',
-    Pressable: 'Pressable',
+    Pressable: nativeHost('Pressable'),
     TextInput: Object.assign((props) => h('TextInput', props), {
       State: { currentlyFocusedInput: () => null },
     }),
@@ -99,6 +116,10 @@ require.cache[require.resolve('react-native')] = {
     useColorScheme: () => scheme,
     StyleSheet: { create: (styles) => styles },
   },
+};
+require.cache[require.resolve('react-native-safe-area-context')] = {
+  loaded: true,
+  exports: { SafeAreaInsetsContext: require('react').createContext(null) },
 };
 require.cache[require.resolve('react-native-svg')] = {
   loaded: true,
@@ -1450,3 +1471,137 @@ test('data view uses the explicit template with a filtered index and guards unmo
   await s.render(ui.NeuDataView, { ...p, items: [] });
   assert.ok(s.text().includes('No items'));
 });
+
+test('anchored geometry clamps to keyboard, cutout and left and right safe edges', () => {
+  const { anchoredLayout } = require('../dist/anchored-layout');
+  const frame = { width: 400, height: 800 },
+    anchor = { x: 355, y: 650, width: 40, height: 48 };
+  assert.deepEqual(
+    anchoredLayout(frame, anchor, 240, 8, 400, { top: 60, left: 40, right: 48, bottom: 20 }),
+    { left: 112, width: 240, top: null, bottom: 424, height: 316 },
+  );
+  assert.deepEqual(anchoredLayout(frame, { ...anchor, y: 50, width: 500 }, 240, -8), {
+    left: 16,
+    width: 368,
+    top: 98,
+    bottom: null,
+    height: 320,
+  });
+});
+test('menu opens once, ignores disabled items, closes before activation and handles system dismissal', async (t) => {
+  const s = scene(t),
+    calls = [];
+  await s.render(ui.NeuMenu, {
+    label: 'Actions',
+    items,
+    onOpenChange: (o) => calls.push(o),
+    onActivated: (i) => calls.push(i),
+  });
+  await s.fire(s.by('Actions'));
+  assert.equal(s.by('Beta').props.disabled, true);
+  await s.fire(s.by('Charlie'));
+  assert.deepEqual(calls, [true, false, 'c']);
+  assert.equal(s.all('Modal').length, 0);
+  await s.render(ui.NeuMenu, {
+    label: 'Actions',
+    items,
+    open: true,
+    showTrigger: false,
+    onOpenChange: (o) => calls.push(o),
+  });
+  assert.equal(s.all('Modal').length, 1);
+  await s.fire(s.all('Modal')[0], 'onRequestClose');
+  assert.equal(calls.at(-1), false);
+});
+test('context menu separates press, long press and accessible actions button', async (t) => {
+  const s = scene(t),
+    calls = [];
+  await s.render(ui.NeuContextMenu, {
+    label: 'Record',
+    items,
+    onPressed: () => calls.push('press'),
+    onActivated: (i) => calls.push(i),
+  });
+  await s.fire(s.by('Record'));
+  assert.equal(s.all('Modal').length, 0);
+  await s.fire(s.by('Record'), 'onLongPress');
+  await s.fire(s.by('Alpha'));
+  await s.fire(s.by('Actions'));
+  await s.fire(s.by('Dismiss actions'));
+  assert.deepEqual(calls, ['press', 'a']);
+});
+test('popover projects content, falls back to label, dismisses by icon and backdrop', async (t) => {
+  const s = scene(t);
+  await s.render(ui.NeuPopover, { label: 'Help', children: h('Text', {}, 'Details') });
+  for (const dismiss of ['Close information', 'Dismiss information']) {
+    await s.fire(s.by('Help'));
+    assert.ok(s.text().includes('Details'));
+    assert.equal(s.text().filter((x) => x === 'Help').length, 2);
+    await s.fire(s.by(dismiss));
+    assert.ok(!s.text().includes('Details'));
+  }
+});
+test('single choice folds accents, resets query on reopen, forwards touch and stays locked in readonly mode', async (t) => {
+  const s = scene(t),
+    calls = [],
+    props = {
+      label: 'Choice',
+      options: [...items, { id: 'd', label: 'Café' }],
+      searchable: true,
+      onValueChange: (v) => calls.push(v),
+      onTouch: () => calls.push('touch'),
+    };
+  await s.render(ui.NeuSelect, props);
+  await s.fire(s.by('Choice'));
+  await s.fire(s.by('Search options'), 'onChangeText', 'CAFE');
+  assert.ok(!s.by('Alpha'));
+  await s.fire(s.by('Café'));
+  assert.deepEqual(calls, ['d', 'touch']);
+  assert.equal(s.by('Choice').props.accessibilityValue.text, 'Café');
+  await s.fire(s.by('Choice'));
+  assert.ok(s.by('Alpha'));
+  await s.fire(s.by('Dismiss options'));
+  await s.render(ui.NeuSelect, { ...props, readonly: true });
+  assert.equal(s.by('Choice').props.disabled, true);
+});
+test('multiple choice keeps panel open, toggles without duplicates and updates selected template', async (t) => {
+  const s = scene(t),
+    calls = [];
+  await s.render(ui.NeuSelect, {
+    label: 'Choice',
+    options: items,
+    multiple: true,
+    defaultValues: ['a'],
+    onValuesChange: (v) => calls.push(v),
+    selectedTemplate: ({ options }) => h('Text', {}, 'Count ' + options.length),
+  });
+  await s.fire(s.by('Choice'));
+  await s.fire(s.by('Charlie'));
+  assert.ok(s.text().includes('Count 2'));
+  await s.fire(s.by('Alpha'));
+  assert.deepEqual(calls, [['a', 'c'], ['c']]);
+  assert.equal(s.all('Modal').length, 1);
+});
+for (const C of [ui.NeuTreeSelect, ui.NeuCascadeSelect])
+  test(C.name + ' traverses branches and commits only an enabled leaf', async (t) => {
+    const s = scene(t),
+      calls = [];
+    await s.render(C, {
+      label: 'Pick',
+      nodes: [{ id: 'p', label: 'Parent', children: items }],
+      onValueChange: (v) => calls.push(v),
+    });
+    await s.fire(s.by('Pick'));
+    if (C === ui.NeuCascadeSelect) {
+      await s.fire(s.by('Parent'));
+      await s.fire(s.by('Back'));
+      assert.ok(!s.by('Alpha'));
+      await s.fire(s.by('Parent'));
+    } else await s.fire(s.by('Parent Expand'));
+    assert.deepEqual(calls, []);
+    assert.ok(s.by('Beta').props.disabled);
+    await s.fire(s.by('Charlie'));
+    assert.deepEqual(calls, ['c']);
+    assert.equal(s.by('Pick').props.accessibilityValue.text, 'Charlie');
+    assert.equal(s.all('Modal').length, 0);
+  });

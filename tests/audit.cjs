@@ -93,10 +93,29 @@ function reactProps(name, src) {
     fn = file.statements.find((v) => ts.isFunctionDeclaration(v) && v.name?.text === name);
   const binding = fn?.parameters?.[0]?.name;
   const defaults = new Map();
-  if (binding && ts.isObjectBindingPattern(binding))
-    for (const e of binding.elements)
+  const patterns = [];
+  if (binding && ts.isObjectBindingPattern(binding)) patterns.push(binding);
+  if (binding && ts.isIdentifier(binding))
+    for (const stmt of fn.body?.statements ?? []) {
+      if (!ts.isVariableStatement(stmt)) continue;
+      for (const d of stmt.declarationList.declarations)
+        if (d.initializer?.getText() === binding.text && ts.isObjectBindingPattern(d.name))
+          patterns.push(d.name);
+    }
+  for (const pattern of patterns)
+    for (const e of pattern.elements)
       if (e.initializer)
         defaults.set((e.propertyName ?? e.name).getText(), dense(e.initializer.getText()));
+  if (/use(?:Choice|Field)\(props\)/.test(file.text)) {
+    const field = read('src/text-field.tsx');
+    for (const [_, key, literal] of field.matchAll(/props\.(\w+)\s*\?\?\s*('[^']*')/g)) {
+      if (!defaults.has(key)) defaults.set(key, literal);
+    }
+    if (file.text.includes('useChoice(props)')) {
+      const value = read('src/choice-field.tsx').match(/props\.closeLabel\s*\?\?\s*('[^']*')/);
+      if (value) defaults.set('closeLabel', value[1]);
+    }
+  }
   return checker.getPropertiesOfType(checker.getTypeAtLocation(iface)).map((p) => {
     const type = checker.typeToString(
       checker.getTypeOfSymbolAtLocation(p, iface),
@@ -136,10 +155,18 @@ const evidence = require('./native/evidence.json');
 for (const { entry, scene, react, selector } of entries) {
   const rev = entry === 'spinner' ? '16eef02' : entry === 'tabs' ? '77955cd' : ref;
   const name = entry + '/' + entry + '.ts',
-    text = load(name, rev),
+    own = load(name, rev),
+    anchored = own.includes('NeuAnchoredOverlay'),
+    text = anchored ? own + '\n' + load('foundation/anchored-overlay.ts', 'c2e22e5') : own,
     src = 'src/' + entry + '.tsx',
-    jsx = read(src),
-    file = parse(name, text);
+    jsx = [
+      read(src),
+      ...(anchored ? [read('src/anchored-overlay.tsx')] : []),
+      ...['choice-field', 'menu-options']
+        .filter((n) => read(src).includes("'./" + n + "'"))
+        .map((n) => read('src/' + n + '.tsx')),
+    ].join('\n'),
+    file = parse(name, own);
   register(file);
   const cls =
     classMap.get(react + 'Component') ||
@@ -152,7 +179,9 @@ for (const { entry, scene, react, selector } of entries) {
   const styles = all(text, /styles?:\s*\x60([\s\S]*?)\x60/g);
   styles.push(...all(text, /styles?:\s*'([^']*)'/g));
   for (const css of unique(all(text, /['"]([./\w-]+\.css)['"]/g))) {
-    const relative = path.posix.normalize(entry + '/' + css);
+    const relative = path.posix.normalize(
+      (anchored && css === './anchored-overlay.css' ? 'foundation' : entry) + '/' + css,
+    );
     if (relative !== 'foundation/mobile.css') {
       styles.push(load(relative, rev));
       continue;
@@ -237,6 +266,10 @@ for (const { entry, scene, react, selector } of entries) {
       code(rev === ref ? ref.slice(0, 7) : rev) +
       '\n',
   );
+  if (anchored)
+    write(
+      '- Superficie compartida de Angular en la rama local `feature/anchored-opacity` (`c2e22e5`). El fundido se aplica al contenedor fijo en esa rama y a la ventana emergente en React.',
+    );
   write('- Angular ' + seq(inputsList));
   write('- React ' + seq(rnList));
   write('- Modelos y salidas ' + seq([...model, ...events]));

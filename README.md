@@ -17,6 +17,8 @@ export function Download() {
 }
 ```
 
+Los menús y selectores leen los márgenes de `SafeAreaProvider` de `react-native-safe-area-context`. Sin proveedor usan la separación mínima de Angular de 16 puntos.
+
 Cada componente se exporta por la raíz y por su ruta corta, por ejemplo `@neural-ui/react-native/progress-bar`. React, React Native y react-native-svg son dependencias pares. Las pruebas usan React 19.3.1, React Native 0.88.2 y Expo 58.1.2.
 
 ## Contrato de los componentes base
@@ -104,6 +106,10 @@ La [matriz por componente](MATRIX.md) relaciona entradas, salidas, modelos, refe
 - `NeuVirtualList` usa filas medidas de FlatList, `listHeader`, `listFooter` y una función `itemTemplate` o `children`. La referencia expone `scrollToIndex` y `scrollToTop`.
 - `NeuSectionList` omite grupos vacíos y devuelve `sectionKey` e `itemId` en la selección. Los tamaños predeterminados consideran la escala de fuente.
 - `NeuDataView` usa filas animadas, o una lista virtual para `virtualHeight` positivo. El índice de la plantilla corresponde al resultado filtrado y ordenado.
+
+## Menús y selección
+
+`NeuMenu`, `NeuContextMenu` y `NeuPopover` aceptan `open`, `defaultOpen` y `onOpenChange`. `NeuSelect`, `NeuTreeSelect` y `NeuCascadeSelect` usan `value`, `defaultValue` y `onValueChange`. Para selección múltiple utiliza `multiple`, `values` y `onValuesChange`. La búsqueda se activa con `searchable`.
 
 ## Desarrollo
 

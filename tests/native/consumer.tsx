@@ -114,6 +114,12 @@ export function Fields() {
         onSelected={(v) => v.itemId.trim()}
       />
       <UI.NeuVirtualList items={options} onSelected={(id) => id.trim()} />
+      <UI.NeuMenu label="Options" />
+      <UI.NeuContextMenu label="Actions" />
+      <UI.NeuPopover label="Info" />
+      <UI.NeuSelect label="City" />
+      <UI.NeuTreeSelect label="Folder" />
+      <UI.NeuCascadeSelect label="Path" />
     </>
   );
 }

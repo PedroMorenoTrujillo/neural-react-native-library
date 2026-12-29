@@ -225,6 +225,47 @@ function rows() {
   expect('Paris');
   assert.ok(!node('Roma'));
 }
+function overlays() {
+  themes(22);
+  tap('Opciones', 'Paris');
+  capture('22menu');
+  tap('Paris', '22-xp');
+  tap('Viaje', '22-press');
+  const [l, t, r, b] = node('Viaje')
+      .match(/bounds="[^"]+"/)[0]
+      .match(/\d+/g)
+      .map(Number),
+    x = String((l + r) >> 1),
+    y = String((t + b) >> 1);
+  shell('input', 'swipe', x, y, x, y, '710');
+  pause(420);
+  refresh();
+  expect('Roma');
+  capture('22long');
+  tap('Roma', '22-yr');
+  tap('Info', 'Contenido');
+  capture('22info');
+  tap('Close information', 'Next');
+  tap('Next', '23-ready');
+  themes(23);
+  tap('Ciudad, Choose', 'Paris');
+  capture('23open');
+  typeAt(0, 'Par', 'Paris');
+  refresh();
+  assert.ok(!node('Roma'));
+  tap('Paris', '23-xp');
+  tap('Archivo, Choose item', 'Carpeta Expand');
+  tap('Carpeta Expand', 'Carta');
+  capture('23tree');
+  tap('Carta', '23-ya');
+  tap('Ruta, Choose item', 'Carpeta');
+  tap('Carpeta', 'Carta');
+  tap('Back', 'Factura');
+  tap('Carpeta', 'Carta');
+  capture('23path');
+  tap('Carta', '23-za');
+  capture('23active');
+}
 function data() {
   themes(14);
   expect('Primero');
@@ -312,6 +353,7 @@ try {
   else if (process.argv.includes('--controls')) controls();
   else if (process.argv.includes('--rows')) rows();
   else if (process.argv.includes('--lists')) lists();
+  else if (process.argv.includes('--overlays')) overlays();
   else if (process.argv.includes('--data')) data();
   else if (process.argv.includes('--fields')) fields();
   else if (process.argv.includes('--motion')) motion();

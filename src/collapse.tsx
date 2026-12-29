@@ -50,13 +50,10 @@ export function usePresence(open: boolean, nativeDriver: boolean, animateInitial
   return { progress, duration, visible: open || mounted };
 }
 
-export function Collapse({ open, children }: { open: boolean; children: ReactNode }) {
-  const content = useRef<ComponentRef<typeof View>>(null);
-  const { progress, duration, visible } = usePresence(open, false);
-  const [height, setHeight] = useState(0);
-  const [animatedHeight] = useState(() => new Animated.Value(0));
-  const initiallyOpen = useRef(open);
-  const measured = useRef(false);
+export function useBlurOnExit(
+  open: boolean,
+  content: React.RefObject<ComponentRef<typeof View> | null>,
+) {
   const [blurring, setBlurring] = useState(false);
   useLayoutEffect(() => {
     if (open) {
@@ -75,6 +72,16 @@ export function Collapse({ open, children }: { open: boolean; children: ReactNod
     });
     return () => cancelAnimationFrame(frame);
   }, [open]);
+  return blurring;
+}
+export function Collapse({ open, children }: { open: boolean; children: ReactNode }) {
+  const content = useRef<ComponentRef<typeof View>>(null);
+  const { progress, duration, visible } = usePresence(open, false);
+  const [height, setHeight] = useState(0);
+  const [animatedHeight] = useState(() => new Animated.Value(0));
+  const initiallyOpen = useRef(open);
+  const measured = useRef(false);
+  const blurring = useBlurOnExit(open, content);
   useLayoutEffect(() => {
     const firstMeasurement = height > 0 && !measured.current;
     if (height > 0) measured.current = true;

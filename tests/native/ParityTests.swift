@@ -130,6 +130,16 @@ final class ParityTests: XCTestCase {
         check("18-v100")
         tap("Decrease Nivel","18-v90")
     }
+    func testOverlayMotion() {
+        continueAfterFailure = false
+        app.launch()
+        check("22-ready")
+        Thread.sleep(forTimeInterval: 0.8)
+        tap("Opciones","Paris")
+        Thread.sleep(forTimeInterval: 0.65)
+        tap("Paris","22-xp")
+        Thread.sleep(forTimeInterval: 0.65)
+    }
     func testSortMotion() {
         continueAfterFailure = false
         app.launch()
@@ -178,6 +188,42 @@ final class ParityTests: XCTestCase {
         enter(app.textFields["Search items"].firstMatch,"Par","21-qPar")
         check("Paris")
         XCTAssertFalse(element("Roma").exists)
+    }
+    func testOverlays() {
+        continueAfterFailure = false
+        app.launch()
+        themes("22")
+        tap("Opciones","Paris")
+        capture("22menu")
+        tap("Paris","22-xp")
+        tap("Viaje","22-press")
+        element("Viaje").press(forDuration:0.8)
+        check("Roma")
+        capture("22long")
+        tap("Roma","22-yr")
+        tap("Info","Contenido")
+        capture("22info")
+        tap("Close information","Next")
+        tap("Next","23-ready")
+        themes("23")
+        app.buttons["Ciudad"].firstMatch.tap()
+        check("Paris")
+        capture("23open")
+        enter(app.textFields["Search options"].firstMatch,"Par","Paris")
+        XCTAssertFalse(element("Roma").exists)
+        tap("Paris","23-xp")
+        app.buttons["Archivo"].firstMatch.tap()
+        tap("Carpeta Expand","Carta")
+        Thread.sleep(forTimeInterval: 0.6)
+        capture("23tree")
+        tap("Carta","23-ya")
+        app.buttons["Ruta"].firstMatch.tap()
+        tap("Carpeta","Carta")
+        tap("Back","Factura")
+        tap("Carpeta","Carta")
+        capture("23path")
+        tap("Carta","23-za")
+        capture("23active")
     }
     func testData() {
         continueAfterFailure = false

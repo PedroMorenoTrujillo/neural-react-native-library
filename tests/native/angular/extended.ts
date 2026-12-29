@@ -1,3 +1,9 @@
+import { NeuMenuComponent } from '@neural-ui/native/menu';
+import { NeuContextMenuComponent } from '@neural-ui/native/context-menu';
+import { NeuPopoverComponent } from '@neural-ui/native/popover';
+import { NeuSelectComponent } from '@neural-ui/native/select';
+import { NeuTreeSelectComponent } from '@neural-ui/native/tree-select';
+import { NeuCascadeSelectComponent } from '@neural-ui/native/cascade-select';
 import { NeuKanbanComponent } from '@neural-ui/native/kanban';
 import { NeuPickListComponent } from '@neural-ui/native/pick-list';
 import { NeuVirtualListComponent } from '@neural-ui/native/virtual-list';
@@ -37,6 +43,12 @@ import { NeuThemeComponent } from '@neural-ui/native/theme';
 @Component({
   selector: 'extended-case',
   imports: [
+    NeuMenuComponent,
+    NeuContextMenuComponent,
+    NeuPopoverComponent,
+    NeuSelectComponent,
+    NeuTreeSelectComponent,
+    NeuCascadeSelectComponent,
     NeuKanbanComponent,
     NeuPickListComponent,
     NeuVirtualListComponent,
@@ -293,6 +305,32 @@ import { NeuThemeComponent } from '@neural-ui/native/theme';
           (queryChange)="hit('q' + $event)"
           (refresh)="hit('refresh')"
         />
+      }
+      @if (page() === 22) {
+        <neu-menu
+          label="Opciones"
+          [items]="cities"
+          (activated)="hit('x' + $event)"
+        /><neu-context-menu
+          label="Viaje"
+          [items]="cities"
+          (activated)="hit('y' + $event)"
+          (pressed)="hit('press')"
+        /><neu-popover label="Info" title="Detalle"
+          ><text [style.color]="color()">Contenido</text></neu-popover
+        >
+      }
+      @if (page() === 23) {
+        <neu-select
+          label="Ciudad"
+          [searchable]="true"
+          [options]="cities"
+          (valueChange)="hit('x' + $event)"
+        /><neu-tree-select
+          label="Archivo"
+          [nodes]="nodes"
+          (valueChange)="hit('y' + $event)"
+        /><neu-cascade-select label="Ruta" [nodes]="nodes" (valueChange)="hit('z' + $event)" />
       }</view
   ></neu-theme>`,
   styles: `

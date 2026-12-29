@@ -217,5 +217,29 @@
   "data-view": {
     "states": "Filtrado, orden inverso con movimiento, búsqueda, actualización, estados, personalización y lista virtual.",
     "perf": "Escena 21 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 40.9/60.8 y Angular 38.1/41.7. iOS React 33.2/34.7 y Angular 32.3/33.4. Muestra compartida, sin aislar el componente."
+  },
+  "menu": {
+    "perf": "Escena 22 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.9/33.5 y Angular 32.9/50.2. iOS React 33.0/33.6 y Angular 33.2/34.6. Muestra compartida, sin aislar el componente.",
+    "states": "Apertura por botón, elemento inactivo, elección, cierre controlado y sin disparador. Se midió el fundido al abrir y cerrar, con reducción de movimiento en Android."
+  },
+  "context-menu": {
+    "perf": "Escena 22 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.9/33.5 y Angular 32.9/50.2. iOS React 33.0/33.6 y Angular 33.2/34.6. Muestra compartida, sin aislar el componente.",
+    "states": "Pulsación breve, mantenida y botón de acciones, selección y cierre. En Android se observa un píxel en el borde inferior."
+  },
+  "popover": {
+    "perf": "Escena 22 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.9/33.5 y Angular 32.9/50.2. iOS React 33.0/33.6 y Angular 33.2/34.6. Muestra compartida, sin aislar el componente.",
+    "states": "Botón tonal, título y contenido proyectado, cierre por icono y fondo, claro y oscuro."
+  },
+  "select": {
+    "perf": "Escena 23 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 30.0/34.8 y Angular 31.6/36.8. iOS React 32.9/34.5 y Angular 32.0/32.7. Muestra compartida, sin aislar el componente.",
+    "states": "Búsqueda con teclado, tildes, selección simple, múltiple y plantilla, reapertura y solo lectura. El teclado predictivo iOS dio una entrada incompleta en un primer recorrido."
+  },
+  "tree-select": {
+    "perf": "Escena 23 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 30.0/34.8 y Angular 31.6/36.8. iOS React 32.9/34.5 y Angular 32.0/32.7. Muestra compartida, sin aislar el componente.",
+    "states": "Rama expandida, hoja inactiva, selección y devolución del valor. El cambio de tamaño se contrastó también con la corrección de Angular. En Android hay diferencias de un píxel."
+  },
+  "cascade-select": {
+    "perf": "Escena 23 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 30.0/34.8 y Angular 31.6/36.8. iOS React 32.9/34.5 y Angular 32.0/32.7. Muestra compartida, sin aislar el componente.",
+    "states": "Navegación por nivel, retroceso, hoja desactivada, ruta y selección. En Android difiere un píxel en algunos límites."
   }
 }

@@ -1,4 +1,12 @@
 import {
+  NeuMenu,
+  NeuContextMenu,
+  NeuPopover,
+  NeuSelect,
+  NeuTreeSelect,
+  NeuCascadeSelect,
+} from '@neural-ui/react-native';
+import {
   NeuKanban,
   NeuPickList,
   NeuVirtualList,
@@ -98,6 +106,7 @@ const lanes = [
     { key: 'p', title: 'Ciudad', data: cities },
     { key: 's', title: 'Otras', data: samples },
   ];
+
 function Extended() {
   const [page, setPage] = useState(START_SCENE),
     [dark, setDark] = useState(false),
@@ -362,6 +371,32 @@ function Extended() {
             onQueryChange={(v) => hit('q' + v)}
             onRefresh={() => hit('refresh')}
           />
+        )}
+        {page === 22 && (
+          <>
+            <NeuMenu label="Opciones" items={cities} onActivated={(id) => hit('x' + id)} />
+            <NeuContextMenu
+              label="Viaje"
+              items={cities}
+              onActivated={(id) => hit('y' + id)}
+              onPressed={() => hit('press')}
+            />
+            <NeuPopover label="Info" title="Detalle">
+              <Text style={{ color: dark ? 'white' : 'black' }}>Contenido</Text>
+            </NeuPopover>
+          </>
+        )}
+        {page === 23 && (
+          <>
+            <NeuSelect
+              label="Ciudad"
+              searchable
+              options={cities}
+              onValueChange={(id) => hit('x' + id)}
+            />
+            <NeuTreeSelect label="Archivo" nodes={nodes} onValueChange={(id) => hit('y' + id)} />
+            <NeuCascadeSelect label="Ruta" nodes={nodes} onValueChange={(id) => hit('z' + id)} />
+          </>
         )}
       </View>
     </NeuTheme>

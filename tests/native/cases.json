@@ -378,5 +378,45 @@
         "react": "NeuDataView"
       }
     ]
+  },
+  {
+    "scene": 22,
+    "components": [
+      {
+        "entry": "menu",
+        "selector": "neu-menu",
+        "react": "NeuMenu"
+      },
+      {
+        "entry": "context-menu",
+        "selector": "neu-context-menu",
+        "react": "NeuContextMenu"
+      },
+      {
+        "entry": "popover",
+        "selector": "neu-popover",
+        "react": "NeuPopover"
+      }
+    ]
+  },
+  {
+    "scene": 23,
+    "components": [
+      {
+        "entry": "select",
+        "selector": "neu-select",
+        "react": "NeuSelect"
+      },
+      {
+        "entry": "tree-select",
+        "selector": "neu-tree-select",
+        "react": "NeuTreeSelect"
+      },
+      {
+        "entry": "cascade-select",
+        "selector": "neu-cascade-select",
+        "react": "NeuCascadeSelect"
+      }
+    ]
   }
 ]

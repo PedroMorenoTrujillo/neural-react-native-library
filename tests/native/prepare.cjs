@@ -59,7 +59,7 @@ execFileSync(
 const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'package.json')));
 manifest.dependencies['react-native-svg'] =
   require('../../package.json').peerDependencies['react-native-svg'];
-for (const name of ['expo', 'react', 'react-native']) {
+for (const name of ['expo', 'react', 'react-native', 'react-native-safe-area-context']) {
   manifest.dependencies[name] = require('../../package.json').devDependencies[name];
 }
 fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify(manifest, null, 2));

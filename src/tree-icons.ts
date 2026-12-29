@@ -7,3 +7,7 @@ export const NEU_FILE = svg('<path d="M14 3H5v18h14V8ZM14 3v5h5M8 13h8M8 17h5"/>
 export const NEU_ARROW_UP = svg('<path d="m6 12 6-6 6 6M12 6v12"/>');
 export const NEU_ARROW_DOWN = svg('<path d="m6 12 6 6 6-6M12 6v12"/>');
 export const NEU_CLOSE = svg('<path d="m6 6 12 12M18 6 6 18"/>');
+export const NEU_MORE = svg(
+  '<circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>',
+);
+export const NEU_CHEVRON_LEFT = svg('<path d="m15 6-6 6 6 6"/>');

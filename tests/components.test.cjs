@@ -480,3 +480,36 @@ test('pagination limits the window, handles an empty total and stops at boundari
   assert.ok(s.text().includes('No pages'));
   assert.ok(s.by('Previous page').props.disabled && s.by('Next page').props.disabled);
 });
+
+test('every component subpath has a matching native fixture and reference selector', () => {
+  const fs = require('node:fs');
+  const cases = require('./native/cases.json');
+  const jsx = fs.readFileSync(__dirname + '/native/index.jsx', 'utf8');
+  const angular = fs.readFileSync(__dirname + '/native/angular/main.ts', 'utf8');
+  const names = cases.flatMap((group) =>
+    group.components.map(({ entry, selector, react }) => {
+      assert.equal(typeof ui[react], 'function', entry);
+      assert.ok(jsx.includes('<' + react), react);
+      assert.ok(angular.includes('<' + selector), selector);
+      return entry;
+    }),
+  );
+  const modules = Object.keys(require('../package.json').exports).filter(
+    (s) => !['.', './theme', './foundation', './haptics'].includes(s),
+  );
+  assert.deepEqual(names.sort(), modules.map((n) => n.slice(2)).sort());
+});
+
+test('the switch keeps the native slot centered in each size', async (t) => {
+  const s = scene(t);
+  for (const [size, scale, width] of [
+    ['sm', 0.85, 64],
+    ['md', 1, 64],
+    ['lg', 1.15, 72],
+  ]) {
+    await s.render(ui.NeuSwitch, { label: 'Slot', size });
+    assert.equal(style(s.by('Slot')).alignSelf, 'center');
+    assert.deepEqual(style(s.by('Slot')).transform, [{ scale }]);
+    assert.equal(style(s.all('View').at(-1)).width, width);
+  }
+});

@@ -2,9 +2,9 @@
 
 Referencia [33e8f38](https://github.com/PedroMorenoTrujillo/neural-native/tree/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src) y catálogo de apps/showcase/src/app/catalogue-data.ts. Se cuentan entradas públicas, no etiquetas internas.
 
-73 entradas del catálogo. 26 sencillas, de las que 4 están portadas y 22 pendientes. 47 difíciles pendientes.
+73 entradas del catálogo. Las 26 sencillas están implementadas y probadas en emulador Android y simulador iOS. Las 47 difíciles quedan pendientes.
 
-Theme está implementado como proveedor de esquema y tokens. Foundation se reutiliza parcialmente. Haptics queda pendiente. Son tres módulos fuera del catálogo. TabPanel pertenece a Tabs.
+Theme está implementado como proveedor de esquema y tokens. Foundation se reutiliza parcialmente. Haptics incluye proveedor, control de frecuencia y adaptador opcional. Son tres módulos fuera del catálogo. TabPanel pertenece a Tabs.
 
 Las sencillas permiten composición, formatos y acciones locales. Las difíciles requieren coordinación de foco, teclado, animaciones, superficies, gestos, datos o servicios nativos. La clasificación incluye las dependencias de cada plantilla. La columna de líneas mide el archivo principal de la revisión de referencia.
 
@@ -13,46 +13,46 @@ Las sencillas permiten composición, formatos y acciones locales. Las difíciles
 | Entrada | Selector | Líneas | React Native |
 | --- | --- | ---: | --- |
 | badge | neu-badge | 31 | Probado en Android e iOS |
-| card | neu-card | 53 | Pendiente |
+| card | neu-card | 53 | Probado en Android e iOS |
 | divider | neu-divider | 24 | Probado en Android e iOS |
-| form-field | neu-form-field | 32 | Pendiente |
-| meter-group | neu-meter-group | 58 | Pendiente |
+| form-field | neu-form-field | 32 | Probado en Android e iOS |
+| meter-group | neu-meter-group | 58 | Probado en Android e iOS |
 | progress-bar | neu-progress-bar | 47 | Probado en Android e iOS |
 | spinner | neu-spinner | 58 | Probado en Android e iOS |
-| stats-card | neu-stats-card | 50 | Pendiente |
-| timeline | neu-timeline | 44 | Pendiente |
+| stats-card | neu-stats-card | 50 | Probado en Android e iOS |
+| timeline | neu-timeline | 44 | Probado en Android e iOS |
 
 ## Sencillos · Imágenes y agrupación con iniciales de reserva
 
 | Entrada | Selector | Líneas | React Native |
 | --- | --- | ---: | --- |
-| avatar | neu-avatar | 77 | Pendiente |
-| avatar-group | neu-avatar-group | 66 | Pendiente |
+| avatar | neu-avatar | 77 | Probado en Android e iOS |
+| avatar-group | neu-avatar-group | 66 | Probado en Android e iOS |
 
 ## Sencillos · Acciones y navegación con pulsaciones y estado local
 
 | Entrada | Selector | Líneas | React Native |
 | --- | --- | ---: | --- |
-| breadcrumb | neu-breadcrumb | 59 | Pendiente |
-| button | neu-button | 141 | Pendiente |
-| button-group | neu-button-group | 127 | Pendiente |
-| chip | neu-chip | 63 | Pendiente |
-| detail-list | neu-detail-list | 49 | Pendiente |
-| empty-state | neu-empty-state | 28 | Pendiente |
-| icon-button | neu-icon-button | 99 | Pendiente |
-| nav | neu-nav | 62 | Pendiente |
-| pagination | neu-pagination | 62 | Pendiente |
-| rating | neu-rating | 126 | Pendiente |
-| toggle-button-group | neu-toggle-button-group | 152 | Pendiente |
-| toolbar | neu-toolbar | 91 | Pendiente |
+| breadcrumb | neu-breadcrumb | 59 | Probado en Android e iOS |
+| button | neu-button | 141 | Probado en Android e iOS |
+| button-group | neu-button-group | 127 | Probado en Android e iOS |
+| chip | neu-chip | 63 | Probado en Android e iOS |
+| detail-list | neu-detail-list | 49 | Probado en Android e iOS |
+| empty-state | neu-empty-state | 28 | Probado en Android e iOS |
+| icon-button | neu-icon-button | 99 | Probado en Android e iOS |
+| nav | neu-nav | 62 | Probado en Android e iOS |
+| pagination | neu-pagination | 62 | Probado en Android e iOS |
+| rating | neu-rating | 126 | Probado en Android e iOS |
+| toggle-button-group | neu-toggle-button-group | 152 | Probado en Android e iOS |
+| toolbar | neu-toolbar | 91 | Probado en Android e iOS |
 
 ## Sencillos · Selección con estado y respuesta háptica
 
 | Entrada | Selector | Líneas | React Native |
 | --- | --- | ---: | --- |
-| checkbox | neu-checkbox | 125 | Pendiente |
-| radio | neu-radio | 107 | Pendiente |
-| switch | neu-switch | 132 | Pendiente |
+| checkbox | neu-checkbox | 125 | Probado en Android e iOS |
+| radio | neu-radio | 107 | Probado en Android e iOS |
+| switch | neu-switch | 132 | Probado en Android e iOS |
 
 ## Difíciles · Animación, foco, gestos y superficies superpuestas
 

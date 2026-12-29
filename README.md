@@ -17,9 +17,9 @@ export function Download() {
 }
 ```
 
-Cada componente se exporta por la raíz y por su ruta corta, por ejemplo `@neural-ui/react-native/progress-bar`. React y React Native son dependencias pares. Las pruebas usan React 19.3.1, React Native 0.88.2 y Expo 58.1.2.
+Cada componente se exporta por la raíz y por su ruta corta, por ejemplo `@neural-ui/react-native/progress-bar`. React, React Native y react-native-svg son dependencias pares. Las pruebas usan React 19.3.1, React Native 0.88.2 y Expo 58.1.2.
 
-## Contrato del primer bloque
+## Contrato de los componentes base
 
 | Componente | Props y valores iniciales |
 | --- | --- |
@@ -29,9 +29,30 @@ Cada componente se exporta por la raíz y por su ruta corta, por ejemplo `@neura
 | NeuProgressBar | `label` obligatorio, `value=0`, `max=100`, `tone="brand"` |
 | NeuTheme | `scheme="system"`, `tokens` parciales, `children` |
 
-Los cuatro componentes carecen de eventos propios en Angular Native. Las props de React conservan los nombres de las entradas. El contenido proyectado de Theme se pasa como `children`. El estilo del host de Badge se aplica a su View. Las variables CSS de Theme se resuelven con contexto y los estilos se expresan en unidades de React Native. El árbol usa View, Text y ActivityIndicator.
+Los cuatro componentes de la tabla carecen de eventos propios en Angular Native. Las props de React conservan los nombres de las entradas. El contenido proyectado de Theme se pasa como `children`. El estilo del host de Badge se aplica a su View. Las variables CSS de Theme se resuelven con contexto y los estilos se expresan en unidades de React Native. El árbol usa View, Text y ActivityIndicator.
 
 Los tokens, la paleta semántica y las funciones numéricas proceden de `packages/native/src/foundation` en la revisión indicada en [NOTICE](NOTICE). Angular solo interviene como referencia opcional para la comparación en dispositivos.
+
+## API de los componentes sencillos
+
+Cada selector de Angular se exporta como componente React sin el sufijo Component. La entrada radio se llama NeuRadioGroup. Las props booleanas aceptan booleanos. Para enlazar un modelo se usa la prop y su callback, por ejemplo checked y onCheckedChange. Para dejar que el control gestione el estado, usar defaultChecked, defaultValue, defaultSelected o defaultPage. Una prop controlada sigue siendo la fuente del valor mostrado.
+
+| Componentes | Contenido o interacción |
+| --- | --- |
+| NeuCard, NeuStatsCard | children, header y footer en Card, svg opcional en StatsCard |
+| NeuFormField | children o función que recibe el identificador de etiqueta para accessibilityLabelledBy |
+| NeuAvatar, NeuAvatarGroup | uri, iniciales al fallar, límite de personas y moreLabel |
+| NeuMeterGroup, NeuTimeline | Segmentos porcentuales y estados traducibles por hito |
+| NeuButton, NeuIconButton | onPressed recibe el evento nativo. disabled y loading bloquean la acción |
+| NeuEmptyState, NeuChip | onAction, o bien onSelectedChange y onRemoved independientes |
+| NeuCheckbox, NeuSwitch | checked, onCheckedChange y onTouch |
+| NeuRadioGroup, NeuRating | value, onValueChange y onTouch |
+| NeuButtonGroup, NeuToolbar | onActivated recibe el id |
+| NeuToggleButtonGroup | value es una lista de ids incluso si multiple es falso |
+| NeuNav, NeuBreadcrumb | onNavigate recibe el id y onSelected recibe el elemento original |
+| NeuDetailList, NeuPagination | onAction recibe el detalle y onPageChange recibe una página desde 1 |
+
+La respuesta háptica es opcional. Proporcionar un driver a NeuHapticsProvider para activarla. nativeHapticsDriver adapta un módulo con impactAsync, notificationAsync y selectionAsync. Sin proveedor no se solicita vibración. El intervalo predeterminado es de 80 ms. Las pruebas comprueban la llamada al driver, sin inferir vibración física.
 
 ## Desarrollo
 

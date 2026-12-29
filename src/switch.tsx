@@ -49,7 +49,11 @@ export function NeuSwitch({
       </View>
       <View style={{ ...center, minHeight: 48, width: size === 'lg' ? 72 : 64, flexShrink: 0 }}>
         <Switch
-          style={{ transform: [{ scale: size === 'sm' ? 0.85 : size === 'lg' ? 1.15 : 1 }] }}
+          // RN sets alignSelf to flex-start on iOS, overriding the centered native slot.
+          style={{
+            alignSelf: 'center',
+            transform: [{ scale: size === 'sm' ? 0.85 : size === 'lg' ? 1.15 : 1 }],
+          }}
           value={active}
           disabled={off}
           accessibilityLabel={label}

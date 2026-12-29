@@ -199,9 +199,59 @@ final class ParityTests: XCTestCase {
         check("Paris")
         XCTAssertFalse(element("Roma").exists)
     }
+    func testOtp() {
+        continueAfterFailure = false
+        app.launch()
+        check("17-ready")
+        capture("17light")
+        app.coordinate(withNormalizedOffset:CGVector(dx:0.11,dy:0.20)).tap()
+        XCTAssertTrue(app.keys["1"].firstMatch.waitForExistence(timeout:4))
+        for digit in ["1","2","3","4"] { app.keys[digit].firstMatch.tap() }
+        check("17-otp1234")
+    }
+    func testReview() {
+        continueAfterFailure = false
+        app.launch()
+        check("10-ready")
+        tap("Change","Reset")
+        tap("Reset","Change")
+        let locked = app.textFields["Solo lectura"].firstMatch
+        XCTAssertTrue(locked.waitForExistence(timeout:4))
+        locked.coordinate(withNormalizedOffset:CGVector(dx:0.5,dy:0.5)).tap()
+        XCTAssertFalse(app.keyboards.firstMatch.waitForExistence(timeout:0.8))
+        XCTAssertEqual(locked.value as? String, "Fijo")
+        capture("10readonly")
+        tap("Next","15-ready")
+        tap("Move later Ventas","15-ba")
+        capture("15moved")
+        tap("Next","17-ready")
+        capture("17light")
+        tap("Next","22-ready")
+        checkOverlays()
+        tap("Next","24-ready")
+        tap("Confirmar","Confirm")
+        capture("24confirm")
+        tap("Cancel","24-no")
+        tap("Next","25-ready")
+        tap("Lateral","Destinos")
+        capture("25side")
+        tap("Roma","25-r")
+        tap("Next","26-ready")
+        tap("Quick actions","Paris")
+        capture("26dial")
+        tap("Roma","26-r")
+        tap("Next","28-ready")
+        app.buttons["Fecha"].firstMatch.tap()
+        check("2024-02-29")
+        capture("28sheet")
+        tap("2024-02-29","28-d29")
+    }
     func testOverlays() {
         continueAfterFailure = false
         app.launch()
+        checkOverlays()
+    }
+    private func checkOverlays() {
         themes("22")
         tap("Opciones","Paris")
         capture("22menu")

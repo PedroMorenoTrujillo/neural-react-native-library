@@ -15,7 +15,9 @@ function nativeHost(name) {
         ? (host) => {
             if (host)
               host.measureInWindow = (callback) =>
-                name === 'View' ? callback(0, 0, 360, 800) : callback(10, 40, 260, 42);
+                name === 'View' || name === 'AnimatedView'
+                  ? callback(0, 0, 360, 800)
+                  : callback(10, 40, 260, 42);
             if (typeof ref === 'function') return ref(host);
             ref.current = host;
           }
@@ -50,7 +52,7 @@ require.cache[require.resolve('react-native')] = {
       cubic: (v) => v ** 3,
     },
     Animated: {
-      View: 'AnimatedView',
+      View: nativeHost('AnimatedView'),
       Image: function AnimatedImage(props) {
         return h('AnimatedImage', { ...props, instance: useId() });
       },
@@ -1279,9 +1281,31 @@ test('otp splits rows, strips non-digits, emits completion only on change and gu
     };
   await s.render(ui.NeuInputOtp, p);
   assert.equal(s.all('Pressable').length, 7);
+  assert.equal(
+    s
+      .all('View')
+      .filter(
+        (n) =>
+          n.props.importantForAccessibility === 'no-hide-descendants' &&
+          n.props.accessibilityElementsHidden,
+      ).length,
+    2,
+  );
+  assert.equal(s.all('TextInput').length, 1);
   assert.equal(s.all('TextInput')[0].props.textContentType, 'oneTimeCode');
+  const digits = () => s.all('Text').filter((n) => n.props.pointerEvents === 'none');
+  assert.equal(digits().length, 7);
+  assert.ok(
+    digits().every((n) => n.props.importantForAccessibility === 'no' && n.children.join('') === ''),
+  );
   for (let i = 0; i < 2; i++) await s.fire(s.all('TextInput')[0], 'onChangeText', 'a12-345678');
   assert.deepEqual(events, ['1234567', 'done1234567']);
+  assert.equal(
+    digits()
+      .map((n) => n.children.join(''))
+      .join(''),
+    '1234567',
+  );
   await s.render(ui.NeuInputOtp, { ...p, readonly: true, length: 50 });
   assert.equal(s.all('Pressable').length, 12);
   await s.fire(s.all('TextInput')[0], 'onChangeText', '1');
@@ -1562,6 +1586,11 @@ test('single choice folds accents, resets query on reopen, forwards touch and st
     };
   await s.render(ui.NeuSelect, props);
   await s.fire(s.by('Choice'));
+  const fixed = s.all('AnimatedView').find((n) => n.props.collapsable === false);
+  assert.ok(fixed && style(fixed).opacity);
+  const popup = s.all('View').find((n) => n.props.accessibilityViewIsModal);
+  assert.ok(popup);
+  assert.equal(style(popup).opacity, undefined);
   await s.fire(s.by('Search options'), 'onChangeText', 'CAFE');
   assert.ok(!s.by('Alpha'));
   await s.fire(s.by('Café'));

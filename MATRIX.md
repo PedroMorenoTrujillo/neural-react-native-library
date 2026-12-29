@@ -1,6 +1,6 @@
 # Matriz de paridad de Neural Native
 
-Generada con `npm run build && node tests/audit.cjs ../neural-native` desde `33e8f388cfc0eb4df42f83cffa85b964cde6cdef` y los tipos de este checkout. Las ramas de corrección se indican por separado. Una coincidencia de nombres o de una escena no certifica el resto de variantes. Ver [medidas y diferencias](PARITY.md).
+Generada con `npm run build && node tests/audit.cjs ../neural-native` desde `3884033c6e10ed978b135cec1a4c1ab6f629983c` y los tipos de este checkout. La [PR de Angular Native](https://github.com/PedroMorenoTrujillo/neural-native/pull/23) agrupa las correcciones. Las escenas históricas conservan sus referencias en PARITY.md. Una coincidencia de nombres o de una escena no certifica el resto de variantes. Ver [medidas y diferencias](PARITY.md).
 
 El símbolo ! indica un argumento obligatorio. Los valores tras = proceden de señales o parámetros desestructurados. Los valores resueltos dentro de hooks se consultan en el enlace de implementación. La lista CSS incluye reglas locales y clases usadas de mobile.css. Las fórmulas de tema describen la equivalencia que se debe comprobar en React. El listado de lecturas directas de tokens puede excluir estilos heredados o calculados.
 
@@ -144,7 +144,7 @@ Otros tokens base sin variable CSS directa
 
 ## badge
 
-Escena 0 · [neu-badge](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/badge/badge.ts) · [NeuBadge](src/badge.tsx) · referencia `33e8f38`
+Escena 0 · [neu-badge](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/badge/badge.ts) · [NeuBadge](src/badge.tsx) · referencia `3884033`
 
 - Angular `input label<string> = !` · `input tone<NeuTone> = 'neutral'`
 - React `label: string = !` · `tone: NeuTone = 'neutral'`
@@ -162,7 +162,7 @@ Escena 0 · [neu-badge](https://github.com/PedroMorenoTrujillo/neural-native/blo
 
 ## divider
 
-Escena 0 · [neu-divider](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/divider/divider.ts) · [NeuDivider](src/divider.tsx) · referencia `33e8f38`
+Escena 0 · [neu-divider](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/divider/divider.ts) · [NeuDivider](src/divider.tsx) · referencia `3884033`
 
 - Angular `input orientation<'horizontal' &#124; 'vertical'> = 'horizontal'`
 - React `orientation: "horizontal" &#124; "vertical" = 'horizontal'`
@@ -179,7 +179,7 @@ Escena 0 · [neu-divider](https://github.com/PedroMorenoTrujillo/neural-native/b
 
 ## spinner
 
-Escena 0 · [neu-spinner](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/spinner/spinner.ts) · [NeuSpinner](src/spinner.tsx) · referencia `16eef02`
+Escena 0 · [neu-spinner](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/spinner/spinner.ts) · [NeuSpinner](src/spinner.tsx) · referencia `3884033`
 
 - Angular `input label = 'Loading'` · `input size<'small' &#124; 'large'> = 'small'` · `input active = true` · `input showLabel = false` · `input tone<NeuTone> = 'brand'`
 - React `label: string = 'Loading'` · `size: "small" &#124; "large" = 'small'` · `active: boolean = true` · `showLabel: boolean = false` · `tone: NeuTone = 'brand'`
@@ -196,7 +196,7 @@ Escena 0 · [neu-spinner](https://github.com/PedroMorenoTrujillo/neural-native/b
 
 ## progress-bar
 
-Escena 0 · [neu-progress-bar](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/progress-bar/progress-bar.ts) · [NeuProgressBar](src/progress-bar.tsx) · referencia `33e8f38`
+Escena 0 · [neu-progress-bar](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/progress-bar/progress-bar.ts) · [NeuProgressBar](src/progress-bar.tsx) · referencia `3884033`
 
 - Angular `input label<string> = !` · `input value = 0` · `input max = 100` · `input tone<NeuTone> = 'brand'`
 - React `label: string = !` · `value: number = 0` · `max: number = 100` · `tone: NeuTone = 'brand'`
@@ -214,10 +214,11 @@ Escena 0 · [neu-progress-bar](https://github.com/PedroMorenoTrujillo/neural-nat
 
 ## card
 
-Escena 1 · [neu-card](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/card/card.ts) · [NeuCard](src/card.tsx) · referencia `33e8f38`
+Escena 1 · [neu-card](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/card/card.ts) · [NeuCard](src/card.tsx) · referencia `3884033`
 
 - Angular `input title = ''` · `input description = ''` · `input variant<'surface' &#124; 'outlined' &#124; 'tonal'> = 'surface'`
 - React `title: string` · `description: string` · `variant: "surface" &#124; "tonal" &#124; "outlined" = 'surface'` · `header: ReactNode` · `footer: ReactNode` · `children: ReactNode`
+- Valores omitidos en React que Angular inicializa explícitamente `title = ''` · `description = ''`
 - Modelos y salidas —
 - CSS `--neu-heading-line → fontSize * 1.5 (24px)` · `--neu-heading-size → fontSize * 1.125 (18px)` · `--neu-label-line → fontSize * 1.25 (20px)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-spacing → spacing (16px)` · `--neu-surface → surface (#ffffff)` · `--neu-surface-border → surfaceBorder (#e1e6ed)` · `--neu-surface-radius → radius * 4 / 3 (16px)` · `--neu-text → text (#172033)` · `--neu-tonal → tonal (#e9edfc)`
 - Lecturas React `fontSize` · `muted` · `spacing` · `text` · módulos `styles`
@@ -231,10 +232,11 @@ Escena 1 · [neu-card](https://github.com/PedroMorenoTrujillo/neural-native/blob
 
 ## form-field
 
-Escena 1 · [neu-form-field](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/form-field/form-field.ts) · [NeuFormField](src/form-field.tsx) · referencia `33e8f38`
+Escena 1 · [neu-form-field](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/form-field/form-field.ts) · [NeuFormField](src/form-field.tsx) · referencia `3884033`
 
 - Angular `input label<string> = !` · `input required = false` · `input invalid = false` · `input error = ''` · `input hint = ''`
 - React `label: string = !` · `labelId: string` · `required: boolean` · `invalid: boolean` · `error: string` · `hint: string` · `children: ReactNode &#124; ((labelId: string) => ReactNode)`
+- Valores omitidos en React que Angular inicializa explícitamente `required = false` · `invalid = false` · `error = ''` · `hint = ''`
 - Modelos y salidas —
 - CSS `--neu-border → border (#a5afbf)` · `--neu-caption-line → fontSize * 1.125 (18px)` · `--neu-caption-size → fontSize * 0.8125 (13px)` · `--neu-control-radius → radius * 5 / 6 (10px)` · `--neu-danger-ink → neuTonePalette(t, "danger").ink (#b3261e)` · `--neu-label-line → fontSize * 1.25 (20px)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-space-6 → spacing * 0.375 (6px)` · `--neu-surface → surface (#ffffff)` · `--neu-text → text (#172033)`
 - Lecturas React `spacing` · módulos `styles`
@@ -248,10 +250,11 @@ Escena 1 · [neu-form-field](https://github.com/PedroMorenoTrujillo/neural-nativ
 
 ## stats-card
 
-Escena 1 · [neu-stats-card](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/stats-card/stats-card.ts) · [NeuStatsCard](src/stats-card.tsx) · referencia `33e8f38`
+Escena 1 · [neu-stats-card](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/stats-card/stats-card.ts) · [NeuStatsCard](src/stats-card.tsx) · referencia `3884033`
 
 - Angular `input label<string> = !` · `input value<string &#124; number> = !` · `input change = ''` · `input description = ''` · `input svg = ''` · `input tone<NeuTone> = 'brand'`
 - React `label: string = !` · `value: string &#124; number = !` · `change: string` · `description: string` · `svg: string` · `tone: NeuTone = 'brand'` · `children: ReactNode`
+- Valores omitidos en React que Angular inicializa explícitamente `change = ''` · `description = ''` · `svg = ''`
 - Modelos y salidas —
 - CSS `--neu-caption-line → fontSize * 1.125 (18px)` · `--neu-caption-size → fontSize * 0.8125 (13px)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-metric-line → fontSize * 2.375 (38px)` · `--neu-metric-size → fontSize * 2 (32px)` · `--neu-muted → muted (#596477)` · `--neu-surface → surface (#ffffff)` · `--neu-surface-border → surfaceBorder (#e1e6ed)` · `--neu-surface-radius → radius * 4 / 3 (16px)` · `--neu-text → text (#172033)`
 - Estilos enlazados en Angular `backgroundColor = palette().tonal`
@@ -266,11 +269,12 @@ Escena 1 · [neu-stats-card](https://github.com/PedroMorenoTrujillo/neural-nativ
 
 ## empty-state
 
-Escena 1 · [neu-empty-state](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/empty-state/empty-state.ts) · [NeuEmptyState](src/empty-state.tsx) · referencia `33e8f38`
+Escena 1 · [neu-empty-state](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/empty-state/empty-state.ts) · [NeuEmptyState](src/empty-state.tsx) · referencia `3884033`
 
 - Componentes internos y sus estilos [NeuButton](#button)
 - Angular `input title<string> = !` · `input description = ''` · `input actionLabel = ''` · `output action<void>`
 - React `title: string = !` · `description: string = ''` · `actionLabel: string` · `onAction: (() => void)` · `children: ReactNode`
+- Valores omitidos en React que Angular inicializa explícitamente `actionLabel = ''`
 - Modelos y salidas `action → onAction`
 - CSS `--neu-heading-size → fontSize * 1.125 (18px)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-surface → surface (#ffffff)` · `--neu-surface-radius → radius * 4 / 3 (16px)` · `--neu-text → text (#172033)` · `--neu-tonal → tonal (#e9edfc)`
 - Lecturas React — · módulos `button` · `styles`
@@ -284,10 +288,11 @@ Escena 1 · [neu-empty-state](https://github.com/PedroMorenoTrujillo/neural-nati
 
 ## avatar
 
-Escena 2 · [neu-avatar](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/avatar/avatar.ts) · [NeuAvatar](src/avatar.tsx) · referencia `33e8f38`
+Escena 2 · [neu-avatar](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/avatar/avatar.ts) · [NeuAvatar](src/avatar.tsx) · referencia `3884033`
 
 - Angular `input label<string> = !` · `input uri = ''` · `input tone<NeuTone> = 'brand'` · `input size<NeuSize> = 'lg'`
-- React `label: string = !` · `uri: string` · `tone: NeuTone` · `size: NeuSize`
+- React `label: string = !` · `uri: string` · `tone: NeuTone = 'brand'` · `size: NeuSize = 'lg'`
+- Valores omitidos en React que Angular inicializa explícitamente `uri = ''`
 - Modelos y salidas —
 - CSS `--neu-danger-ink → neuTonePalette(t, "danger").ink (#b3261e)` · `--neu-heading-size → fontSize * 1.125 (18px)` · `--neu-text → text (#172033)` · `--neu-tonal → tonal (#e9edfc)`
 - Estilos enlazados en Angular `backgroundColor = palette().tonal` · `borderRadius = diameter() / 2` · `color = palette().ink` · `fontSize = initialSize()` · `height = diameter()` · `width = diameter()`
@@ -302,7 +307,7 @@ Escena 2 · [neu-avatar](https://github.com/PedroMorenoTrujillo/neural-native/bl
 
 ## avatar-group
 
-Escena 2 · [neu-avatar-group](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/avatar-group/avatar-group.ts) · [NeuAvatarGroup](src/avatar-group.tsx) · referencia `33e8f38`
+Escena 2 · [neu-avatar-group](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/avatar-group/avatar-group.ts) · [NeuAvatarGroup](src/avatar-group.tsx) · referencia `3884033`
 
 - Componentes internos y sus estilos [NeuAvatar](#avatar)
 - Angular `input items<readonly (NeuOption & { readonly uri?: string; readonly tone?: NeuTone })[]> = []` · `input max = 4` · `input moreLabel = 'more people'` · `input tone<NeuTone> = 'brand'` · `input size<NeuSize> = 'md'`
@@ -321,7 +326,7 @@ Escena 2 · [neu-avatar-group](https://github.com/PedroMorenoTrujillo/neural-nat
 
 ## timeline
 
-Escena 2 · [neu-timeline](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/timeline/timeline.ts) · [NeuTimeline](src/timeline.tsx) · referencia `33e8f38`
+Escena 2 · [neu-timeline](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/timeline/timeline.ts) · [NeuTimeline](src/timeline.tsx) · referencia `3884033`
 
 - Angular `input label = 'Timeline'` · `input completedLabel = 'Completed'` · `input pendingLabel = 'Pending'` · `input items<readonly (NeuOption & { readonly date?: string; readonly done?: boolean })[]> = []`
 - React `label: string = 'Timeline'` · `completedLabel: string = 'Completed'` · `pendingLabel: string = 'Pending'` · `items: readonly (NeuOption & { readonly date?: string; readonly done?: boolean; })[] = []`
@@ -338,7 +343,7 @@ Escena 2 · [neu-timeline](https://github.com/PedroMorenoTrujillo/neural-native/
 
 ## meter-group
 
-Escena 2 · [neu-meter-group](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/meter-group/meter-group.ts) · [NeuMeterGroup](src/meter-group.tsx) · referencia `33e8f38`
+Escena 2 · [neu-meter-group](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/meter-group/meter-group.ts) · [NeuMeterGroup](src/meter-group.tsx) · referencia `3884033`
 
 - Angular `input label = 'Distribution'` · `input items<readonly (NeuOption & { readonly value: number })[]> = []` · `input max<number> = undefined` · `input tone<NeuTone> = 'brand'`
 - React `label: string = 'Distribution'` · `items: readonly (NeuOption & { readonly value: number; })[] = []` · `max: number` · `tone: NeuTone = 'brand'`
@@ -356,10 +361,11 @@ Escena 2 · [neu-meter-group](https://github.com/PedroMorenoTrujillo/neural-nati
 
 ## button
 
-Escena 3 · [neu-button](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/button/button.ts) · [NeuButton](src/button.tsx) · referencia `33e8f38`
+Escena 3 · [neu-button](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/button/button.ts) · [NeuButton](src/button.tsx) · referencia `3884033`
 
 - Angular `input haptic<NeuHapticFeedback &#124; false> = 'press'` · `input label<string> = !` · `input accessibilityLabel = ''` · `input variant<NeuVariant> = 'solid'` · `input tone<NeuTone> = 'brand'` · `input size<NeuSize> = 'md'` · `input fullWidth = false` · `input disabled = false` · `input loading = false` · `output pressed<PressEvent>`
 - React `label: string = !` · `accessibilityLabel: string` · `variant: NeuVariant = 'solid'` · `tone: NeuTone = 'brand'` · `size: NeuSize = 'md'` · `fullWidth: boolean = false` · `disabled: boolean = false` · `loading: boolean = false` · `haptic: Feedback = 'press'` · `onPressed: ((event: GestureResponderEvent) => void)`
+- Valores omitidos en React que Angular inicializa explícitamente `accessibilityLabel = ''`
 - Modelos y salidas `pressed → onPressed`
 - CSS `--neu-accent → accent (#006ee6)` · `--neu-border → border (#a5afbf)` · `--neu-duration → duration (120ms)` · `--neu-font-size → fontSize (16px)` · `--neu-on-accent → onAccent (#ffffff)` · `--neu-radius → radius (12px)` · `--neu-tonal → tonal (#eff6ff)`
 - Estilos enlazados en Angular `alignSelf = fullWidth() ? 'stretch' : 'flex-start'` · `backgroundColor = background()` · `borderColor = variant() === 'outline' ? palette().color : 'transparent'` · `color = loadingColor()` · `fontSize = fontSize()` · `width = fullWidth() ? '100%' : null`
@@ -374,7 +380,7 @@ Escena 3 · [neu-button](https://github.com/PedroMorenoTrujillo/neural-native/bl
 
 ## icon-button
 
-Escena 3 · [neu-icon-button](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/icon-button/icon-button.ts) · [NeuIconButton](src/icon-button.tsx) · referencia `33e8f38`
+Escena 3 · [neu-icon-button](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/icon-button/icon-button.ts) · [NeuIconButton](src/icon-button.tsx) · referencia `3884033`
 
 - Angular `input haptic<NeuHapticFeedback &#124; false> = 'press'` · `input label<string> = !` · `input svg<string> = !` · `input variant<NeuVariant> = 'tonal'` · `input tone<NeuTone> = 'brand'` · `input disabled = false` · `input loading = false` · `output pressed<PressEvent>`
 - React `svg: string = !` · `label: string = !` · `variant: import("./foundation").NeuVariant = 'tonal'` · `tone: import("./foundation").NeuTone = 'brand'` · `disabled: boolean = false` · `loading: boolean = false` · `haptic: import("./control").Feedback = 'press'` · `onPressed: ((event: import("react-native").GestureResponderEvent) => void)`
@@ -392,7 +398,7 @@ Escena 3 · [neu-icon-button](https://github.com/PedroMorenoTrujillo/neural-nati
 
 ## chip
 
-Escena 3 · [neu-chip](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/chip/chip.ts) · [NeuChip](src/chip.tsx) · referencia `33e8f38`
+Escena 3 · [neu-chip](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/chip/chip.ts) · [NeuChip](src/chip.tsx) · referencia `3884033`
 
 - Angular `input label<string> = !` · `input tone<NeuTone> = 'brand'` · `model selected = false` · `input selectable = true` · `input removable = false` · `input disabled = false` · `input removeLabel = 'Remove'` · `output removed<void>`
 - React `label: string = !` · `tone: NeuTone = 'brand'` · `selected: boolean` · `defaultSelected: boolean = false` · `onSelectedChange: ((value: boolean) => void)` · `selectable: boolean = true` · `removable: boolean = false` · `disabled: boolean = false` · `removeLabel: string = 'Remove'` · `onRemoved: (() => void)`
@@ -410,10 +416,11 @@ Escena 3 · [neu-chip](https://github.com/PedroMorenoTrujillo/neural-native/blob
 
 ## checkbox
 
-Escena 4 · [neu-checkbox](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/checkbox/checkbox.ts) · [NeuCheckbox](src/checkbox.tsx) · referencia `33e8f38`
+Escena 4 · [neu-checkbox](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/checkbox/checkbox.ts) · [NeuCheckbox](src/checkbox.tsx) · referencia `3884033`
 
 - Angular `input haptic<NeuHapticFeedback &#124; false> = 'selection'` · `input label<string> = !` · `input labelPosition<'left' &#124; 'right'> = 'right'` · `model checked = false` · `input disabled = false` · `input readonly = false` · `input invalid = false` · `input touched = false` · `input error = ''` · `output touch<void>`
 - React `label: string = !` · `labelPosition: "left" &#124; "right" = 'right'` · `checked: boolean` · `defaultChecked: boolean = false` · `onCheckedChange: ((value: boolean) => void)` · `disabled: boolean = false` · `readonly: boolean = false` · `invalid: boolean = false` · `touched: boolean` · `error: string` · `onTouch: (() => void)` · `haptic: Feedback = 'selection'`
+- Valores omitidos en React que Angular inicializa explícitamente `touched = false` · `error = ''`
 - Modelos y salidas `checked → defaultChecked, onCheckedChange` · `touch → onTouch`
 - CSS `--neu-accent → accent (#3155d9)` · `--neu-border → border (#a5afbf)` · `--neu-danger-ink → neuTonePalette(t, "danger").ink (#b3261e)` · `--neu-row-line → fontSize * 1.3125 (21px)` · `--neu-row-size → fontSize * 0.9375 (15px)` · `--neu-text → text (#172033)`
 - Estilos enlazados en Angular `borderColor = invalid() ? errorColor() : undefined` · `borderWidth = invalid() ? 2 : 1`
@@ -428,10 +435,11 @@ Escena 4 · [neu-checkbox](https://github.com/PedroMorenoTrujillo/neural-native/
 
 ## switch
 
-Escena 4 · [neu-switch](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/switch/switch.ts) · [NeuSwitch](src/switch.tsx) · referencia `33e8f38`
+Escena 4 · [neu-switch](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/switch/switch.ts) · [NeuSwitch](src/switch.tsx) · referencia `3884033`
 
 - Angular `input haptic<NeuHapticFeedback &#124; false> = 'selection'` · `input label<string> = !` · `input labelPosition<'left' &#124; 'right'> = 'left'` · `input size<NeuSize> = 'md'` · `input hint = ''` · `input error = ''` · `model checked = false` · `input disabled = false` · `input readonly = false` · `input invalid = false` · `input touched = false` · `output touch<void>`
 - React `size: NeuSize = 'md'` · `hint: string = ''` · `label: string = !` · `labelPosition: "left" &#124; "right" = 'left'` · `checked: boolean` · `defaultChecked: boolean = false` · `onCheckedChange: ((value: boolean) => void)` · `disabled: boolean = false` · `readonly: boolean = false` · `invalid: boolean = false` · `touched: boolean` · `error: string` · `onTouch: (() => void)` · `haptic: import("./control").Feedback = 'selection'`
+- Valores omitidos en React que Angular inicializa explícitamente `error = ''` · `touched = false`
 - Modelos y salidas `checked → defaultChecked, onCheckedChange` · `touch → onTouch`
 - CSS `--neu-danger-ink → neuTonePalette(t, "danger").ink (#b3261e)` · `--neu-muted → muted (#596477)` · `--neu-row-size → fontSize * 0.9375 (15px)` · `--neu-text → text (#172033)`
 - Lecturas React `accent` · `border` · `danger` · `muted` · `text` · módulos `checkbox` · `control` · `foundation` · `haptics` · `styles`
@@ -445,10 +453,11 @@ Escena 4 · [neu-switch](https://github.com/PedroMorenoTrujillo/neural-native/bl
 
 ## radio
 
-Escena 4 · [neu-radio](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/radio/radio.ts) · [NeuRadioGroup](src/radio.tsx) · referencia `33e8f38`
+Escena 4 · [neu-radio](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/radio/radio.ts) · [NeuRadioGroup](src/radio.tsx) · referencia `3884033`
 
 - Angular `input haptic<NeuHapticFeedback &#124; false> = 'selection'` · `input label<string> = !` · `input options<readonly NeuOption[]> = []` · `model value = ''` · `input disabled = false` · `input readonly = false` · `input invalid = false` · `input touched = false` · `input error = ''` · `output touch<void>`
 - React `label: string = !` · `options: readonly NeuOption[] = []` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((value: string) => void)` · `disabled: boolean = false` · `readonly: boolean = false` · `invalid: boolean = false` · `touched: boolean` · `error: string` · `onTouch: (() => void)` · `haptic: Feedback = 'selection'`
+- Valores omitidos en React que Angular inicializa explícitamente `touched = false` · `error = ''`
 - Modelos y salidas `value → defaultValue, onValueChange` · `touch → onTouch`
 - CSS `--neu-accent → accent` · `--neu-caption-line → fontSize * 1.125 (18px)` · `--neu-caption-size → fontSize * 0.8125 (13px)` · `--neu-danger → danger (#dc2626)` · `--neu-danger-ink → neuTonePalette(t, "danger").ink (#b3261e)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-row-line → fontSize * 1.3125 (21px)` · `--neu-row-size → fontSize * 0.9375 (15px)` · `--neu-text → text (#172033)` · `--neu-tonal → tonal (#e9edfc)`
 - Lecturas React `accent` · `danger` · `muted` · módulos `control` · `foundation` · `haptics` · `styles`
@@ -462,7 +471,7 @@ Escena 4 · [neu-radio](https://github.com/PedroMorenoTrujillo/neural-native/blo
 
 ## rating
 
-Escena 4 · [neu-rating](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/rating/rating.ts) · [NeuRating](src/rating.tsx) · referencia `33e8f38`
+Escena 4 · [neu-rating](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/rating/rating.ts) · [NeuRating](src/rating.tsx) · referencia `3884033`
 
 - Angular `input label<string> = !` · `model value = 0` · `input max = 5` · `input disabled = false` · `input readonly = false` · `input clearable = true` · `input clearLabel = 'Clear rating'` · `output touch<void>`
 - React `label: string = !` · `value: number` · `defaultValue: number = 0` · `onValueChange: ((value: number) => void)` · `max: number = 5` · `disabled: boolean = false` · `readonly: boolean = false` · `clearable: boolean = true` · `clearLabel: string = 'Clear rating'` · `onTouch: (() => void)`
@@ -479,7 +488,7 @@ Escena 4 · [neu-rating](https://github.com/PedroMorenoTrujillo/neural-native/bl
 
 ## button-group
 
-Escena 5 · [neu-button-group](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/button-group/button-group.ts) · [NeuButtonGroup](src/button-group.tsx) · referencia `33e8f38`
+Escena 5 · [neu-button-group](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/button-group/button-group.ts) · [NeuButtonGroup](src/button-group.tsx) · referencia `3884033`
 
 - Angular `input label = 'Actions'` · `input items<readonly NeuOption[]> = []` · `input disabled = false` · `input tone<NeuTone> = 'brand'` · `output activated<string>`
 - React `label: string = 'Actions'` · `items: readonly NeuOption[] = []` · `tone: NeuTone = 'brand'` · `disabled: boolean = false` · `onActivated: ((id: string) => void)`
@@ -497,7 +506,7 @@ Escena 5 · [neu-button-group](https://github.com/PedroMorenoTrujillo/neural-nat
 
 ## toggle-button-group
 
-Escena 5 · [neu-toggle-button-group](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/toggle-button-group/toggle-button-group.ts) · [NeuToggleButtonGroup](src/toggle-button-group.tsx) · referencia `33e8f38`
+Escena 5 · [neu-toggle-button-group](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/toggle-button-group/toggle-button-group.ts) · [NeuToggleButtonGroup](src/toggle-button-group.tsx) · referencia `3884033`
 
 - Angular `input label<string> = !` · `input options<readonly NeuOption[]> = []` · `model value<readonly string[]> = []` · `input multiple = false` · `input disabled = false` · `input tone<NeuTone> = 'brand'` · `output touch<void>`
 - React `label: string = !` · `options: readonly NeuOption[] = []` · `tone: NeuTone = 'brand'` · `disabled: boolean = false` · `value: readonly string[]` · `defaultValue: readonly string[] = []` · `multiple: boolean = false` · `onTouch: (() => void)` · `onValueChange: ((value: readonly string[]) => void)`
@@ -515,7 +524,7 @@ Escena 5 · [neu-toggle-button-group](https://github.com/PedroMorenoTrujillo/neu
 
 ## toolbar
 
-Escena 5 · [neu-toolbar](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/toolbar/toolbar.ts) · [NeuToolbar](src/toolbar.tsx) · referencia `33e8f38`
+Escena 5 · [neu-toolbar](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/toolbar/toolbar.ts) · [NeuToolbar](src/toolbar.tsx) · referencia `3884033`
 
 - Angular `input label = 'Toolbar'` · `input actions<readonly NeuToolbarAction[]> = []` · `input disabled = false` · `output activated<string>`
 - React `label: string = 'Toolbar'` · `actions: readonly NeuToolbarAction[] = []` · `disabled: boolean = false` · `onActivated: ((id: string) => void)` · `children: ReactNode`
@@ -533,7 +542,7 @@ Escena 5 · [neu-toolbar](https://github.com/PedroMorenoTrujillo/neural-native/b
 
 ## nav
 
-Escena 5 · [neu-nav](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/nav/nav.ts) · [NeuNav](src/nav.tsx) · referencia `33e8f38`
+Escena 5 · [neu-nav](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/nav/nav.ts) · [NeuNav](src/nav.tsx) · referencia `3884033`
 
 - Angular `input label = 'Navigation'` · `input items<readonly NeuNavItem[]> = []` · `model value = ''` · `input disabled = false` · `output navigate<string>`
 - React `label: string = 'Navigation'` · `items: readonly NeuNavItem[] = []` · `disabled: boolean = false` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((value: string) => void)` · `onNavigate: ((id: string) => void)`
@@ -550,7 +559,7 @@ Escena 5 · [neu-nav](https://github.com/PedroMorenoTrujillo/neural-native/blob/
 
 ## breadcrumb
 
-Escena 6 · [neu-breadcrumb](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/breadcrumb/breadcrumb.ts) · [NeuBreadcrumb](src/breadcrumb.tsx) · referencia `33e8f38`
+Escena 6 · [neu-breadcrumb](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/breadcrumb/breadcrumb.ts) · [NeuBreadcrumb](src/breadcrumb.tsx) · referencia `3884033`
 
 - Angular `input items<readonly NeuBreadcrumbItem[]> = !` · `input separator = '›'` · `input expandLabel = 'Show full path'` · `input collapseLabel = 'Collapse path'` · `output selected<NeuBreadcrumbItem>`
 - React `items: readonly NeuBreadcrumbItem[] = !` · `separator: string = '›'` · `expandLabel: string = 'Show full path'` · `collapseLabel: string = 'Collapse path'` · `onSelected: ((item: NeuBreadcrumbItem) => void)`
@@ -567,7 +576,7 @@ Escena 6 · [neu-breadcrumb](https://github.com/PedroMorenoTrujillo/neural-nativ
 
 ## detail-list
 
-Escena 6 · [neu-detail-list](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/detail-list/detail-list.ts) · [NeuDetailList](src/detail-list.tsx) · referencia `33e8f38`
+Escena 6 · [neu-detail-list](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/detail-list/detail-list.ts) · [NeuDetailList](src/detail-list.tsx) · referencia `3884033`
 
 - Angular `input items<readonly NeuDetailItem[]> = !` · `input columns = 3` · `input emptyValue = '—'` · `output action<NeuDetailItem>`
 - React `items: readonly NeuDetailItem[] = !` · `columns: number = 3` · `emptyValue: string = '—'` · `onAction: ((item: NeuDetailItem) => void)`
@@ -585,7 +594,7 @@ Escena 6 · [neu-detail-list](https://github.com/PedroMorenoTrujillo/neural-nati
 
 ## pagination
 
-Escena 6 · [neu-pagination](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/pagination/pagination.ts) · [NeuPagination](src/pagination.tsx) · referencia `33e8f38`
+Escena 6 · [neu-pagination](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/pagination/pagination.ts) · [NeuPagination](src/pagination.tsx) · referencia `3884033`
 
 - Angular `input total<number> = !` · `input pageSize = 10` · `model page = 1` · `input maxVisible = 7` · `input emptyLabel = 'No pages'` · `input pageLabel = 'Page'` · `input previousLabel = 'Previous page'` · `input nextLabel = 'Next page'`
 - React `total: number = !` · `pageSize: number = 10` · `page: number` · `defaultPage: number = 1` · `onPageChange: ((n: number) => void)` · `maxVisible: number = 7` · `emptyLabel: string = 'No pages'` · `pageLabel: string = 'Page'` · `previousLabel: string = 'Previous page'` · `nextLabel: string = 'Next page'`
@@ -602,9 +611,8 @@ Escena 6 · [neu-pagination](https://github.com/PedroMorenoTrujillo/neural-nativ
 
 ## accordion
 
-Escena 7 · [neu-accordion](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/accordion/accordion.ts) · [NeuAccordion](src/accordion.tsx) · referencia `33e8f38`
+Escena 7 · [neu-accordion](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/accordion/accordion.ts) · [NeuAccordion](src/accordion.tsx) · referencia `3884033`
 
-- Prueba temporal de plegado con la rama local `feature/collapse-focus` (`a4c994c`).
 - Angular `input items<readonly NeuOption[]> = []` · `model expanded<readonly string[]> = []` · `input multiple = false` · `input disabled = false`
 - React `items: readonly NeuOption[] = []` · `expanded: readonly string[]` · `defaultExpanded: readonly string[] = []` · `onExpandedChange: ((ids: readonly string[]) => void)` · `multiple: boolean = false` · `disabled: boolean = false`
 - Modelos y salidas `expanded → defaultExpanded, onExpandedChange`
@@ -621,9 +629,8 @@ Escena 7 · [neu-accordion](https://github.com/PedroMorenoTrujillo/neural-native
 
 ## panel
 
-Escena 8 · [neu-panel](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/panel/panel.ts) · [NeuPanel](src/panel.tsx) · referencia `33e8f38`
+Escena 8 · [neu-panel](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/panel/panel.ts) · [NeuPanel](src/panel.tsx) · referencia `3884033`
 
-- Prueba temporal de plegado con la rama local `feature/collapse-focus` (`a4c994c`).
 - Angular `input title<string> = !` · `model collapsed = false` · `input collapsible = true`
 - React `title: string = !` · `collapsed: boolean` · `defaultCollapsed: boolean = false` · `onCollapsedChange: ((value: boolean) => void)` · `collapsible: boolean = true` · `header: ReactNode` · `footer: ReactNode` · `children: ReactNode`
 - Modelos y salidas `collapsed → defaultCollapsed, onCollapsedChange`
@@ -639,12 +646,12 @@ Escena 8 · [neu-panel](https://github.com/PedroMorenoTrujillo/neural-native/blo
 
 ## alert
 
-Escena 9 · [neu-alert](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/alert/alert.ts) · [NeuAlert](src/alert.tsx) · referencia `33e8f38`
+Escena 9 · [neu-alert](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/alert/alert.ts) · [NeuAlert](src/alert.tsx) · referencia `3884033`
 
-- Prueba temporal de plegado con la rama local `feature/collapse-focus` (`a4c994c`).
 - Componentes internos y sus estilos [NeuIconButton](#icon-button)
 - Angular `input title = ''` · `input tone<NeuTone> = 'info'` · `input variant<NeuAlertVariant> = 'soft'` · `input showIcon = true` · `input svg = ''` · `input message<string> = !` · `model visible = true` · `input closable = false` · `input closeLabel = 'Close'` · `output closed<void>`
 - React `title: string` · `tone: NeuTone = 'info'` · `variant: NeuAlertVariant = 'soft'` · `showIcon: boolean = true` · `svg: string` · `message: string = !` · `visible: boolean` · `defaultVisible: boolean = true` · `onVisibleChange: ((value: boolean) => void)` · `closable: boolean = false` · `closeLabel: string = 'Close'` · `onClosed: (() => void)` · `children: ReactNode`
+- Valores omitidos en React que Angular inicializa explícitamente `title = ''` · `svg = ''`
 - Modelos y salidas `visible → defaultVisible, onVisibleChange` · `closed → onClosed`
 - CSS `--neu-accent → accent (#3155d9)` · `--neu-heading-size → fontSize * 1.125 (18px)` · `--neu-label-line → fontSize * 1.25 (20px)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-row-line → fontSize * 1.3125 (21px)` · `--neu-row-size → fontSize * 0.9375 (15px)` · `--neu-space-16 → spacing * 1 (16px)` · `--neu-surface → surface (#ffffff)` · `--neu-surface-border → surfaceBorder (#e1e6ed)` · `--neu-surface-radius → radius * 4 / 3 (16px)` · `--neu-text → text (#172033)`
 - Estilos enlazados en Angular `backgroundColor = variant() === 'soft' ? palette().tonal : 'transparent'` · `borderColor = variant() === 'outline' ? palette().color : palette().tonal`
@@ -659,10 +666,11 @@ Escena 9 · [neu-alert](https://github.com/PedroMorenoTrujillo/neural-native/blo
 
 ## input
 
-Escena 10 · [neu-input](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/input/input.ts) · [NeuInput](src/input.tsx) · referencia `33e8f38`
+Escena 10 · [neu-input](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/input/input.ts) · [NeuInput](src/input.tsx) · referencia `3884033`
 
 - Angular `model value = ''` · `input label<string> = !` · `input disabled = false` · `input readonly = false` · `input invalid = false` · `input touched = false` · `input hint = ''` · `input required = false` · `input requiredLabel = 'Required'` · `input error = ''` · `output touch<void>` · `input keyboardType<'default' &#124; 'email-address' &#124; 'numeric' &#124; 'phone-pad'> = 'default'`
-- React `keyboardType: "default" &#124; "email-address" &#124; "numeric" &#124; "phone-pad"` · `placeholder: string` · `maxLength: number` · `label: string = !` · `value: string` · `defaultValue: string` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string` · `error: string` · `hint: string`
+- React `keyboardType: "default" &#124; "email-address" &#124; "numeric" &#124; "phone-pad" = 'default'` · `placeholder: string = ''` · `maxLength: number` · `label: string = !` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string = 'Required'` · `error: string` · `hint: string = ''`
+- Valores omitidos en React que Angular inicializa explícitamente `disabled = false` · `readonly = false` · `invalid = false` · `touched = false` · `required = false` · `error = ''`
 - Modelos y salidas `value → defaultValue, onValueChange` · `touch → onTouch`
 - CSS `--neu-border → border (#a5afbf)` · `--neu-control-radius → radius * 5 / 6 (10px)` · `--neu-danger → danger (#b3261e)` · `--neu-danger-ink → neuTonePalette(t, "danger").ink (#b3261e)` · `--neu-font-size → fontSize (16px)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-space-6 → spacing * 0.375 (6px)` · `--neu-surface → surface (#ffffff)` · `--neu-text → text (#172033)`
 - Estilos enlazados en Angular `opacity = disabled() ? 0.45 : 1`
@@ -673,14 +681,15 @@ Escena 10 · [neu-input](https://github.com/PedroMorenoTrujillo/neural-native/bl
 - Movimiento y gestos Angular `touched` · React —
 - Estados y comprobaciones Teclado, límite, obligatorio, error y solo lectura.
 - Rendimiento Escena 10 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.6/33.8 y Angular 39.3/41.2. iOS React 32.7/33 y Angular 32.7/33.3. Muestra compartida, sin aislar el componente.
-- Límites El campo de solo lectura vuelve de deshabilitado con enabled=false en ambos y clickable=false en React frente a true en Angular. El teclado permanece cerrado. No se fuerza disabled=false.
+- Límites En el recorrido de revisión se probó la transición de deshabilitado a solo lectura, el valor intacto y la ausencia del teclado. Sin prueba física ni de lector de pantalla.
 
 ## textarea
 
-Escena 10 · [neu-textarea](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/textarea/textarea.ts) · [NeuTextarea](src/textarea.tsx) · referencia `33e8f38`
+Escena 10 · [neu-textarea](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/textarea/textarea.ts) · [NeuTextarea](src/textarea.tsx) · referencia `3884033`
 
 - Angular `model value = ''` · `input label<string> = !` · `input disabled = false` · `input readonly = false` · `input invalid = false` · `input touched = false` · `input hint = ''` · `input required = false` · `input requiredLabel = 'Required'` · `input error = ''` · `output touch<void>`
-- React `placeholder: string` · `maxLength: number` · `label: string = !` · `value: string` · `defaultValue: string` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string` · `error: string` · `hint: string`
+- React `placeholder: string = ''` · `maxLength: number` · `label: string = !` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string = 'Required'` · `error: string` · `hint: string = ''`
+- Valores omitidos en React que Angular inicializa explícitamente `disabled = false` · `readonly = false` · `invalid = false` · `touched = false` · `required = false` · `error = ''`
 - Modelos y salidas `value → defaultValue, onValueChange` · `touch → onTouch`
 - CSS `--neu-border → border (#a5afbf)` · `--neu-control-radius → radius * 5 / 6 (10px)` · `--neu-danger → danger (#b3261e)` · `--neu-danger-ink → neuTonePalette(t, "danger").ink (#b3261e)` · `--neu-font-size → fontSize (16px)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-surface → surface (#ffffff)` · `--neu-text → text (#172033)`
 - Estilos enlazados en Angular `opacity = disabled() ? 0.45 : 1`
@@ -695,11 +704,12 @@ Escena 10 · [neu-textarea](https://github.com/PedroMorenoTrujillo/neural-native
 
 ## password
 
-Escena 10 · [neu-password](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/password/password.ts) · [NeuPassword](src/password.tsx) · referencia `33e8f38`
+Escena 10 · [neu-password](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/password/password.ts) · [NeuPassword](src/password.tsx) · referencia `3884033`
 
 - Componentes internos y sus estilos [NeuIconButton](#icon-button)
 - Angular `model value = ''` · `input label<string> = !` · `input disabled = false` · `input readonly = false` · `input invalid = false` · `input touched = false` · `input hint = ''` · `input required = false` · `input requiredLabel = 'Required'` · `input error = ''` · `output touch<void>` · `model revealed = false` · `input showLabel = 'Show password'` · `input hideLabel = 'Hide password'`
-- React `revealed: boolean` · `defaultRevealed: boolean` · `onRevealedChange: ((v: boolean) => void)` · `showLabel: string` · `hideLabel: string` · `label: string = !` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string = 'Required'` · `error: string` · `hint: string = ''`
+- React `revealed: boolean` · `defaultRevealed: boolean = false` · `onRevealedChange: ((v: boolean) => void)` · `showLabel: string = 'Show password'` · `hideLabel: string = 'Hide password'` · `label: string = !` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string = 'Required'` · `error: string` · `hint: string = ''`
+- Valores omitidos en React que Angular inicializa explícitamente `disabled = false` · `readonly = false` · `invalid = false` · `touched = false` · `required = false` · `error = ''`
 - Modelos y salidas `value → defaultValue, onValueChange` · `revealed → defaultRevealed, onRevealedChange` · `touch → onTouch`
 - CSS `--neu-border → border (#a5afbf)` · `--neu-control-radius → radius * 5 / 6 (10px)` · `--neu-danger-ink → neuTonePalette(t, "danger").ink (#b3261e)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-surface → surface (#ffffff)` · `--neu-text → text (#172033)`
 - Lecturas React — · módulos `control` · `icon-button` · `text-field`
@@ -713,10 +723,11 @@ Escena 10 · [neu-password](https://github.com/PedroMorenoTrujillo/neural-native
 
 ## input-mask
 
-Escena 11 · [neu-input-mask](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/input-mask/input-mask.ts) · [NeuInputMask](src/input-mask.tsx) · referencia `33e8f38`
+Escena 11 · [neu-input-mask](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/input-mask/input-mask.ts) · [NeuInputMask](src/input-mask.tsx) · referencia `3884033`
 
 - Angular `model value = ''` · `input label<string> = !` · `input disabled = false` · `input readonly = false` · `input invalid = false` · `input touched = false` · `input hint = ''` · `input required = false` · `input requiredLabel = 'Required'` · `input error = ''` · `output touch<void>` · `input mask<string> = !` · `input keyboardType<'default' &#124; 'numeric' &#124; 'phone-pad'> = 'default'`
-- React `mask: string = !` · `keyboardType: "default" &#124; "numeric" &#124; "phone-pad"` · `label: string = !` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string = 'Required'` · `error: string` · `hint: string = ''`
+- React `mask: string = !` · `keyboardType: "default" &#124; "numeric" &#124; "phone-pad" = 'default'` · `label: string = !` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string = 'Required'` · `error: string` · `hint: string = ''`
+- Valores omitidos en React que Angular inicializa explícitamente `disabled = false` · `readonly = false` · `invalid = false` · `touched = false` · `required = false` · `error = ''`
 - Modelos y salidas `value → defaultValue, onValueChange` · `touch → onTouch`
 - CSS `--neu-border → border (#a5afbf)` · `--neu-control-radius → radius * 5 / 6 (10px)` · `--neu-danger-ink → neuTonePalette(t, "danger").ink (#b3261e)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-surface → surface (#ffffff)` · `--neu-text → text (#172033)`
 - Lecturas React `muted` · módulos `text-field`
@@ -730,7 +741,7 @@ Escena 11 · [neu-input-mask](https://github.com/PedroMorenoTrujillo/neural-nati
 
 ## number-input
 
-Escena 11 · [neu-number-input](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/number-input/number-input.ts) · [NeuNumberInput](src/number-input.tsx) · referencia `33e8f38`
+Escena 11 · [neu-number-input](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/number-input/number-input.ts) · [NeuNumberInput](src/number-input.tsx) · referencia `3884033`
 
 - Angular `input label<string> = !` · `model value = 0` · `input min = 0` · `input max = 100` · `input step = 1` · `input disabled = false` · `input readonly = false` · `input decreaseLabel = 'Decrease'` · `input increaseLabel = 'Increase'` · `output touch<void>`
 - React `label: string = !` · `value: number` · `defaultValue: number = 0` · `onValueChange: ((v: number) => void)` · `onTouch: (() => void)` · `min: number = 0` · `max: number = 100` · `step: number = 1` · `disabled: boolean = false` · `readonly: boolean = false` · `decreaseLabel: string = 'Decrease'` · `increaseLabel: string = 'Increase'`
@@ -747,11 +758,12 @@ Escena 11 · [neu-number-input](https://github.com/PedroMorenoTrujillo/neural-na
 
 ## inline-editor
 
-Escena 11 · [neu-inline-editor](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/inline-editor/inline-editor.ts) · [NeuInlineEditor](src/inline-editor.tsx) · referencia `33e8f38`
+Escena 11 · [neu-inline-editor](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/inline-editor/inline-editor.ts) · [NeuInlineEditor](src/inline-editor.tsx) · referencia `3884033`
 
 - Componentes internos y sus estilos [NeuButton](#button)
 - Angular `model value = ''` · `input label<string> = !` · `input disabled = false` · `input readonly = false` · `input invalid = false` · `input touched = false` · `input hint = ''` · `input required = false` · `input requiredLabel = 'Required'` · `input error = ''` · `output touch<void>` · `model editing = false` · `input placeholder = 'Tap to edit'` · `input saveLabel = 'Save'` · `input cancelLabel = 'Cancel'` · `output saved<string>` · `output cancelled<void>`
-- React `editing: boolean` · `defaultEditing: boolean` · `onEditingChange: ((v: boolean) => void)` · `placeholder: string = ''` · `saveLabel: string` · `cancelLabel: string` · `onSaved: ((v: string) => void)` · `onCancelled: (() => void)` · `label: string = !` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string = 'Required'` · `error: string` · `hint: string = ''`
+- React `editing: boolean` · `defaultEditing: boolean = false` · `onEditingChange: ((v: boolean) => void)` · `placeholder: string = 'Tap to edit'` · `saveLabel: string = 'Save'` · `cancelLabel: string = 'Cancel'` · `onSaved: ((v: string) => void)` · `onCancelled: (() => void)` · `label: string = !` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string = 'Required'` · `error: string` · `hint: string = ''`
+- Valores omitidos en React que Angular inicializa explícitamente `disabled = false` · `readonly = false` · `invalid = false` · `touched = false` · `required = false` · `error = ''`
 - Modelos y salidas `value → defaultValue, onValueChange` · `editing → defaultEditing, onEditingChange` · `touch → onTouch` · `saved → onSaved` · `cancelled → onCancelled`
 - CSS `--neu-border → border (#a5afbf)` · `--neu-control-radius → radius * 5 / 6 (10px)` · `--neu-danger-ink → neuTonePalette(t, "danger").ink (#b3261e)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-surface → surface (#ffffff)` · `--neu-text → text (#172033)`
 - Lecturas React — · módulos `button` · `control` · `styles` · `text-field`
@@ -765,11 +777,12 @@ Escena 11 · [neu-inline-editor](https://github.com/PedroMorenoTrujillo/neural-n
 
 ## autocomplete
 
-Escena 12 · [neu-autocomplete](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/autocomplete/autocomplete.ts) · [NeuAutocomplete](src/autocomplete.tsx) · referencia `33e8f38`
+Escena 12 · [neu-autocomplete](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/autocomplete/autocomplete.ts) · [NeuAutocomplete](src/autocomplete.tsx) · referencia `3884033`
 
 - Componentes internos y sus estilos [NeuListbox](#listbox)
 - Angular `model value = ''` · `input label<string> = !` · `input disabled = false` · `input readonly = false` · `input invalid = false` · `input touched = false` · `input hint = ''` · `input required = false` · `input requiredLabel = 'Required'` · `input error = ''` · `output touch<void>` · `input options<readonly NeuOption[]> = []` · `input emptyLabel = 'No matches'` · `input minLength = 1`
 - React `options: readonly NeuOption[] = []` · `emptyLabel: string = 'No matches'` · `minLength: number = 1` · `label: string = !` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string = 'Required'` · `error: string` · `hint: string = ''`
+- Valores omitidos en React que Angular inicializa explícitamente `disabled = false` · `readonly = false` · `invalid = false` · `touched = false` · `required = false` · `error = ''`
 - Modelos y salidas `value → defaultValue, onValueChange` · `touch → onTouch`
 - CSS `--neu-accent → accent (#3155d9)` · `--neu-border → border (#a5afbf)` · `--neu-control-radius → radius * 5 / 6 (10px)` · `--neu-danger-ink → neuTonePalette(t, "danger").ink (#b3261e)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-surface → surface (#ffffff)` · `--neu-text → text (#172033)`
 - Lecturas React — · módulos `foundation` · `listbox` · `options` · `text-field`
@@ -783,7 +796,7 @@ Escena 12 · [neu-autocomplete](https://github.com/PedroMorenoTrujillo/neural-na
 
 ## listbox
 
-Escena 12 · [neu-listbox](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/listbox/listbox.ts) · [NeuListbox](src/listbox.tsx) · referencia `33e8f38`
+Escena 12 · [neu-listbox](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/listbox/listbox.ts) · [NeuListbox](src/listbox.tsx) · referencia `3884033`
 
 - Angular `input label<string> = !` · `input options<readonly NeuOption[]> = []` · `input appearance<'cards' &#124; 'plain'> = 'cards'` · `input itemTemplate<TemplateRef<NeuListboxItemContext>> = undefined` · `model value<readonly string[]> = []` · `input multiple = false` · `input disabled = false` · `input readonly = false` · `input emptyLabel = 'No options'` · `output selected<string>` · `output touch<void>`
 - React `label: string = !` · `options: readonly NeuOption[] = []` · `appearance: "cards" &#124; "plain" = 'cards'` · `itemTemplate: ((context: NeuListboxItemContext) => ReactNode)` · `children: ((context: NeuListboxItemContext) => ReactNode)` · `value: readonly string[]` · `defaultValue: readonly string[] = []` · `onValueChange: ((ids: readonly string[]) => void)` · `multiple: boolean = false` · `disabled: boolean = false` · `readonly: boolean = false` · `emptyLabel: string = 'No options'` · `onSelected: ((id: string) => void)` · `onTouch: (() => void)`
@@ -800,7 +813,7 @@ Escena 12 · [neu-listbox](https://github.com/PedroMorenoTrujillo/neural-native/
 
 ## command-palette
 
-Escena 13 · [neu-command-palette](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/command-palette/command-palette.ts) · [NeuCommandPalette](src/command-palette.tsx) · referencia `33e8f38`
+Escena 13 · [neu-command-palette](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/command-palette/command-palette.ts) · [NeuCommandPalette](src/command-palette.tsx) · referencia `3884033`
 
 - Componentes internos y sus estilos [NeuInput](#input)
 - Angular `input commands<readonly NeuCommand[]> = !` · `model query = ''` · `input searchLabel = 'Search commands'` · `input placeholder = 'Type to filter'` · `input emptyLabel = 'No commands found'` · `output commandAction<NeuCommand>`
@@ -818,7 +831,7 @@ Escena 13 · [neu-command-palette](https://github.com/PedroMorenoTrujillo/neural
 
 ## filter-bar
 
-Escena 13 · [neu-filter-bar](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/filter-bar/filter-bar.ts) · [NeuFilterBar](src/filter-bar.tsx) · referencia `33e8f38`
+Escena 13 · [neu-filter-bar](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/filter-bar/filter-bar.ts) · [NeuFilterBar](src/filter-bar.tsx) · referencia `3884033`
 
 - Componentes internos y sus estilos [NeuButton](#button) · [NeuChip](#chip)
 - Angular `input label = 'Filters'` · `input options<readonly NeuOption[]> = []` · `model value<readonly string[]> = []` · `model query = ''` · `input disabled = false` · `input searchLabel = 'Search'` · `input clearLabel = 'Clear filters'`
@@ -837,7 +850,7 @@ Escena 13 · [neu-filter-bar](https://github.com/PedroMorenoTrujillo/neural-nati
 
 ## tabs
 
-Escena 14 · [neu-tabs](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/tabs/tabs.ts) · [NeuTabs](src/tabs.tsx) · referencia `77955cd`
+Escena 14 · [neu-tabs](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/tabs/tabs.ts) · [NeuTabs](src/tabs.tsx) · referencia `3884033`
 
 - Angular `input label = 'Tabs'` · `input tabs<readonly NeuOption[]> = []` · `model value = ''` · `input disabled = false`
 - React `label: string = 'Tabs'` · `tabs: readonly NeuOption[] = []` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((v: string) => void)` · `disabled: boolean = false` · `children: ReactNode`
@@ -855,7 +868,7 @@ Escena 14 · [neu-tabs](https://github.com/PedroMorenoTrujillo/neural-native/blo
 
 ## stepper
 
-Escena 14 · [neu-stepper](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/stepper/stepper.ts) · [NeuStepper](src/stepper.tsx) · referencia `33e8f38`
+Escena 14 · [neu-stepper](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/stepper/stepper.ts) · [NeuStepper](src/stepper.tsx) · referencia `3884033`
 
 - Componentes internos y sus estilos [NeuButton](#button)
 - Angular `input steps<readonly NeuOption[]> = []` · `model activeStep = 0` · `input linear = false` · `input completed<readonly string[]> = []` · `input disabled = false` · `input previousLabel = 'Previous'` · `input nextLabel = 'Next'` · `input finishLabel = 'Finish'` · `output finished<void>`
@@ -873,7 +886,7 @@ Escena 14 · [neu-stepper](https://github.com/PedroMorenoTrujillo/neural-native/
 
 ## dashboard-grid
 
-Escena 15 · [neu-dashboard-grid](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/dashboard-grid/dashboard-grid.ts) · [NeuDashboardGrid](src/dashboard-grid.tsx) · referencia `33e8f38`
+Escena 15 · [neu-dashboard-grid](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/dashboard-grid/dashboard-grid.ts) · [NeuDashboardGrid](src/dashboard-grid.tsx) · referencia `3884033`
 
 - Angular `model order<readonly string[]> = []` · `input columns = 4` · `input minTileWidth = 160` · `input framed = true` · `input editing = false` · `input earlierLabel = 'Move earlier'` · `input laterLabel = 'Move later'`
 - React `order: readonly string[]` · `defaultOrder: readonly string[] = []` · `onOrderChange: ((ids: readonly string[]) => void)` · `columns: number = 4` · `minTileWidth: number = 160` · `framed: boolean = true` · `editing: boolean = false` · `earlierLabel: string = 'Move earlier'` · `laterLabel: string = 'Move later'` · `children: ReactNode`
@@ -891,7 +904,7 @@ Escena 15 · [neu-dashboard-grid](https://github.com/PedroMorenoTrujillo/neural-
 
 ## table
 
-Escena 15 · [neu-table](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/table/table.ts) · [NeuTable](src/table.tsx) · referencia `33e8f38`
+Escena 15 · [neu-table](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/table/table.ts) · [NeuTable](src/table.tsx) · referencia `3884033`
 
 - Angular `input rows<readonly Row[]> = !` · `input columns<readonly NeuTableColumn<Row>[]> = !` · `input query = ''` · `model selection = ''` · `model sort<NeuTableSort &#124; null> = null` · `output selected<Row>` · `input emptyLabel = 'No results'` · `input ascendingLabel = 'Ascending'` · `input descendingLabel = 'Descending'`
 - React `rows: readonly Row[] = !` · `columns: readonly NeuTableColumn<Row>[] = !` · `query: string = ''` · `selection: string` · `defaultSelection: string = ''` · `onSelectionChange: ((id: string) => void)` · `sort: NeuTableSort &#124; null` · `defaultSort: NeuTableSort &#124; null = null` · `onSortChange: ((sort: NeuTableSort &#124; null) => void)` · `onSelected: ((row: Row) => void)` · `emptyLabel: string = 'No results'` · `ascendingLabel: string = 'Ascending'` · `descendingLabel: string = 'Descending'`
@@ -908,7 +921,7 @@ Escena 15 · [neu-table](https://github.com/PedroMorenoTrujillo/neural-native/bl
 
 ## tree
 
-Escena 16 · [neu-tree](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/tree/tree.ts) · [NeuTree](src/tree.tsx) · referencia `33e8f38`
+Escena 16 · [neu-tree](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/tree/tree.ts) · [NeuTree](src/tree.tsx) · referencia `3884033`
 
 - Angular `input label = 'Tree'` · `input nodes<readonly NeuTreeNode[]> = []` · `model expanded<readonly string[]> = []` · `model value = ''` · `input disabled = false` · `input readonly = false` · `input leafOnly = false` · `input expandLabel = 'Expand'` · `input emptyLabel = 'No items'` · `output selected<string>` · `output touch<void>`
 - React `label: string = 'Tree'` · `nodes: readonly NeuTreeNode[] = []` · `expanded: readonly string[]` · `defaultExpanded: readonly string[] = []` · `onExpandedChange: ((ids: readonly string[]) => void)` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((id: string) => void)` · `disabled: boolean = false` · `readonly: boolean = false` · `leafOnly: boolean = false` · `expandLabel: string = 'Expand'` · `emptyLabel: string = 'No items'` · `onSelected: ((id: string) => void)` · `onTouch: (() => void)`
@@ -926,7 +939,7 @@ Escena 16 · [neu-tree](https://github.com/PedroMorenoTrujillo/neural-native/blo
 
 ## notification-center
 
-Escena 16 · [neu-notification-center](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/notification-center/notification-center.ts) · [NeuNotificationCenter](src/notification-center.tsx) · referencia `33e8f38`
+Escena 16 · [neu-notification-center](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/notification-center/notification-center.ts) · [NeuNotificationCenter](src/notification-center.tsx) · referencia `3884033`
 
 - Componentes internos y sus estilos [NeuButton](#button)
 - Angular `input label = 'Notifications'` · `input items<readonly NeuOption[]> = []` · `model readIds<readonly string[]> = []` · `input disabled = false` · `input markAllLabel = 'Mark all read'` · `input unreadLabel = 'Unread'` · `input emptyLabel = 'No notifications'` · `output activated<string>`
@@ -944,10 +957,11 @@ Escena 16 · [neu-notification-center](https://github.com/PedroMorenoTrujillo/ne
 
 ## input-otp
 
-Escena 17 · [neu-input-otp](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/input-otp/input-otp.ts) · [NeuInputOtp](src/input-otp.tsx) · referencia `33e8f38`
+Escena 17 · [neu-input-otp](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/input-otp/input-otp.ts) · [NeuInputOtp](src/input-otp.tsx) · referencia `3884033`
 
 - Angular `model value = ''` · `input label<string> = !` · `input disabled = false` · `input readonly = false` · `input invalid = false` · `input touched = false` · `input hint = ''` · `input required = false` · `input requiredLabel = 'Required'` · `input error = ''` · `output touch<void>` · `input length = 6` · `output completed<string>`
-- React `length: number` · `onCompleted: ((value: string) => void)` · `label: string = !` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string = 'Required'` · `error: string` · `hint: string = ''`
+- React `length: number = 6` · `onCompleted: ((value: string) => void)` · `label: string = !` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string = 'Required'` · `error: string` · `hint: string = ''`
+- Valores omitidos en React que Angular inicializa explícitamente `disabled = false` · `readonly = false` · `invalid = false` · `touched = false` · `required = false` · `error = ''`
 - Modelos y salidas `value → defaultValue, onValueChange` · `touch → onTouch` · `completed → onCompleted`
 - CSS `--neu-accent → accent (#3155d9)` · `--neu-border → border (#a5afbf)` · `--neu-danger → danger (#b3261e)` · `--neu-danger-ink → neuTonePalette(t, "danger").ink (#b3261e)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-surface → surface (#ffffff)` · `--neu-text → text (#172033)` · `--neu-tonal → tonal (#e9edfc)`
 - Lecturas React `border` · `danger` · `surface` · `text` · módulos `control` · `numbers` · `styles` · `text-field`
@@ -957,11 +971,11 @@ Escena 17 · [neu-input-otp](https://github.com/PedroMorenoTrujillo/neural-nativ
 - Movimiento y gestos Angular `border-color 150ms ease, background-color 150ms ease` · `none` · `touched` · React `Action` · `Animated.Color` · `Animated.createAnimatedComponent` · `Animated.timing` · `Easing.bezier` · `onPress` · `useReducedMotion`
 - Estados y comprobaciones Dígitos, pegado, límite, selección, estados de error y completado.
 - Rendimiento Escena 17 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 32.0/36.2 y Angular 30.3/32.4. iOS React 33.3/33.4 y Angular 33.3/39.2. Muestra compartida, sin aislar el componente.
-- Límites UIAutomator añade etiquetas en las casillas. Ver recuento en PARITY.md. Sin prueba de locución ni de dispositivo físico.
+- Límites Tras corregir las casillas, coinciden 34 de 34 registros Android en la revisión vacía y completa. Sin prueba de locución en TalkBack o VoiceOver.
 
 ## input-tags
 
-Escena 17 · [neu-input-tags](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/input-tags/input-tags.ts) · [NeuInputTags](src/input-tags.tsx) · referencia `33e8f38`
+Escena 17 · [neu-input-tags](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/input-tags/input-tags.ts) · [NeuInputTags](src/input-tags.tsx) · referencia `3884033`
 
 - Componentes internos y sus estilos [NeuIconButton](#icon-button) · [NeuChip](#chip)
 - Angular `input label<string> = !` · `model value<readonly string[]> = []` · `input disabled = false` · `input readonly = false` · `input max = 20` · `input addLabel = 'Add'` · `input placeholder = ''` · `input removeLabel = 'Remove'` · `input duplicateLabel = 'Duplicate'` · `output touch<void>`
@@ -979,7 +993,7 @@ Escena 17 · [neu-input-tags](https://github.com/PedroMorenoTrujillo/neural-nati
 
 ## slider
 
-Escena 18 · [neu-slider](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/slider/slider.ts) · [NeuSlider](src/slider.tsx) · referencia `33e8f38`
+Escena 18 · [neu-slider](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/slider/slider.ts) · [NeuSlider](src/slider.tsx) · referencia `3884033`
 
 - Angular `input haptic<NeuHapticFeedback &#124; false> = 'selection'` · `input label<string> = !` · `model value = 0` · `input min = 0` · `input max = 100` · `input step = 1` · `input showButtons = true` · `input disabled = false` · `input readonly = false` · `input increaseLabel = 'Increase'` · `input decreaseLabel = 'Decrease'` · `output touch<void>`
 - React `label: string = !` · `value: number` · `defaultValue: number = 0` · `onValueChange: ((value: number) => void)` · `min: number = 0` · `max: number = 100` · `step: number = 1` · `showButtons: boolean = true` · `disabled: boolean = false` · `readonly: boolean = false` · `haptic: Feedback = 'selection'` · `increaseLabel: string = 'Increase'` · `decreaseLabel: string = 'Decrease'` · `onTouch: (() => void)`
@@ -997,7 +1011,7 @@ Escena 18 · [neu-slider](https://github.com/PedroMorenoTrujillo/neural-native/b
 
 ## skeleton
 
-Escena 18 · [neu-skeleton](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/skeleton/skeleton.ts) · [NeuSkeleton](src/skeleton.tsx) · referencia `33e8f38`
+Escena 18 · [neu-skeleton](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/skeleton/skeleton.ts) · [NeuSkeleton](src/skeleton.tsx) · referencia `3884033`
 
 - Angular `input label = 'Loading'` · `input lines = 3` · `input variant<NeuSkeletonVariant> = 'text'` · `input width<string &#124; number &#124; undefined> = undefined` · `input height<number &#124; undefined> = undefined` · `input borderRadius = 8` · `input gap = 12` · `input lastLineWidth<string &#124; number> = '65%'` · `input animation<NeuSkeletonAnimation> = 'pulse'`
 - React `label: string = 'Loading'` · `lines: number = 3` · `variant: NeuSkeletonVariant = 'text'` · `width: string &#124; number` · `height: number` · `borderRadius: number = 8` · `gap: number = 12` · `lastLineWidth: string &#124; number = '65%'` · `animation: NeuSkeletonAnimation = 'pulse'`
@@ -1015,10 +1029,11 @@ Escena 18 · [neu-skeleton](https://github.com/PedroMorenoTrujillo/neural-native
 
 ## kanban
 
-Escena 19 · [neu-kanban](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/kanban/kanban.ts) · [NeuKanban](src/kanban.tsx) · referencia `33e8f38`
+Escena 19 · [neu-kanban](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/kanban/kanban.ts) · [NeuKanban](src/kanban.tsx) · referencia `3884033`
 
 - Angular `input columns<readonly NeuKanbanColumn[]> = !` · `model cards<readonly NeuKanbanCard[]> = !` · `model current = ''` · `output cardMove<NeuKanbanMove>` · `input readonly = false` · `input moveLabel = 'Move to'` · `input emptyLabel = 'No cards'` · `input fullLabel = 'Full'`
 - React `columns: readonly NeuKanbanColumn[] = !` · `onCardsChange: ((cards: readonly NeuKanbanCard[]) => void)` · `current: string` · `defaultCurrent: string = ''` · `onCurrentChange: ((id: string) => void)` · `onCardMove: ((event: NeuKanbanMove) => void)` · `readonly: boolean = false` · `moveLabel: string = 'Move to'` · `emptyLabel: string = 'No cards'` · `fullLabel: string = 'Full'` · `cards: readonly NeuKanbanCard[]` · `defaultCards: readonly NeuKanbanCard[]`
+- Kanban exige una de las dos propiedades `cards` o `defaultCards`. La unión de tipos impide enviar ambas.
 - Modelos y salidas `cards → defaultCards, onCardsChange` · `current → defaultCurrent, onCurrentChange` · `cardMove → onCardMove`
 - CSS `--neu-accent → accent (#3155d9)` · `--neu-heading-size → fontSize * 1.125 (18px)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-on-accent → onAccent (#ffffff)` · `--neu-surface → surface (#fff)` · `--neu-surface-border → surfaceBorder (#e1e6ed)` · `--neu-text → text (#172033)` · `--neu-tonal → tonal (#e9edfc)`
 - Lecturas React `id` · `label` · `onAccent` · `surface` · módulos `control` · `styles`
@@ -1032,7 +1047,7 @@ Escena 19 · [neu-kanban](https://github.com/PedroMorenoTrujillo/neural-native/b
 
 ## pick-list
 
-Escena 19 · [neu-pick-list](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/pick-list/pick-list.ts) · [NeuPickList](src/pick-list.tsx) · referencia `33e8f38`
+Escena 19 · [neu-pick-list](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/pick-list/pick-list.ts) · [NeuPickList](src/pick-list.tsx) · referencia `3884033`
 
 - Componentes internos y sus estilos [NeuIconButton](#icon-button)
 - Angular `input label<string> = !` · `input options<readonly NeuOption[]> = []` · `model value<readonly string[]> = []` · `input disabled = false` · `input readonly = false` · `input selectedLabel = 'Selected'` · `input availableLabel = 'Available'` · `input upLabel = 'Move up'` · `input downLabel = 'Move down'` · `input removeLabel = 'Remove'` · `input addLabel = 'Add'` · `input emptySelectedLabel = 'No items selected'` · `input emptyAvailableLabel = 'All items selected'` · `output touch<void>`
@@ -1050,7 +1065,7 @@ Escena 19 · [neu-pick-list](https://github.com/PedroMorenoTrujillo/neural-nativ
 
 ## virtual-list
 
-Escena 20 · [neu-virtual-list](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/virtual-list/virtual-list.ts) · [NeuVirtualList](src/virtual-list.tsx) · referencia `33e8f38`
+Escena 20 · [neu-virtual-list](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/virtual-list/virtual-list.ts) · [NeuVirtualList](src/virtual-list.tsx) · referencia `3884033`
 
 - Angular `input items<readonly NeuOption[]> = []` · `input disabled = false` · `input estimatedItemHeight = 84` · `input height = 400` · `input emptyLabel = 'No items'` · `output selected<string>` · `output endReached<void>`
 - React `ref: Ref<NeuVirtualListHandle>` · `items: readonly NeuOption[] = []` · `disabled: boolean = false` · `estimatedItemHeight: number = 84` · `height: number = 400` · `emptyLabel: string = 'No items'` · `onSelected: ((id: string) => void)` · `onEndReached: (() => void)` · `listHeader: ReactNode` · `listFooter: ReactNode` · `children: ((row: NeuVirtualListItemContext) => ReactNode)` · `itemTemplate: ((row: NeuVirtualListItemContext) => ReactNode)`
@@ -1068,7 +1083,7 @@ Escena 20 · [neu-virtual-list](https://github.com/PedroMorenoTrujillo/neural-na
 
 ## section-list
 
-Escena 20 · [neu-section-list](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/section-list/section-list.ts) · [NeuSectionList](src/section-list.tsx) · referencia `33e8f38`
+Escena 20 · [neu-section-list](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/section-list/section-list.ts) · [NeuSectionList](src/section-list.tsx) · referencia `3884033`
 
 - Componentes internos y sus estilos [NeuEmptyState](#empty-state) · [NeuButton](#button) · [NeuAlert](#alert) · [NeuSkeleton](#skeleton)
 - Angular `input sections<readonly NeuSectionListSection[]> = []` · `input height = 400` · `input itemHeight<number> = undefined` · `input headerHeight<number> = undefined` · `input stickyHeaders = true` · `input loading = false` · `input error = ''` · `input emptyLabel = 'No items'` · `input refreshEnabled = false` · `input refreshing = false` · `input refreshLabel = 'Refresh'` · `output selected<NeuSectionListSelection>` · `output refresh<void>`
@@ -1087,7 +1102,7 @@ Escena 20 · [neu-section-list](https://github.com/PedroMorenoTrujillo/neural-na
 
 ## data-view
 
-Escena 21 · [neu-data-view](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/data-view/data-view.ts) · [NeuDataView](src/data-view.tsx) · referencia `33e8f38`
+Escena 21 · [neu-data-view](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/data-view/data-view.ts) · [NeuDataView](src/data-view.tsx) · referencia `3884033`
 
 - Componentes internos y sus estilos [NeuEmptyState](#empty-state) · [NeuIconButton](#icon-button) · [NeuAlert](#alert) · [NeuSkeleton](#skeleton)
 - Angular `input items<readonly NeuOption[]> = []` · `input itemTemplate<TemplateRef<NeuDataViewItemContext>> = undefined` · `input virtualHeight<number> = undefined` · `model query = ''` · `model descending = false` · `input loading = false` · `input error = ''` · `input searchLabel = 'Search items'` · `input sortLabel = 'Reverse order'` · `input refreshLabel = 'Refresh'` · `input emptyLabel = 'No items'` · `output selected<string>` · `output refresh<void>`
@@ -1106,9 +1121,9 @@ Escena 21 · [neu-data-view](https://github.com/PedroMorenoTrujillo/neural-nativ
 
 ## menu
 
-Escena 22 · [neu-menu](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/menu/menu.ts) · [NeuMenu](src/menu.tsx) · referencia `33e8f38`
+Escena 22 · [neu-menu](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/menu/menu.ts) · [NeuMenu](src/menu.tsx) · referencia `3884033`
 
-- Superficie compartida de Angular en la rama local `feature/anchored-opacity` (`c2e22e5`). El fundido se aplica al contenedor fijo en esa rama y a la ventana emergente en React.
+- El contenedor fijo de la superficie anclada recibe la opacidad. Las medidas pertenecen a la ventana emergente.
 - Angular `input label<string> = !` · `input showTrigger = true` · `input closeLabel = 'Dismiss menu'` · `input items<readonly NeuOption[]> = []` · `input disabled = false` · `model open = false` · `output activated<string>`
 - React `showTrigger: boolean = true` · `items: readonly import("./foundation").NeuOption[] = []` · `onActivated: ((id: string) => void)` · `label: string = !` · `open: boolean` · `defaultOpen: boolean = false` · `onOpenChange: ((v: boolean) => void)` · `disabled: boolean = false` · `closeLabel: string = 'Dismiss menu'`
 - Modelos y salidas `open → defaultOpen, onOpenChange` · `activated → onActivated`
@@ -1125,9 +1140,9 @@ Escena 22 · [neu-menu](https://github.com/PedroMorenoTrujillo/neural-native/blo
 
 ## context-menu
 
-Escena 22 · [neu-context-menu](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/context-menu/context-menu.ts) · [NeuContextMenu](src/context-menu.tsx) · referencia `33e8f38`
+Escena 22 · [neu-context-menu](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/context-menu/context-menu.ts) · [NeuContextMenu](src/context-menu.tsx) · referencia `3884033`
 
-- Superficie compartida de Angular en la rama local `feature/anchored-opacity` (`c2e22e5`). El fundido se aplica al contenedor fijo en esa rama y a la ventana emergente en React.
+- El contenedor fijo de la superficie anclada recibe la opacidad. Las medidas pertenecen a la ventana emergente.
 - Componentes internos y sus estilos [NeuIconButton](#icon-button)
 - Angular `input label<string> = !` · `input items<readonly NeuOption[]> = []` · `input hint = 'Long press for actions'` · `input actionsLabel = 'Actions'` · `input closeLabel = 'Dismiss actions'` · `input disabled = false` · `model open = false` · `output activated<string>` · `output pressed<void>`
 - React `hint: string = 'Long press for actions'` · `actionsLabel: string = 'Actions'` · `onPressed: (() => void)` · `children: ReactNode` · `items: readonly import("./foundation").NeuOption[] = []` · `onActivated: ((id: string) => void)` · `label: string = !` · `open: boolean` · `defaultOpen: boolean = false` · `onOpenChange: ((v: boolean) => void)` · `disabled: boolean = false` · `closeLabel: string = 'Dismiss actions'`
@@ -1145,9 +1160,9 @@ Escena 22 · [neu-context-menu](https://github.com/PedroMorenoTrujillo/neural-na
 
 ## popover
 
-Escena 22 · [neu-popover](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/popover/popover.ts) · [NeuPopover](src/popover.tsx) · referencia `33e8f38`
+Escena 22 · [neu-popover](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/popover/popover.ts) · [NeuPopover](src/popover.tsx) · referencia `3884033`
 
-- Superficie compartida de Angular en la rama local `feature/anchored-opacity` (`c2e22e5`). El fundido se aplica al contenedor fijo en esa rama y a la ventana emergente en React.
+- El contenedor fijo de la superficie anclada recibe la opacidad. Las medidas pertenecen a la ventana emergente.
 - Componentes internos y sus estilos [NeuButton](#button) · [NeuIconButton](#icon-button)
 - Angular `input label<string> = !` · `input title = ''` · `input closeLabel = 'Close information'` · `input dismissLabel = 'Dismiss information'` · `input disabled = false` · `model open = false`
 - React `title: string = ''` · `dismissLabel: string = 'Dismiss information'` · `children: ReactNode` · `label: string = !` · `open: boolean` · `defaultOpen: boolean = false` · `onOpenChange: ((v: boolean) => void)` · `disabled: boolean = false` · `closeLabel: string = 'Close information'`
@@ -1165,12 +1180,13 @@ Escena 22 · [neu-popover](https://github.com/PedroMorenoTrujillo/neural-native/
 
 ## select
 
-Escena 23 · [neu-select](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/select/select.ts) · [NeuSelect](src/select.tsx) · referencia `33e8f38`
+Escena 23 · [neu-select](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/select/select.ts) · [NeuSelect](src/select.tsx) · referencia `3884033`
 
-- Superficie compartida de Angular en la rama local `feature/anchored-opacity` (`c2e22e5`). El fundido se aplica al contenedor fijo en esa rama y a la ventana emergente en React.
+- El contenedor fijo de la superficie anclada recibe la opacidad. Las medidas pertenecen a la ventana emergente.
 - Componentes internos y sus estilos [NeuListbox](#listbox)
 - Angular `model value = ''` · `input label<string> = !` · `input disabled = false` · `input readonly = false` · `input invalid = false` · `input touched = false` · `input hint = ''` · `input required = false` · `input requiredLabel = 'Required'` · `input error = ''` · `output touch<void>` · `input options<readonly NeuOption[]> = []` · `input placeholder = 'Choose'` · `input closeLabel = 'Dismiss options'` · `input multiple = false` · `model values<readonly string[]> = []` · `input searchable = false` · `input searchLabel = 'Search options'` · `input searchPlaceholder = 'Type to filter'` · `input emptyLabel = 'No matching options'`
 - React `options: readonly NeuOption[] = []` · `multiple: boolean = false` · `values: readonly string[]` · `defaultValues: readonly string[] = []` · `onValuesChange: ((values: readonly string[]) => void)` · `searchable: boolean = false` · `searchLabel: string = 'Search options'` · `searchPlaceholder: string = 'Type to filter'` · `emptyLabel: string = 'No matching options'` · `itemTemplate: ((ctx: NeuSelectItemContext) => ReactNode)` · `selectedTemplate: ((ctx: NeuSelectSelectedContext) => ReactNode)` · `children: ((ctx: NeuSelectItemContext) => ReactNode)` · `placeholder: string = 'Choose'` · `closeLabel: string = 'Dismiss options'` · `label: string = !` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string = 'Required'` · `error: string` · `hint: string = ''`
+- Valores omitidos en React que Angular inicializa explícitamente `disabled = false` · `readonly = false` · `invalid = false` · `touched = false` · `required = false` · `error = ''`
 - Modelos y salidas `value → defaultValue, onValueChange` · `values → defaultValues, onValuesChange` · `touch → onTouch`
 - CSS `--neu-accent → accent (#3155d9)` · `--neu-border → border (#a5afbf)` · `--neu-control-radius → radius * 5 / 6 (10px)` · `--neu-danger-ink → neuTonePalette(t, "danger").ink (#b3261e)` · `--neu-font-size → fontSize (16px)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-overlay-radius → radius * 4 / 3 (16px)` · `--neu-surface → surface (#ffffff)` · `--neu-surface-border → surfaceBorder (#e1e6ed)` · `--neu-surface-radius → radius * 4 / 3 (16px)` · `--neu-text → text (#172033)`
 - Estilos enlazados en Angular `bottom = position().bottom` · `height = popupHeight()` · `left = position().left` · `maxHeight = position().height` · `top = position().top` · `width = position().width`
@@ -1185,12 +1201,13 @@ Escena 23 · [neu-select](https://github.com/PedroMorenoTrujillo/neural-native/b
 
 ## tree-select
 
-Escena 23 · [neu-tree-select](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/tree-select/tree-select.ts) · [NeuTreeSelect](src/tree-select.tsx) · referencia `33e8f38`
+Escena 23 · [neu-tree-select](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/tree-select/tree-select.ts) · [NeuTreeSelect](src/tree-select.tsx) · referencia `3884033`
 
-- Superficie compartida de Angular en la rama local `feature/anchored-opacity` (`c2e22e5`). El fundido se aplica al contenedor fijo en esa rama y a la ventana emergente en React.
+- El contenedor fijo de la superficie anclada recibe la opacidad. Las medidas pertenecen a la ventana emergente.
 - Componentes internos y sus estilos [NeuTree](#tree)
 - Angular `model value = ''` · `input label<string> = !` · `input disabled = false` · `input readonly = false` · `input invalid = false` · `input touched = false` · `input hint = ''` · `input required = false` · `input requiredLabel = 'Required'` · `input error = ''` · `output touch<void>` · `input nodes<readonly NeuTreeNode[]> = []` · `input leafOnly = true` · `input placeholder = 'Choose item'` · `input closeLabel = 'Dismiss options'` · `input expandLabel = 'Expand'` · `input emptyLabel = 'No items'`
 - React `nodes: readonly NeuTreeNode[] = []` · `leafOnly: boolean = true` · `expandLabel: string = 'Expand'` · `emptyLabel: string = 'No items'` · `placeholder: string = 'Choose item'` · `closeLabel: string = 'Dismiss options'` · `label: string = !` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string = 'Required'` · `error: string` · `hint: string = ''`
+- Valores omitidos en React que Angular inicializa explícitamente `disabled = false` · `readonly = false` · `invalid = false` · `touched = false` · `required = false` · `error = ''`
 - Modelos y salidas `value → defaultValue, onValueChange` · `touch → onTouch`
 - CSS `--neu-accent → accent (#3155d9)` · `--neu-border → border (#a5afbf)` · `--neu-control-radius → radius * 5 / 6 (10px)` · `--neu-danger-ink → neuTonePalette(t, "danger").ink (#b3261e)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-overlay-radius → radius * 4 / 3 (16px)` · `--neu-surface → surface (#ffffff)` · `--neu-surface-border → surfaceBorder (#e1e6ed)` · `--neu-surface-radius → radius * 4 / 3 (16px)` · `--neu-text → text (#172033)`
 - Estilos enlazados en Angular `bottom = position().bottom` · `height = popupHeight()` · `left = position().left` · `maxHeight = position().height` · `top = position().top` · `width = position().width`
@@ -1205,11 +1222,12 @@ Escena 23 · [neu-tree-select](https://github.com/PedroMorenoTrujillo/neural-nat
 
 ## cascade-select
 
-Escena 23 · [neu-cascade-select](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/cascade-select/cascade-select.ts) · [NeuCascadeSelect](src/cascade-select.tsx) · referencia `33e8f38`
+Escena 23 · [neu-cascade-select](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/cascade-select/cascade-select.ts) · [NeuCascadeSelect](src/cascade-select.tsx) · referencia `3884033`
 
-- Superficie compartida de Angular en la rama local `feature/anchored-opacity` (`c2e22e5`). El fundido se aplica al contenedor fijo en esa rama y a la ventana emergente en React.
+- El contenedor fijo de la superficie anclada recibe la opacidad. Las medidas pertenecen a la ventana emergente.
 - Angular `model value = ''` · `input label<string> = !` · `input disabled = false` · `input readonly = false` · `input invalid = false` · `input touched = false` · `input hint = ''` · `input required = false` · `input requiredLabel = 'Required'` · `input error = ''` · `output touch<void>` · `input nodes<readonly NeuTreeNode[]> = []` · `input backLabel = 'Back'` · `input placeholder = 'Choose item'` · `input closeLabel = 'Dismiss options'` · `input rootLabel = 'All categories'`
 - React `nodes: readonly NeuTreeNode[] = []` · `backLabel: string = 'Back'` · `rootLabel: string = 'All categories'` · `placeholder: string = 'Choose item'` · `closeLabel: string = 'Dismiss options'` · `label: string = !` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string = 'Required'` · `error: string` · `hint: string = ''`
+- Valores omitidos en React que Angular inicializa explícitamente `disabled = false` · `readonly = false` · `invalid = false` · `touched = false` · `required = false` · `error = ''`
 - Modelos y salidas `value → defaultValue, onValueChange` · `touch → onTouch`
 - CSS `--neu-border → border (#a5afbf)` · `--neu-caption-line → fontSize * 1.125 (18px)` · `--neu-caption-size → fontSize * 0.8125 (13px)` · `--neu-control-radius → radius * 5 / 6 (10px)` · `--neu-danger-ink → neuTonePalette(t, "danger").ink (#b3261e)` · `--neu-heading-size → fontSize * 1.125 (18px)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-overlay-radius → radius * 4 / 3 (16px)` · `--neu-row-line → fontSize * 1.3125 (21px)` · `--neu-row-size → fontSize * 0.9375 (15px)` · `--neu-surface → surface (#ffffff)` · `--neu-surface-border → surfaceBorder (#e1e6ed)` · `--neu-surface-radius → radius * 4 / 3 (16px)` · `--neu-text → text (#172033)` · `--neu-tonal → tonal (#e9edfc)`
 - Estilos enlazados en Angular `bottom = position().bottom` · `height = popupHeight()` · `left = position().left` · `maxHeight = position().height` · `top = position().top` · `width = position().width`
@@ -1224,7 +1242,7 @@ Escena 23 · [neu-cascade-select](https://github.com/PedroMorenoTrujillo/neural-
 
 ## modal
 
-Escena 24 · [neu-modal](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/modal/modal.ts) · [NeuModal](src/modal.tsx) · referencia `33e8f38`
+Escena 24 · [neu-modal](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/modal/modal.ts) · [NeuModal](src/modal.tsx) · referencia `3884033`
 
 - Angular `model open = false` · `input title<string> = !` · `input dismissible = true` · `input showCloseButton = true` · `input closeLabel = 'Close'` · `output closed<'native' &#124; 'action' &#124; 'backdrop'>` · `output opened<void>` · `output dismissed<void>`
 - React `children: ReactNode` · `header: ReactNode` · `footer: ReactNode` · `showCloseButton: boolean = true` · `dismissible: boolean = true` · `onClosed: ((reason: NeuModalCloseReason) => void)` · `title: string = !` · `closeLabel: string = 'Close'` · `onOpened: (() => void)` · `onDismissed: (() => void)` · `open: boolean` · `defaultOpen: boolean = false` · `onOpenChange: ((open: boolean) => void)`
@@ -1241,7 +1259,7 @@ Escena 24 · [neu-modal](https://github.com/PedroMorenoTrujillo/neural-native/bl
 
 ## confirm-dialog
 
-Escena 24 · [neu-confirm-dialog](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/confirm-dialog/confirm-dialog.ts) · [NeuConfirmDialog](src/confirm-dialog.tsx) · referencia `33e8f38`
+Escena 24 · [neu-confirm-dialog](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/confirm-dialog/confirm-dialog.ts) · [NeuConfirmDialog](src/confirm-dialog.tsx) · referencia `3884033`
 
 - Componentes internos y sus estilos [NeuButton](#button) · [NeuModal](#modal)
 - Angular `model open = false` · `input title<string> = !` · `input message<string> = !` · `input confirmLabel = 'Confirm'` · `input cancelLabel = 'Cancel'` · `input intent<'default' &#124; 'danger'> = 'default'` · `input busy = false` · `input showCloseButton = true` · `input closeLabel = 'Close'` · `input closeOnConfirm = true` · `output confirmed<void>` · `output cancelled<void>` · `output opened<void>` · `output dismissed<void>`
@@ -1259,7 +1277,7 @@ Escena 24 · [neu-confirm-dialog](https://github.com/PedroMorenoTrujillo/neural-
 
 ## bottom-sheet
 
-Escena 25 · [neu-bottom-sheet](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/bottom-sheet/bottom-sheet.ts) · [NeuBottomSheet](src/bottom-sheet.tsx) · referencia `33e8f38`
+Escena 25 · [neu-bottom-sheet](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/bottom-sheet/bottom-sheet.ts) · [NeuBottomSheet](src/bottom-sheet.tsx) · referencia `3884033`
 
 - Angular `model open = false` · `input title<string> = !` · `input dismissible = true` · `input closeLabel = 'Close'` · `input height<NeuBottomSheetHeight> = 'auto'` · `output closed<void>` · `output opened<void>` · `output dismissed<void>`
 - React `height: NeuBottomSheetHeight = 'auto'` · `children: ReactNode` · `dismissible: boolean = true` · `onClosed: (() => void)` · `title: string = !` · `closeLabel: string = 'Close'` · `onOpened: (() => void)` · `onDismissed: (() => void)` · `open: boolean` · `defaultOpen: boolean = false` · `onOpenChange: ((open: boolean) => void)`
@@ -1277,7 +1295,7 @@ Escena 25 · [neu-bottom-sheet](https://github.com/PedroMorenoTrujillo/neural-na
 
 ## sidebar
 
-Escena 25 · [neu-sidebar](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/sidebar/sidebar.ts) · [NeuSidebar](src/sidebar.tsx) · referencia `33e8f38`
+Escena 25 · [neu-sidebar](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/sidebar/sidebar.ts) · [NeuSidebar](src/sidebar.tsx) · referencia `3884033`
 
 - Angular `model open = false` · `input title<string> = !` · `input items<readonly NeuOption[]> = []` · `model value = ''` · `input disabled = false` · `input fullWidth = false` · `input closeLabel = 'Close navigation'` · `output navigate<string>` · `output opened<void>` · `output dismissed<void>`
 - React `items: readonly NeuOption[] = []` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((value: string) => void)` · `disabled: boolean = false` · `fullWidth: boolean = false` · `onNavigate: ((id: string) => void)` · `children: ReactNode` · `title: string = !` · `closeLabel: string = 'Close navigation'` · `onOpened: (() => void)` · `onDismissed: (() => void)` · `open: boolean` · `defaultOpen: boolean = false` · `onOpenChange: ((open: boolean) => void)`
@@ -1294,7 +1312,7 @@ Escena 25 · [neu-sidebar](https://github.com/PedroMorenoTrujillo/neural-native/
 
 ## speed-dial
 
-Escena 26 · [neu-speed-dial](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/speed-dial/speed-dial.ts) · [NeuSpeedDial](src/speed-dial.tsx) · referencia `33e8f38`
+Escena 26 · [neu-speed-dial](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/speed-dial/speed-dial.ts) · [NeuSpeedDial](src/speed-dial.tsx) · referencia `3884033`
 
 - Angular `input label = 'Quick actions'` · `input actions<readonly NeuSpeedDialAction[]> = []` · `model open = false` · `input disabled = false` · `output activated<string>`
 - React `label: string = 'Quick actions'` · `actions: readonly NeuSpeedDialAction[] = []` · `disabled: boolean = false` · `onActivated: ((id: string) => void)` · `open: boolean` · `defaultOpen: boolean = false` · `onOpenChange: ((open: boolean) => void)`
@@ -1311,7 +1329,7 @@ Escena 26 · [neu-speed-dial](https://github.com/PedroMorenoTrujillo/neural-nati
 
 ## toast
 
-Escena 26 · [neu-toast](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/toast/toast.ts) · [NeuToast](src/toast.tsx) · referencia `33e8f38`
+Escena 26 · [neu-toast](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/toast/toast.ts) · [NeuToast](src/toast.tsx) · referencia `3884033`
 
 - Angular `model open = false` · `input message<string> = !` · `input duration = 0` · `input closeLabel = 'Dismiss'` · `input actionLabel = ''` · `input tone<NeuTone> = 'neutral'` · `output action<void>` · `output dismissed<void>`
 - React `message: string = !` · `duration: number = 0` · `closeLabel: string = 'Dismiss'` · `actionLabel: string = ''` · `tone: NeuTone = 'neutral'` · `onAction: (() => void)` · `onDismissed: (() => void)` · `open: boolean` · `defaultOpen: boolean = false` · `onOpenChange: ((open: boolean) => void)`
@@ -1329,7 +1347,7 @@ Escena 26 · [neu-toast](https://github.com/PedroMorenoTrujillo/neural-native/bl
 
 ## calendar
 
-Escena 27 · [neu-calendar](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/calendar/calendar.ts) · [NeuCalendar](src/calendar.tsx) · referencia `6f8e743`
+Escena 27 · [neu-calendar](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/calendar/calendar.ts) · [NeuCalendar](src/calendar.tsx) · referencia `3884033`
 
 - Componentes internos y sus estilos [NeuButton](#button) · [NeuIconButton](#icon-button)
 - Angular `input label = 'Calendar'` · `model value = ''` · `model month = todayISO().slice(0, 7)` · `input locale = 'en'` · `input firstDay = 1` · `input min = ''` · `input max = ''` · `input disabled = false` · `input readonly = false` · `input previousLabel = 'Previous month'` · `input nextLabel = 'Next month'` · `input previousYearLabel = 'Previous year'` · `input nextYearLabel = 'Next year'` · `input previousYearsLabel = 'Previous 12 years'` · `input nextYearsLabel = 'Next 12 years'` · `input events<readonly NeuCalendarEvent[]> = []` · `input showAgenda = true` · `input editable = false` · `input agendaLabel = 'Agenda'` · `input emptyAgendaLabel = 'No events on this day'` · `input hasEventsLabel = 'Day with events'` · `input addEventLabel = 'Add event'` · `input editEventLabel = 'Edit'` · `input deleteEventLabel = 'Delete'` · `output eventCreateRequested<string>` · `output eventEditRequested<NeuCalendarEvent>` · `output eventDeleteRequested<NeuCalendarEvent>` · `output touch<void>`
@@ -1347,11 +1365,12 @@ Escena 27 · [neu-calendar](https://github.com/PedroMorenoTrujillo/neural-native
 
 ## date-input
 
-Escena 28 · [neu-date-input](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/date-input/date-input.ts) · [NeuDateInput](src/date-input.tsx) · referencia `6f8e743`
+Escena 28 · [neu-date-input](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/date-input/date-input.ts) · [NeuDateInput](src/date-input.tsx) · referencia `3884033`
 
 - Componentes internos y sus estilos [NeuBottomSheet](#bottom-sheet) · [NeuCalendar](#calendar)
 - Angular `model value = ''` · `input label<string> = !` · `input disabled = false` · `input readonly = false` · `input invalid = false` · `input touched = false` · `input hint = ''` · `input required = false` · `input requiredLabel = 'Required'` · `input error = ''` · `output touch<void>` · `input min = ''` · `input max = ''` · `input locale = 'en'` · `input placeholder = 'Choose date'` · `input closeLabel = 'Close'` · `input previousLabel = 'Previous month'` · `input nextLabel = 'Next month'` · `input previousYearLabel = 'Previous year'` · `input nextYearLabel = 'Next year'` · `input previousYearsLabel = 'Previous 12 years'` · `input nextYearsLabel = 'Next 12 years'`
 - React `placeholder: string = 'Choose date'` · `closeLabel: string = 'Close'` · `label: string = !` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string = 'Required'` · `error: string` · `hint: string = ''` · `min: string = ''` · `max: string = ''` · `locale: string = 'en'` · `previousLabel: string = 'Previous month'` · `nextLabel: string = 'Next month'` · `previousYearLabel: string = 'Previous year'` · `nextYearLabel: string = 'Next year'` · `previousYearsLabel: string = 'Previous 12 years'` · `nextYearsLabel: string = 'Next 12 years'`
+- Valores omitidos en React que Angular inicializa explícitamente `disabled = false` · `readonly = false` · `invalid = false` · `touched = false` · `required = false` · `error = ''`
 - Modelos y salidas `value → defaultValue, onValueChange` · `touch → onTouch`
 - CSS `--neu-border → border (#a5afbf)` · `--neu-control-radius → radius * 5 / 6 (10px)` · `--neu-danger-ink → neuTonePalette(t, "danger").ink (#b3261e)` · `--neu-heading-size → fontSize * 1.125 (18px)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-surface → surface (#ffffff)` · `--neu-text → text (#172033)`
 - Lecturas React — · módulos `bottom-sheet` · `calendar` · `calendar-dates` · `control` · `text-field`
@@ -1365,7 +1384,7 @@ Escena 28 · [neu-date-input](https://github.com/PedroMorenoTrujillo/neural-nati
 
 ## scheduler
 
-Escena 28 · [neu-scheduler](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/scheduler/scheduler.ts) · [NeuScheduler](src/scheduler.tsx) · referencia `6f8e743`
+Escena 28 · [neu-scheduler](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/scheduler/scheduler.ts) · [NeuScheduler](src/scheduler.tsx) · referencia `3884033`
 
 - Angular `model date = todayISO()` · `input events<readonly NeuSchedulerEvent[]> = !` · `input locale = 'en'` · `input firstDay<0 &#124; 1> = 1` · `input view<'auto' &#124; 'day' &#124; 'week'> = 'auto'` · `model selection = ''` · `output selected<NeuSchedulerEvent>` · `input previousLabel = 'Previous week'` · `input nextLabel = 'Next week'` · `input emptyLabel = 'No events'`
 - React `date: string` · `defaultDate: string = todayISO()` · `onDateChange: ((date: string) => void)` · `events: readonly NeuSchedulerEvent[] = !` · `locale: string = 'en'` · `firstDay: 0 &#124; 1 = 1` · `view: "auto" &#124; "day" &#124; "week" = 'auto'` · `selection: string` · `defaultSelection: string = ''` · `onSelectionChange: ((id: string) => void)` · `onSelected: ((event: NeuSchedulerEvent) => void)` · `previousLabel: string = 'Previous week'` · `nextLabel: string = 'Next week'` · `emptyLabel: string = 'No events'`
@@ -1383,9 +1402,8 @@ Escena 28 · [neu-scheduler](https://github.com/PedroMorenoTrujillo/neural-nativ
 
 ## carousel
 
-Escena 29 · [neu-carousel](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/carousel/carousel.ts) · [NeuCarousel](src/carousel.tsx) · referencia `1db8482`
+Escena 29 · [neu-carousel](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/carousel/carousel.ts) · [NeuCarousel](src/carousel.tsx) · referencia `3884033`
 
-- La prueba de gestos incluye además la rama local `feature/carousel-swipe-preview` (`4da033c`).
 - Componentes internos y sus estilos [NeuIconButton](#icon-button) · [NeuImageViewer](#image-viewer)
 - Angular `input items<readonly NeuImageItem[]> = []` · `model index = 0` · `model open = false` · `input preview = true` · `input viewerLabels<NeuImageViewerLabels> = {}` · `input loop = false` · `input autoplay = false` · `input autoplayInterval = 4000` · `input pauseLabel = 'Pause slideshow'` · `input playLabel = 'Play slideshow'` · `input previousLabel = 'Previous image'` · `input nextLabel = 'Next image'` · `input emptyLabel = 'No images'`
 - React `preview: boolean = true` · `viewerLabels: NeuImageViewerLabels = {}` · `loop: boolean = false` · `autoplay: boolean = false` · `autoplayInterval: number = 4000` · `pauseLabel: string = 'Pause slideshow'` · `playLabel: string = 'Play slideshow'` · `previousLabel: string = 'Previous image'` · `nextLabel: string = 'Next image'` · `emptyLabel: string = 'No images'` · `items: readonly import("./media").NeuImageItem[] = []` · `index: number` · `defaultIndex: number = 0` · `onIndexChange: ((index: number) => void)` · `open: boolean` · `defaultOpen: boolean = false` · `onOpenChange: ((open: boolean) => void)`
@@ -1402,7 +1420,7 @@ Escena 29 · [neu-carousel](https://github.com/PedroMorenoTrujillo/neural-native
 
 ## image-viewer
 
-Escena 29 · [neu-image-viewer](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/image-viewer/image-viewer.ts) · [NeuImageViewer](src/image-viewer.tsx) · referencia `1db8482`
+Escena 29 · [neu-image-viewer](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/image-viewer/image-viewer.ts) · [NeuImageViewer](src/image-viewer.tsx) · referencia `3884033`
 
 - Componentes internos y sus estilos [NeuIconButton](#icon-button)
 - Angular `model open = false` · `input items<readonly NeuImageItem[]> = []` · `model index = 0` · `input label = 'Image viewer'` · `input closeLabel = 'Close viewer'` · `input previousLabel = 'Previous image'` · `input nextLabel = 'Next image'` · `input zoomLabel = 'Zoom in'` · `input zoomOutLabel = 'Zoom out'` · `input errorLabel = 'Image could not be loaded'` · `output closed<void>` · `output opened<void>` · `output dismissed<void>`
@@ -1420,7 +1438,7 @@ Escena 29 · [neu-image-viewer](https://github.com/PedroMorenoTrujillo/neural-na
 
 ## gallery
 
-Escena 30 · [neu-gallery](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/gallery/gallery.ts) · [NeuGallery](src/gallery.tsx) · referencia `1db8482`
+Escena 30 · [neu-gallery](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/gallery/gallery.ts) · [NeuGallery](src/gallery.tsx) · referencia `3884033`
 
 - Componentes internos y sus estilos [NeuImageViewer](#image-viewer)
 - Angular `input label = 'Gallery'` · `input viewerLabels<NeuGalleryViewerLabels> = {}` · `input items<readonly NeuImageItem[]> = []` · `input emptyLabel = 'No images'` · `input layout<NeuGalleryLayout> = 'grid'` · `input columns = 2` · `input gap = 10` · `input aspectRatio = 1` · `input borderRadius = 12` · `input showCaptions = true` · `model index = 0` · `model open = false`
@@ -1439,7 +1457,7 @@ Escena 30 · [neu-gallery](https://github.com/PedroMorenoTrujillo/neural-native/
 
 ## uploader
 
-Escena 31 · [neu-uploader](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/uploader/uploader.ts) · [NeuUploader](src/uploader.tsx) · referencia `33e8f38`
+Escena 31 · [neu-uploader](https://github.com/PedroMorenoTrujillo/neural-native/blob/3884033c6e10ed978b135cec1a4c1ab6f629983c/packages/native/src/uploader/uploader.ts) · [NeuUploader](src/uploader.tsx) · referencia `3884033`
 
 - Componentes internos y sus estilos [NeuProgressBar](#progress-bar) · [NeuButton](#button)
 - Angular `input label = 'Files'` · `model files<readonly NeuUploadItem[]> = []` · `input disabled = false` · `input types<readonly string[]> = ['*/*']` · `input multiple = true` · `input maxFiles = 10` · `input maxBytes = 10 * 1024 * 1024` · `input chooseLabel = 'Choose files'` · `input uploadLabel = 'Upload'` · `input removeLabel = 'Remove'` · `input stateLabels<Readonly<Record<NeuUploadItem['state'], string>>> = { selected: 'File selected', uploading: 'Uploading', complete: 'Upload complete', error: 'Upload failed', }` · `input upload<NeuUpload> = undefined` · `output selected<readonly NeuFile[]>` · `output completed<NeuFile>` · `output rejected<string>`

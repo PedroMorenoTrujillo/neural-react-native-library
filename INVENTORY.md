@@ -1,6 +1,6 @@
 # Inventario de Angular Native
 
-Referencia [33e8f38](https://github.com/PedroMorenoTrujillo/neural-native/tree/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src) y catálogo de apps/showcase/src/app/catalogue-data.ts. Se cuentan entradas públicas, no etiquetas internas.
+Referencia [33e8f38](https://github.com/PedroMorenoTrujillo/neural-native/tree/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src) y catálogo de apps/showcase/src/app/catalogue-data.ts. La revisión de diferencias usa la [rama conjunta de Angular](https://github.com/PedroMorenoTrujillo/neural-native/pull/23) en `3884033`. Se cuentan entradas públicas, no etiquetas internas.
 
 Las 73 entradas del catálogo tienen implementación y recorrido local en emulador Android y simulador iOS. Se incluyen 26 sencillas y 47 difíciles. [La matriz](MATRIX.md) distingue lo comprobado de las variantes pendientes.
 

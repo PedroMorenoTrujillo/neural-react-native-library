@@ -225,6 +225,76 @@ function rows() {
   expect('Paris');
   assert.ok(!node('Roma'));
 }
+function checkOtp() {
+  expect('17-ready');
+  capture('17light');
+  shell('input', 'tap', '112', '460');
+  pause(500);
+  shell('input', 'text', '1234');
+  pause(450);
+  refresh();
+  expect('17-otp1234');
+  if (/mInputShown=true/.test(shell('dumpsys', 'input_method')))
+    shell('input', 'keyevent', 'KEYCODE_BACK');
+  pause(330);
+  refresh();
+  capture('17filled');
+}
+function review() {
+  themes(10);
+  const field = xml
+    .split('<node ')
+    .find(
+      (n) =>
+        n.includes('class="android.widget.EditText"') && n.includes('content-desc="Solo lectura"'),
+    );
+  assert.ok(field?.includes('enabled="false"'));
+  const [l, t, r, b] = field
+    .match(/bounds="[^"]+"/)[0]
+    .match(/\d+/g)
+    .map(Number);
+  shell('input', 'tap', String((l + r) >> 1), String((t + b) >> 1));
+  pause(500);
+  assert.ok(!/mInputShown=true/.test(shell('dumpsys', 'input_method')));
+  refresh();
+  expect('Fijo');
+  capture('10readonly');
+  tap('Next', '15-ready');
+  capture('15before');
+  tap('Move later Ventas', '15-ba');
+  capture('15moved');
+  tap('Edad', '15-asc');
+  tap('Cliente Luis, Edad 8', '15-rowb');
+  capture('15active');
+  tap('Next', '17-ready');
+  checkOtp();
+  tap('Next', '22-ready');
+  overlays();
+  tap('Next', '24-ready');
+  tap('Confirmar', 'Confirm');
+  capture('24confirm');
+  tap('Cancel', '24-no');
+  tap('Change', 'Reset');
+  tap('Confirmar', 'Confirm');
+  capture('24dark');
+  tap('Confirm', '24-yes');
+  tap('Next', '25-ready');
+  tap('Lateral', 'Destinos');
+  capture('25side');
+  tap('Roma', '25-r');
+  tap('Change', 'Reset');
+  tap('Lateral', 'Destinos');
+  capture('25full');
+  tap('Close navigation', 'Next');
+  tap('Next', '26-ready');
+  tap('Quick actions', 'Paris');
+  capture('26dial');
+  tap('Roma', '26-r');
+  tap('Next', '28-ready');
+  tap('Fecha, Choose date', '2024-02-29');
+  capture('28sheet');
+  tap('2024-02-29', '28-d29');
+}
 function overlays() {
   themes(22);
   tap('Opciones', 'Paris');
@@ -474,6 +544,8 @@ try {
   else if (process.argv.includes('--controls')) controls();
   else if (process.argv.includes('--rows')) rows();
   else if (process.argv.includes('--lists')) lists();
+  else if (process.argv.includes('--otp')) checkOtp();
+  else if (process.argv.includes('--review')) review();
   else if (process.argv.includes('--overlays')) overlays();
   else if (process.argv.includes('--surfaces')) surfaces();
   else if (process.argv.includes('--dates')) dates();

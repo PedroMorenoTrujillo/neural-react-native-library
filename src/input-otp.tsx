@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { processColor, Animated, Easing, Text, TextInput, View } from 'react-native';
 import { Action, useReducedMotion } from './control';
 import { clamp } from './numbers';
-import { center } from './styles';
+import { center, hidden } from './styles';
 import { FieldMessage, useField, type NeuTextControlProps } from './text-field';
 export interface NeuInputOtpProps extends NeuTextControlProps {
   length?: number;
@@ -83,10 +83,11 @@ function Position({
     >
       <Text
         accessible={false}
+        importantForAccessibility="no"
         pointerEvents="none"
         style={{ color: s.t.text, fontSize: 20, fontWeight: '500' }}
       >
-        {value[position] || ' '}
+        {value[position] ?? ''}
       </Text>
     </AnimatedAction>
   );
@@ -148,7 +149,7 @@ export function NeuInputOtp(props: NeuInputOtpProps) {
           }}
         />
         {Array.from({ length: Math.ceil(digits / 6) }, (_, i) => (
-          <View key={i} style={{ flexDirection: 'row', gap: 6 }}>
+          <View key={i} {...hidden} style={{ flexDirection: 'row', gap: 6 }}>
             {Array.from({ length: Math.min(6, digits - i * 6) }, (_, j) => {
               const pos = i * 6 + j;
               return (

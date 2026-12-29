@@ -117,7 +117,7 @@
   },
   "input": {
     "states": "Teclado, límite, obligatorio, error y solo lectura.",
-    "limits": "El campo de solo lectura vuelve de deshabilitado con enabled=false en ambos y clickable=false en React frente a true en Angular. El teclado permanece cerrado. No se fuerza disabled=false.",
+    "limits": "En el recorrido de revisión se probó la transición de deshabilitado a solo lectura, el valor intacto y la ausencia del teclado. Sin prueba física ni de lector de pantalla.",
     "perf": "Escena 10 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.6/33.8 y Angular 39.3/41.2. iOS React 32.7/33 y Angular 32.7/33.3. Muestra compartida, sin aislar el componente."
   },
   "textarea": {
@@ -183,7 +183,7 @@
   },
   "input-otp": {
     "states": "Dígitos, pegado, límite, selección, estados de error y completado.",
-    "limits": "UIAutomator añade etiquetas en las casillas. Ver recuento en PARITY.md. Sin prueba de locución ni de dispositivo físico.",
+    "limits": "Tras corregir las casillas, coinciden 34 de 34 registros Android en la revisión vacía y completa. Sin prueba de locución en TalkBack o VoiceOver.",
     "perf": "Escena 17 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 32.0/36.2 y Angular 30.3/32.4. iOS React 33.3/33.4 y Angular 33.3/39.2. Muestra compartida, sin aislar el componente."
   },
   "input-tags": {

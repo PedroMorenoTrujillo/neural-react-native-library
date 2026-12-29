@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, '..'),
 const read = (name) => fs.readFileSync(path.join(root, name), 'utf8');
 const git = (...args) =>
   execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8', maxBuffer: 12e6 });
-const ref = '33e8f388cfc0eb4df42f83cffa85b964cde6cdef',
+const ref = '3884033c6e10ed978b135cec1a4c1ab6f629983c',
   prefix = 'packages/native/src/';
 const source = new Map(),
   load = (name, rev = ref) => {
@@ -106,11 +106,37 @@ function reactProps(name, src) {
     for (const e of pattern.elements)
       if (e.initializer)
         defaults.set((e.propertyName ?? e.name).getText(), dense(e.initializer.getText()));
-  if (/use(?:Choice|Field)\(props\)/.test(file.text)) {
+  if (name === 'NeuAvatar') {
+    const source = file.statements.find(
+      (v) => ts.isFunctionDeclaration(v) && v.name?.text === 'AvatarSource',
+    );
+    for (const element of source.parameters[0].name.elements)
+      if (element.initializer) defaults.set(element.name.getText(), element.initializer.getText());
+  }
+  // Prefer the component's own expression to a shared editor fallback.
+  function inspect(node) {
+    if (
+      ts.isBinaryExpression(node) &&
+      node.operatorToken.kind === ts.SyntaxKind.QuestionQuestionToken &&
+      ts.isPropertyAccessExpression(node.left) &&
+      node.left.expression.getText() === 'props' &&
+      (ts.isStringLiteral(node.right) ||
+        ts.isNumericLiteral(node.right) ||
+        [ts.SyntaxKind.FalseKeyword, ts.SyntaxKind.TrueKeyword].includes(node.right.kind))
+    ) {
+      defaults.set(node.left.name.text, node.right.getText());
+    }
+    ts.forEachChild(node, inspect);
+  }
+  if (fn) inspect(fn);
+  if (/use(?:Choice|Field)\(props\)|<TextField\s/.test(file.text)) {
     const field = read('src/text-field.tsx');
     for (const [_, key, literal] of field.matchAll(/props\.(\w+)\s*\?\?\s*('[^']*')/g)) {
+      if (key === 'placeholder' && !file.text.includes('<TextField ')) continue;
       if (!defaults.has(key)) defaults.set(key, literal);
     }
+    if (field.includes("props.defaultValue ?? ''") && !defaults.has('defaultValue'))
+      defaults.set('defaultValue', "''");
     if (file.text.includes('useChoice(props)')) {
       const value = read('src/choice-field.tsx').match(/props\.closeLabel\s*\?\?\s*('[^']*')/);
       if (value) defaults.set('closeLabel', value[1]);
@@ -149,7 +175,7 @@ write(
     code('npm run build && node tests/audit.cjs ../neural-native') +
     ' desde ' +
     code(ref) +
-    ' y los tipos de este checkout. Las ramas de corrección se indican por separado. Una coincidencia de nombres o de una escena no certifica el resto de variantes. Ver [medidas y diferencias](PARITY.md).\n',
+    ' y los tipos de este checkout. La [PR de Angular Native](https://github.com/PedroMorenoTrujillo/neural-native/pull/23) agrupa las correcciones. Las escenas históricas conservan sus referencias en PARITY.md. Una coincidencia de nombres o de una escena no certifica el resto de variantes. Ver [medidas y diferencias](PARITY.md).\n',
 );
 write(
   'El símbolo ! indica un argumento obligatorio. Los valores tras = proceden de señales o parámetros desestructurados. Los valores resueltos dentro de hooks se consultan en el enlace de implementación. La lista CSS incluye reglas locales y clases usadas de mobile.css. Las fórmulas de tema describen la equivalencia que se debe comprobar en React. El listado de lecturas directas de tokens puede excluir estilos heredados o calculados.\n',
@@ -226,19 +252,11 @@ assert.deepEqual(
   'Missing public export or test fixture',
 );
 for (const { entry, scene, react, selector } of entries) {
-  const rev = ['carousel', 'gallery', 'image-viewer'].includes(entry)
-    ? '1db8482'
-    : ['calendar', 'date-input', 'scheduler'].includes(entry)
-      ? '6f8e743'
-      : entry === 'spinner'
-        ? '16eef02'
-        : entry === 'tabs'
-          ? '77955cd'
-          : ref;
+  const rev = ref;
   const name = entry + '/' + entry + '.ts',
     own = load(name, rev),
     anchored = own.includes('NeuAnchoredOverlay'),
-    text = anchored ? own + '\n' + load('foundation/anchored-overlay.ts', 'c2e22e5') : own,
+    text = anchored ? own + '\n' + load('foundation/anchored-overlay.ts') : own,
     src = 'src/' + entry + '.tsx',
     jsx = [
       read(src),
@@ -280,6 +298,9 @@ for (const { entry, scene, react, selector } of entries) {
   const css = styles.join('\n'),
     tokens = cssVars(css),
     local = unique(all(jsx, /\b(?:tokens|theme|t|s\.t|s\.theme)\??\.(\w+)/g));
+  const missing = inputs.filter((p) => p.kind !== 'output' && !bindings.includes(p.name));
+  if (missing.length)
+    throw Error('Missing React bindings ' + entry + ': ' + missing.map((p) => p.name).join(', '));
   const model = inputs
     .filter((p) => p.kind === 'model')
     .map(
@@ -351,15 +372,9 @@ for (const { entry, scene, react, selector } of entries) {
       code(rev === ref ? ref.slice(0, 7) : rev) +
       '\n',
   );
-  if (['accordion', 'panel', 'alert'].includes(entry))
-    write('- Prueba temporal de plegado con la rama local `feature/collapse-focus` (`a4c994c`).');
-  if (entry === 'carousel')
-    write(
-      '- La prueba de gestos incluye además la rama local `feature/carousel-swipe-preview` (`4da033c`).',
-    );
   if (anchored)
     write(
-      '- Superficie compartida de Angular en la rama local `feature/anchored-opacity` (`c2e22e5`). El fundido se aplica al contenedor fijo en esa rama y a la ventana emergente en React.',
+      '- El contenedor fijo de la superficie anclada recibe la opacidad. Las medidas pertenecen a la ventana emergente.',
     );
   if (children.length)
     write(
@@ -368,6 +383,21 @@ for (const { entry, scene, react, selector } of entries) {
     );
   write('- Angular ' + seq(inputsList));
   write('- React ' + seq(rnList));
+  if (entry === 'kanban')
+    write(
+      '- Kanban exige una de las dos propiedades `cards` o `defaultCards`. La unión de tipos impide enviar ambas.',
+    );
+  const implicit = inputs.filter(
+    (p) =>
+      p.kind === 'input' &&
+      !props.find((v) => v.name === p.name)?.value &&
+      (p.value === 'false' || p.value === "''"),
+  );
+  if (implicit.length)
+    write(
+      '- Valores omitidos en React que Angular inicializa explícitamente ' +
+        seq(implicit.map((p) => p.name + ' = ' + p.value)),
+    );
   write('- Modelos y salidas ' + seq([...model, ...events]));
   write(
     '- CSS ' +

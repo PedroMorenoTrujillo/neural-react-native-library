@@ -98,9 +98,9 @@ export function AnchoredOverlay({
       onRequestClose={onClose}
       onShow={measure}
     >
-      <View
+      <Animated.View
         ref={root}
-        style={{ flex: 1 }}
+        style={{ flex: 1, opacity: motion.progress }}
         collapsable={false}
         onLayout={(e) => {
           const { width, height } = e.nativeEvent.layout;
@@ -119,7 +119,7 @@ export function AnchoredOverlay({
           accessibilityLabel={closeLabel}
           onPress={onClose}
         />
-        <Animated.View
+        <View
           accessibilityViewIsModal={open}
           style={{
             position: 'absolute',
@@ -133,7 +133,6 @@ export function AnchoredOverlay({
             bottom: pos.bottom ?? undefined,
             height: content > 0 ? Math.min(pos.height, content + 2) : pos.height,
             maxHeight: pos.height,
-            opacity: motion.progress,
           }}
         >
           <ScrollView
@@ -143,8 +142,8 @@ export function AnchoredOverlay({
           >
             <View style={{ padding: 6 }}>{children}</View>
           </ScrollView>
-        </Animated.View>
-      </View>
+        </View>
+      </Animated.View>
     </Modal>
   );
 }

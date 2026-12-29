@@ -97,6 +97,14 @@ Los campos admiten `value`, `defaultValue` y `onValueChange`. `onTouch` sigue el
 
 La [matriz por componente](MATRIX.md) relaciona entradas, salidas, modelos, referencias de tema, rendimiento por escena y límites. Las [mediciones](PARITY.md) detallan los recorridos y diferencias.
 
+## Listas y organización
+
+- `NeuKanban` acepta `cards` o `defaultCards` y notifica el cambio de la colección, columna y movimiento. Los destinos llenos se bloquean.
+- `NeuPickList` conserva identificadores de selección en orden y separa las acciones para subir, bajar, eliminar y añadir.
+- `NeuVirtualList` usa filas medidas de FlatList, `listHeader`, `listFooter` y una función `itemTemplate` o `children`. La referencia expone `scrollToIndex` y `scrollToTop`.
+- `NeuSectionList` omite grupos vacíos y devuelve `sectionKey` e `itemId` en la selección. Los tamaños predeterminados consideran la escala de fuente.
+- `NeuDataView` usa filas animadas, o una lista virtual para `virtualHeight` positivo. El índice de la plantilla corresponde al resultado filtrado y ordenado.
+
 ## Desarrollo
 
 Ejecutar `npm ci --strict-peer-deps` y `npm test` con Node 22. El segundo comando compila, genera declaraciones y ejecuta las pruebas con primitivas nativas simuladas. El recorrido de dispositivos consume un tarball verificado.

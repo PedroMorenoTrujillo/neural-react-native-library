@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const dir = path.resolve(__dirname, '../../.candidate');
 const [start, kind] = process.argv.slice(2);
-if (!/^1\d$/.test(start) || !['angular', 'react'].includes(kind))
+if (!/^[1-3]\d$/.test(start) || !['angular', 'react'].includes(kind))
   throw Error('Expected start scene and renderer');
 const main = kind === 'angular' ? 'main.ts' : 'index.jsx';
 const pkg = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8'));

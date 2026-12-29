@@ -105,6 +105,11 @@ El símbolo ! indica un argumento obligatorio. Los valores tras = proceden de se
 - [NeuInputTags](#input-tags) · 17
 - [NeuSlider](#slider) · 18
 - [NeuSkeleton](#skeleton) · 18
+- [NeuKanban](#kanban) · 19
+- [NeuPickList](#pick-list) · 19
+- [NeuVirtualList](#virtual-list) · 20
+- [NeuSectionList](#section-list) · 20
+- [NeuDataView](#data-view) · 21
 
 ## badge
 
@@ -937,4 +942,89 @@ Escena 18 · [neu-skeleton](https://github.com/PedroMorenoTrujillo/neural-native
 - Movimiento y gestos Angular `Animated.Value` · `Animated.sequence` · `Animated.timing` · `Easing.ease` · `Easing.inOut` · `reduceMotion` · React `Animated.Value` · `Animated.View` · `Animated.sequence` · `Animated.timing` · `Easing.ease` · `Easing.inOut` · `useReducedMotion`
 - Estados y comprobaciones Texto, círculo, rectángulo, recorte de dimensiones y pulso.
 - Rendimiento Escena 18 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.5/34 y Angular 34.7/35.7. iOS React 33.5/35.2 y Angular 31.7/33.1. Muestra compartida, sin aislar el componente.
+- Límites Quedan variantes sin medir y dispositivos físicos sin probar.
+
+## kanban
+
+Escena 19 · [neu-kanban](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/kanban/kanban.ts) · [NeuKanban](src/kanban.tsx) · referencia `33e8f38`
+
+- Angular `input columns<readonly NeuKanbanColumn[]> = !` · `model cards<readonly NeuKanbanCard[]> = !` · `model current = ''` · `output cardMove<NeuKanbanMove>` · `input readonly = false` · `input moveLabel = 'Move to'` · `input emptyLabel = 'No cards'` · `input fullLabel = 'Full'`
+- React `columns: readonly NeuKanbanColumn[] = !` · `onCardsChange: ((cards: readonly NeuKanbanCard[]) => void)` · `current: string` · `defaultCurrent: string = ''` · `onCurrentChange: ((id: string) => void)` · `onCardMove: ((event: NeuKanbanMove) => void)` · `readonly: boolean = false` · `moveLabel: string = 'Move to'` · `emptyLabel: string = 'No cards'` · `fullLabel: string = 'Full'` · `cards: readonly NeuKanbanCard[]` · `defaultCards: readonly NeuKanbanCard[]`
+- Modelos y salidas `cards → defaultCards, onCardsChange` · `current → defaultCurrent, onCurrentChange` · `cardMove → onCardMove`
+- CSS `--neu-accent → accent (#3155d9)` · `--neu-heading-size → fontSize * 1.125 (18px)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-on-accent → onAccent (#ffffff)` · `--neu-surface → surface (#fff)` · `--neu-surface-border → surfaceBorder (#e1e6ed)` · `--neu-text → text (#172033)` · `--neu-tonal → tonal (#e9edfc)`
+- Lecturas React `id` · `label` · `onAccent` · `surface` · módulos `control` · `styles`
+- Dependencias Angular `foundation/native-pressable`
+- Eventos y accesibilidad Angular `layout` · `press` · `accessibilityHint` · `accessibilityLabel` · `accessibilityRole` · `accessibilityState` · `accessibilityValue`
+- Eventos y accesibilidad React `accessibilityHint` · `accessibilityLabel` · `accessibilityRole` · `accessibilityState` · `accessibilityValue` · `onAccent` · `onCardMove` · `onCardsChange` · `onCurrentChange` · `onLayout` · `onPress`
+- Movimiento y gestos Angular — · React `Action` · `onPress`
+- Estados y comprobaciones Vista compacta y amplia, límites de columna, lectura y cambio de destino.
+- Rendimiento Escena 19 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 32.9/35.1 y Angular 32.7/58. iOS React 34.0/34.8 y Angular 32.5/35.6. Muestra compartida, sin aislar el componente.
+- Límites Quedan variantes sin medir y dispositivos físicos sin probar.
+
+## pick-list
+
+Escena 19 · [neu-pick-list](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/pick-list/pick-list.ts) · [NeuPickList](src/pick-list.tsx) · referencia `33e8f38`
+
+- Angular `input label<string> = !` · `input options<readonly NeuOption[]> = []` · `model value<readonly string[]> = []` · `input disabled = false` · `input readonly = false` · `input selectedLabel = 'Selected'` · `input availableLabel = 'Available'` · `input upLabel = 'Move up'` · `input downLabel = 'Move down'` · `input removeLabel = 'Remove'` · `input addLabel = 'Add'` · `input emptySelectedLabel = 'No items selected'` · `input emptyAvailableLabel = 'All items selected'` · `output touch<void>`
+- React `label: string = !` · `options: readonly NeuOption[] = []` · `value: readonly string[]` · `defaultValue: readonly string[] = []` · `onValueChange: ((ids: readonly string[]) => void)` · `disabled: boolean = false` · `readonly: boolean = false` · `selectedLabel: string = 'Selected'` · `availableLabel: string = 'Available'` · `upLabel: string = 'Move up'` · `downLabel: string = 'Move down'` · `removeLabel: string = 'Remove'` · `addLabel: string = 'Add'` · `emptySelectedLabel: string = 'No items selected'` · `emptyAvailableLabel: string = 'All items selected'` · `onTouch: (() => void)`
+- Modelos y salidas `value → defaultValue, onValueChange` · `touch → onTouch`
+- CSS `--neu-accent → accent (#3155d9)` · `--neu-accent-ink → neuTonePalette(t, "brand").ink (#3155d9)` · `--neu-divider → divider (#e7ebf0)` · `--neu-heading-size → fontSize * 1.125 (18px)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-surface → surface (#ffffff)` · `--neu-surface-border → surfaceBorder (#e1e6ed)` · `--neu-surface-radius → radius * 4 / 3 (16px)` · `--neu-text → text (#172033)` · `--neu-tonal → tonal (#e9edfc)`
+- Lecturas React `divider` · `muted` · `radius` · `surface` · módulos `control` · `foundation` · `icon` · `icon-button` · `options` · `styles` · `tree-icons`
+- Dependencias Angular `foundation/icons` · `foundation/mobile` · `foundation/native-pressable` · `icon-button/icon-button`
+- Eventos y accesibilidad Angular `press` · `pressed` · `accessibilityLabel` · `accessibilityRole` · `accessibilityState`
+- Eventos y accesibilidad React `accessibilityLabel` · `accessibilityRole` · `onPress` · `onPressed` · `onTouch` · `onValueChange`
+- Movimiento y gestos Angular — · React `Action` · `onPress` · `onPressed`
+- Estados y comprobaciones Alta, baja, identidad estable, duplicados, orden y límites.
+- Rendimiento Escena 19 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 32.9/35.1 y Angular 32.7/58. iOS React 34.0/34.8 y Angular 32.5/35.6. Muestra compartida, sin aislar el componente.
+- Límites Quedan variantes sin medir y dispositivos físicos sin probar.
+
+## virtual-list
+
+Escena 20 · [neu-virtual-list](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/virtual-list/virtual-list.ts) · [NeuVirtualList](src/virtual-list.tsx) · referencia `33e8f38`
+
+- Angular `input items<readonly NeuOption[]> = []` · `input disabled = false` · `input estimatedItemHeight = 84` · `input height = 400` · `input emptyLabel = 'No items'` · `output selected<string>` · `output endReached<void>`
+- React `ref: Ref<NeuVirtualListHandle>` · `items: readonly NeuOption[] = []` · `disabled: boolean = false` · `estimatedItemHeight: number = 84` · `height: number = 400` · `emptyLabel: string = 'No items'` · `onSelected: ((id: string) => void)` · `onEndReached: (() => void)` · `listHeader: ReactNode` · `listFooter: ReactNode` · `children: ((row: NeuVirtualListItemContext) => ReactNode)` · `itemTemplate: ((row: NeuVirtualListItemContext) => ReactNode)`
+- Modelos y salidas `selected → onSelected` · `endReached → onEndReached`
+- CSS `--neu-accent → accent (#3155d9)` · `--neu-heading-size → fontSize * 1.125 (18px)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-surface → surface (#ffffff)` · `--neu-surface-border → surfaceBorder (#e1e6ed)` · `--neu-surface-radius → radius * 4 / 3 (16px)` · `--neu-text → text (#172033)` · `--neu-tonal → tonal (#e9edfc)`
+- Lecturas React — · módulos `control` · `foundation` · `styles`
+- Dependencias Angular `foundation/mobile` · `foundation/native-pressable`
+- Eventos y accesibilidad Angular `endReached` · `press` · `accessibilityElementsHidden` · `accessibilityLabel` · `accessibilityRole` · `accessible` · `importantForAccessibility` · `keyboardShouldPersistTaps`
+- Eventos y accesibilidad React `accessibilityLabel` · `accessibilityRole` · `accessible` · `keyboardShouldPersistTaps` · `onEndReached` · `onEndReachedThreshold` · `onPress` · `onScrollToIndexFailed` · `onSelected`
+- Movimiento y gestos Angular — · React `Action` · `onPress`
+- Estados y comprobaciones Selección, desplazamiento y posición visible. El desplazamiento imperativo no se verificó en físico.
+- Rendimiento Escena 20 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 33.0/40.7 y Angular 51.2/60.3. iOS React 32.6/33.4 y Angular 32.9/33.8. Muestra compartida, sin aislar el componente.
+- Límites Quedan variantes sin medir y dispositivos físicos sin probar.
+
+## section-list
+
+Escena 20 · [neu-section-list](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/section-list/section-list.ts) · [NeuSectionList](src/section-list.tsx) · referencia `33e8f38`
+
+- Angular `input sections<readonly NeuSectionListSection[]> = []` · `input height = 400` · `input itemHeight<number> = undefined` · `input headerHeight<number> = undefined` · `input stickyHeaders = true` · `input loading = false` · `input error = ''` · `input emptyLabel = 'No items'` · `input refreshEnabled = false` · `input refreshing = false` · `input refreshLabel = 'Refresh'` · `output selected<NeuSectionListSelection>` · `output refresh<void>`
+- React `sections: readonly NeuSectionListSection[] = []` · `height: number = 400` · `itemHeight: number` · `headerHeight: number` · `stickyHeaders: boolean = true` · `loading: boolean = false` · `error: string = ''` · `emptyLabel: string = 'No items'` · `refreshEnabled: boolean = false` · `refreshing: boolean = false` · `refreshLabel: string = 'Refresh'` · `onSelected: ((selection: NeuSectionListSelection) => void)` · `onRefresh: (() => void)`
+- Modelos y salidas `selected → onSelected` · `refresh → onRefresh`
+- CSS `--neu-accent → accent (#3155d9)` · `--neu-border → border (#a5afbf)` · `--neu-danger-ink → neuTonePalette(t, "danger").ink (#b3261e)` · `--neu-heading-size → fontSize * 1.125 (18px)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-surface → surface (#ffffff)` · `--neu-surface-border → surfaceBorder (#e1e6ed)` · `--neu-text → text (#172033)` · `--neu-tonal → tonal (#e9edfc)`
+- Lecturas React `surface` · `surfaceBorder` · módulos `alert` · `button` · `control` · `empty-state` · `foundation` · `skeleton` · `styles`
+- Dependencias Angular `alert/alert` · `button/button` · `empty-state/empty-state` · `foundation/mobile` · `foundation/native-pressable` · `skeleton/skeleton`
+- Eventos y accesibilidad Angular `press` · `pressed` · `refresh` · `accessibilityLabel` · `accessibilityRole` · `accessibilityState` · `keyboardShouldPersistTaps`
+- Eventos y accesibilidad React `accessibilityLabel` · `accessibilityRole` · `keyboardShouldPersistTaps` · `onPress` · `onPressed` · `onRefresh` · `onSelected`
+- Movimiento y gestos Angular — · React `Action` · `onPress` · `onPressed`
+- Estados y comprobaciones Encabezados, identidad de sección e ítem, actualización y estados vacíos.
+- Rendimiento Escena 20 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 33.0/40.7 y Angular 51.2/60.3. iOS React 32.6/33.4 y Angular 32.9/33.8. Muestra compartida, sin aislar el componente.
+- Límites Quedan variantes sin medir y dispositivos físicos sin probar.
+
+## data-view
+
+Escena 21 · [neu-data-view](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/data-view/data-view.ts) · [NeuDataView](src/data-view.tsx) · referencia `33e8f38`
+
+- Angular `input items<readonly NeuOption[]> = []` · `input itemTemplate<TemplateRef<NeuDataViewItemContext>> = undefined` · `input virtualHeight<number> = undefined` · `model query = ''` · `model descending = false` · `input loading = false` · `input error = ''` · `input searchLabel = 'Search items'` · `input sortLabel = 'Reverse order'` · `input refreshLabel = 'Refresh'` · `input emptyLabel = 'No items'` · `output selected<string>` · `output refresh<void>`
+- React `items: readonly NeuOption[] = []` · `itemTemplate: ((row: NeuDataViewItemContext) => ReactNode)` · `children: ((row: NeuDataViewItemContext) => ReactNode)` · `virtualHeight: number` · `query: string` · `defaultQuery: string = ''` · `onQueryChange: ((query: string) => void)` · `descending: boolean` · `defaultDescending: boolean = false` · `onDescendingChange: ((value: boolean) => void)` · `loading: boolean = false` · `error: string = ''` · `searchLabel: string = 'Search items'` · `sortLabel: string = 'Reverse order'` · `refreshLabel: string = 'Refresh'` · `emptyLabel: string = 'No items'` · `onSelected: ((id: string) => void)` · `onRefresh: (() => void)`
+- Modelos y salidas `query → defaultQuery, onQueryChange` · `descending → defaultDescending, onDescendingChange` · `selected → onSelected` · `refresh → onRefresh`
+- CSS `--neu-accent → accent (#3155d9)` · `--neu-border → border (#a5afbf)` · `--neu-control-radius → radius * 5 / 6 (10px)` · `--neu-danger-ink → neuTonePalette(t, "danger").ink (#b3261e)` · `--neu-heading-size → fontSize * 1.125 (18px)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-surface → surface (#ffffff)` · `--neu-surface-border → surfaceBorder (#e1e6ed)` · `--neu-surface-radius → radius * 4 / 3 (16px)` · `--neu-text → text (#172033)` · `--neu-tonal → tonal (#e9edfc)`
+- Lecturas React `muted` · módulos `alert` · `collapse` · `control` · `empty-state` · `foundation` · `icon-button` · `options` · `skeleton` · `text-field`
+- Dependencias Angular `alert/alert` · `empty-state/empty-state` · `foundation/index` · `foundation/mobile` · `foundation/native-pressable` · `foundation/native-text-input` · `foundation/native-text-sync` · `icon-button/icon-button` · `skeleton/skeleton`
+- Eventos y accesibilidad Angular `changeText` · `neuralValueChange` · `press` · `pressed` · `accessibilityElementsHidden` · `accessibilityLabel` · `accessibilityRole` · `accessible` · `importantForAccessibility` · `keyboardShouldPersistTaps`
+- Eventos y accesibilidad React `accessibilityLabel` · `accessibilityRole` · `accessible` · `keyboardShouldPersistTaps` · `onChangeText` · `onDescendingChange` · `onLayout` · `onPress` · `onPressed` · `onQueryChange` · `onRefresh` · `onSelected`
+- Movimiento y gestos Angular — · React `Action` · `Animated.Value` · `Animated.createAnimatedComponent` · `Animated.timing` · `Easing.cubic` · `Easing.out` · `onPress` · `onPressed` · `usePresence`
+- Estados y comprobaciones Filtrado, orden inverso con movimiento, búsqueda, actualización, estados, personalización y lista virtual.
+- Rendimiento Escena 21 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 40.9/60.8 y Angular 38.1/41.7. iOS React 33.2/34.7 y Angular 32.3/33.4. Muestra compartida, sin aislar el componente.
 - Límites Quedan variantes sin medir y dispositivos físicos sin probar.

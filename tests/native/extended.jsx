@@ -1,3 +1,10 @@
+import {
+  NeuKanban,
+  NeuPickList,
+  NeuVirtualList,
+  NeuSectionList,
+  NeuDataView,
+} from '@neural-ui/react-native';
 import { NeuInputOtp, NeuInputTags, NeuSlider, NeuSkeleton } from '@neural-ui/react-native';
 import { NeuTabPanel, NeuDashboardTile } from '@neural-ui/react-native';
 import {
@@ -77,6 +84,20 @@ const nodes = [
   { id: 'two', label: 'Factura' },
 ];
 
+const lanes = [
+    { id: 'a', label: 'Inicio' },
+    { id: 'b', label: 'Fin', limit: 1 },
+  ],
+  tickets = [{ id: 't', title: 'Billete', tag: 'Equipo', description: 'Mañana', column: 'a' }],
+  samples = Array.from({ length: 36 }, (_, i) => ({
+    id: String(i),
+    label: 'Dato ' + String(i).padStart(2, '0'),
+    description: 'Detalle',
+  })),
+  groups = [
+    { key: 'p', title: 'Ciudad', data: cities },
+    { key: 's', title: 'Otras', data: samples },
+  ];
 function Extended() {
   const [page, setPage] = useState(START_SCENE),
     [dark, setDark] = useState(false),
@@ -304,6 +325,43 @@ function Extended() {
               animation={result === 'v100' ? 'pulse' : 'none'}
             />
           </>
+        )}
+        {page === 19 && (
+          <>
+            <NeuKanban
+              columns={lanes}
+              defaultCards={tickets}
+              onCardMove={(v) => hit('move' + v.to)}
+            />
+            <NeuPickList
+              label="Prioridad"
+              options={cities.slice(0, 2)}
+              defaultValue={['p']}
+              onValueChange={(v) => hit(v.join(''))}
+            />
+          </>
+        )}
+        {page === 20 && (
+          <>
+            <NeuVirtualList items={samples} height={220} onSelected={(id) => hit('v' + id)} />
+            <NeuSectionList
+              sections={groups}
+              height={240}
+              refreshEnabled
+              onRefresh={() => hit('refresh')}
+              onSelected={(v) => hit(v.sectionKey + v.itemId)}
+            />
+          </>
+        )}
+        {page === 21 && (
+          <NeuDataView
+            items={cities}
+            virtualHeight={dark ? 210 : undefined}
+            onSelected={(id) => hit(id)}
+            onDescendingChange={(v) => hit(v ? 'desc' : 'asc')}
+            onQueryChange={(v) => hit('q' + v)}
+            onRefresh={() => hit('refresh')}
+          />
         )}
       </View>
     </NeuTheme>

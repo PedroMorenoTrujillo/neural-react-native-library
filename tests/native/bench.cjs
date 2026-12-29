@@ -1,5 +1,5 @@
 // Run only on a fresh isolated fixture, after selecting the desired renderer.
-// Usage: node tests/native/bench.cjs react|angular base|extended
+// Usage: node tests/native/bench.cjs react|angular base|extended [firstScene]
 const path = require('node:path'),
   fs = require('node:fs');
 const [kind, part] = process.argv.slice(2),
@@ -16,8 +16,9 @@ if (
   fs.lstatSync(app).isSymbolicLink()
 )
   throw Error('Expected isolated app');
-const first = base ? 0 : 10,
+const first = base ? 0 : Number(process.argv[4] ?? 10),
   last = base ? 9 : Math.max(...require('./cases.json').map((c) => c.scene));
+if(!Number.isInteger(first)||(!base&&first<10)||first>last) throw Error('Invalid first scene');
 const file = base ? main : ng ? 'extended.ts' : 'extended.jsx';
 const source = fs
   .readFileSync(path.join(__dirname, ng ? 'angular' : '', file), 'utf8')

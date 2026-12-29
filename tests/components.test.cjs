@@ -11,6 +11,10 @@ let queue = null;
 require.cache[require.resolve('react-native')] = {
   loaded: true,
   exports: {
+    FlatList: 'FlatList',
+    SectionList: 'SectionList',
+    RefreshControl: 'RefreshControl',
+    useWindowDimensions: () => ({ width: 360, height: 800, fontScale: 1 }),
     View: 'View',
     Text: 'Text',
     ActivityIndicator: 'ActivityIndicator',
@@ -52,6 +56,9 @@ require.cache[require.resolve('react-native')] = {
         }
         setValue(v) {
           this.value = v;
+        }
+        stopAnimation(cb) {
+          cb?.(this.value);
         }
         interpolate(config) {
           return { value: this, config };
@@ -1304,4 +1311,142 @@ test('skeleton clamps lines and width and stops its two phase native pulse', asy
   } finally {
     queue = null;
   }
+});
+
+test('kanban blocks full targets and emits cards, current and move in order', async (t) => {
+  const s = scene(t),
+    events = [];
+  const columns = [...items.slice(0, 2), { ...items[2], limit: 0 }];
+  await s.render(ui.NeuKanban, {
+    columns,
+    defaultCards: [{ id: 't', column: 'a', title: 'Ticket' }],
+    onCardsChange: (v) => events.push(v[0].column),
+    onCurrentChange: (v) => events.push(v),
+    onCardMove: (e) => events.push(e),
+  });
+  await s.fire(s.by('Ticket'));
+  await s.fire(s.by('Move to Charlie'));
+  assert.deepEqual(events, []);
+  await s.fire(s.by('Move to Beta'));
+  assert.deepEqual(events, ['b', 'b', { id: 't', from: 'a', to: 'b' }]);
+  assert.ok(s.by('Ticket'));
+  await s.fire(s.all('View')[0], 'onLayout', { nativeEvent: { layout: { width: 900 } } });
+  assert.ok(!s.by('Beta'));
+});
+test('pick list deduplicates items, preserves unknown ids on add and enforces move boundaries', async (t) => {
+  const s = scene(t),
+    changes = [];
+  await s.render(ui.NeuPickList, {
+    label: 'List',
+    options: [...items, items[0]],
+    defaultValue: ['x', 'a', 'a'],
+    onValueChange: (v) => changes.push(v),
+  });
+  await s.fire(s.by('Add Beta'));
+  await s.fire(s.by('Add Charlie'));
+  await s.fire(s.by('Move up Charlie'));
+  await s.fire(s.by('Remove Alpha'));
+  assert.deepEqual(changes, [['x', 'a', 'a', 'c'], ['c', 'a'], ['c']]);
+});
+test('virtual list exposes bounded programmatic scrolling, empty copy and end notification', async (t) => {
+  const s = scene(t),
+    ref = { current: null },
+    events = [];
+  await s.render(ui.NeuVirtualList, { ref, items, onEndReached: () => events.push('end') });
+  const list = s.all('FlatList')[0];
+  assert.equal(list.props.keyExtractor(items[0]), 'a');
+  assert.equal(list.props.windowSize, 5);
+  ref.current.scrollToIndex(-1);
+  ref.current.scrollToIndex(3);
+  await s.fire(list, 'onEndReached');
+  assert.deepEqual(events, ['end']);
+  await s.render(ui.NeuVirtualList, { items: [] });
+  assert.ok(s.text().includes('No items'));
+});
+test('sections filter empties, fall back on invalid heights and block duplicate refresh', async (t) => {
+  const s = scene(t),
+    events = [],
+    p = {
+      sections: [
+        { key: '1', title: 'One', data: [] },
+        { key: '2', title: 'Two', data: items },
+      ],
+      itemHeight: NaN,
+      refreshEnabled: true,
+      onRefresh: () => events.push(1),
+    };
+  await s.render(ui.NeuSectionList, p);
+  const list = () => s.all('SectionList')[0].props;
+  assert.equal(list().sections.length, 1);
+  const r = list().renderItem({ section: p.sections[1], item: items[0] });
+  assert.equal(r.props.style.height, 68);
+  list().refreshControl.props.onRefresh();
+  await s.render(ui.NeuSectionList, { ...p, refreshing: true });
+  list().refreshControl.props.onRefresh();
+  assert.deepEqual(events, [1]);
+});
+test('data view filters descriptions, reverses stable rows, guards selection and virtualizes a positive height', async (t) => {
+  const s = scene(t),
+    events = [],
+    p = {
+      items: [...items, { ...items[1], id: 'd', description: 'needle' }],
+      onSelected: (id) => events.push(id),
+    };
+  await s.render(ui.NeuDataView, p);
+  await s.fire(s.by('Reverse order'));
+  assert.ok(s.text().indexOf('Charlie') < s.text().indexOf('Alpha'));
+  await s.fire(s.by('Alpha'));
+  await s.fire(s.by('Search items'), 'onChangeText', 'needle');
+  assert.ok(!s.by('Alpha'));
+  await s.fire(s.by('Beta'));
+  assert.deepEqual(events, ['a']);
+  await s.render(ui.NeuDataView, { ...p, virtualHeight: 240 });
+  assert.equal(s.all('FlatList')[0].props.data.length, 1);
+});
+
+test('data view rows enter once, animate reordering and ignore unchanged layout', async (t) => {
+  const s = scene(t);
+  queue = [];
+  try {
+    await s.render(ui.NeuDataView, { items: items.slice(0, 2) });
+    const first = s.by('Alpha');
+    const y = (n) => ({ nativeEvent: { layout: { y: n } } });
+    const opacity = style(first).opacity;
+    assert.equal(opacity.value, 0);
+    await s.fire(first, 'onLayout', y(30));
+    await s.fire(s.by('Reverse order'));
+    await s.fire(s.by('Alpha'), 'onLayout', y(130));
+    const offset = style(s.by('Alpha')).transform[0].translateY;
+    assert.equal(offset.value, -100);
+    assert.equal(queue.at(-1).config.duration, 216);
+    assert.equal(queue.at(-1).config.isInteraction, false);
+    const count = queue.length;
+    await s.fire(s.by('Alpha'), 'onLayout', y(130));
+    assert.equal(queue.length, count);
+    offset.setValue(-60);
+    await s.fire(s.by('Reverse order'));
+    await s.fire(s.by('Alpha'), 'onLayout', y(30));
+    assert.equal(offset.value, 40);
+  } finally {
+    queue = null;
+  }
+});
+test('data view uses the explicit template with a filtered index and guards unmounted results', async (t) => {
+  const s = scene(t),
+    p = {
+      items,
+      defaultQuery: 'Char',
+      children: () => h('Text', null, 'Projected'),
+      itemTemplate: ({ item, index }) => h('Text', null, item.id + index),
+    };
+  await s.render(ui.NeuDataView, p);
+  assert.ok(s.text().includes('c0'));
+  assert.ok(!s.text().includes('Projected'));
+  await s.render(ui.NeuDataView, { ...p, loading: true });
+  assert.ok(s.by('Loading'));
+  assert.ok(!s.by('Charlie'));
+  await s.render(ui.NeuDataView, { ...p, error: 'Unavailable' });
+  assert.ok(s.text().includes('Unavailable'));
+  await s.render(ui.NeuDataView, { ...p, items: [] });
+  assert.ok(s.text().includes('No items'));
 });

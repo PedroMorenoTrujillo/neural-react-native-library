@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, useLayoutEffect } from 'react';
 import {
   Pressable,
   type PressableProps,
+  type View,
   type LayoutChangeEvent,
   Animated,
   Easing,
@@ -32,7 +33,7 @@ export function Action({
   onPress,
   accessibilityState,
   ...props
-}: PressableProps & { haptic?: Feedback }) {
+}: PressableProps & { haptic?: Feedback; ref?: React.Ref<React.ComponentRef<typeof View>> }) {
   const feedback = useNeuHaptics();
   return (
     <Pressable

@@ -182,6 +182,49 @@ function controls() {
   expect('18-v100');
   tap('Decrease Nivel', '18-v90');
 }
+function lists() {
+  themes(19);
+  tap('Billete', 'Move to Fin');
+  capture('19open');
+  tap('Move to Fin', '19-moveb');
+  tap('Add Roma', '19-pr');
+  tap('Move up Roma', '19-rp');
+  capture('19active');
+  tap('Remove Paris', '19-r');
+  tap('Next', '20-ready');
+  themes(20);
+  tap('Dato 00', '20-v0');
+  tap('Refresh', '20-refresh');
+  tap('Roma', '20-pr');
+  capture('20active');
+  shell('input', 'swipe', '499', '837', '499', '379', '510');
+  pause(800);
+  refresh();
+  // Accessibility can retain a clipped, recycled element with an inverted rectangle.
+  const visible = xml.split('<node ').flatMap((n) => {
+    const label = n.match(/content-desc="Dato (\d+)"/),
+      box = n.match(/bounds="\[\d+,(\d+)\]\[\d+,(\d+)\]"/);
+    if (!label || !box || Number(box[2]) > 914 || Number(box[2]) - Number(box[1]) < 120) return [];
+    return [Number(label[1])];
+  });
+  const shifted = visible.find((id) => id >= 2);
+  assert.notEqual(shifted, undefined, 'An initially clipped row must move into the viewport');
+  tap('Dato ' + String(shifted).padStart(2, '0'), '20-v' + shifted);
+  tap('Next', '21-ready');
+  rows();
+}
+function rows() {
+  themes(21);
+  tap('Reverse order', '21-desc');
+  pause(500);
+  refresh();
+  capture('21active');
+  tap('Refresh', '21-refresh');
+  tap('Roma', '21-r');
+  typeAt(0, 'Par', '21-qPar');
+  expect('Paris');
+  assert.ok(!node('Roma'));
+}
 function data() {
   themes(14);
   expect('Primero');
@@ -267,6 +310,8 @@ try {
   pause(1200);
   if (process.argv.includes('--search')) search();
   else if (process.argv.includes('--controls')) controls();
+  else if (process.argv.includes('--rows')) rows();
+  else if (process.argv.includes('--lists')) lists();
   else if (process.argv.includes('--data')) data();
   else if (process.argv.includes('--fields')) fields();
   else if (process.argv.includes('--motion')) motion();

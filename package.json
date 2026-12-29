@@ -219,6 +219,26 @@
     "./skeleton": {
       "types": "./dist/skeleton.d.ts",
       "default": "./dist/skeleton.js"
+    },
+    "./virtual-list": {
+      "types": "./dist/virtual-list.d.ts",
+      "default": "./dist/virtual-list.js"
+    },
+    "./section-list": {
+      "types": "./dist/section-list.d.ts",
+      "default": "./dist/section-list.js"
+    },
+    "./data-view": {
+      "types": "./dist/data-view.d.ts",
+      "default": "./dist/data-view.js"
+    },
+    "./kanban": {
+      "types": "./dist/kanban.d.ts",
+      "default": "./dist/kanban.js"
+    },
+    "./pick-list": {
+      "types": "./dist/pick-list.d.ts",
+      "default": "./dist/pick-list.js"
     }
   },
   "files": [

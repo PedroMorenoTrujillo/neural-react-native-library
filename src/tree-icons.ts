@@ -4,3 +4,6 @@ export const NEU_CHEVRON_DOWN = svg('<path d="m6 9 6 6 6-6"/>');
 export const NEU_CHEVRON_RIGHT = svg('<path d="m9 6 6 6-6 6"/>');
 export const NEU_FOLDER = svg('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10H3Z"/>');
 export const NEU_FILE = svg('<path d="M14 3H5v18h14V8ZM14 3v5h5M8 13h8M8 17h5"/>');
+export const NEU_ARROW_UP = svg('<path d="m6 12 6-6 6 6M12 6v12"/>');
+export const NEU_ARROW_DOWN = svg('<path d="m6 12 6 6 6-6M12 6v12"/>');
+export const NEU_CLOSE = svg('<path d="m6 6 12 12M18 6 6 18"/>');

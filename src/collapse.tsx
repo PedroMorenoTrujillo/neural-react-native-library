@@ -16,8 +16,8 @@ function useDuration(open: boolean) {
 }
 
 // A cancelled exit must never unmount content reopened by a later press.
-export function usePresence(open: boolean, nativeDriver: boolean) {
-  const [progress] = useState(() => new Animated.Value(open ? 1 : 0));
+export function usePresence(open: boolean, nativeDriver: boolean, animateInitially = false) {
+  const [progress] = useState(() => new Animated.Value(!animateInitially && open ? 1 : 0));
   const [mounted, setMounted] = useState(open);
   const first = useRef(true);
   const duration = useDuration(open);
@@ -25,7 +25,7 @@ export function usePresence(open: boolean, nativeDriver: boolean) {
     const initial = first.current;
     first.current = false;
     const toValue = open ? 1 : 0;
-    if (initial || duration === 0) {
+    if ((initial && (!animateInitially || !open)) || duration === 0) {
       progress.setValue(toValue);
       setMounted(open);
       return;
@@ -46,7 +46,7 @@ export function usePresence(open: boolean, nativeDriver: boolean) {
       current = false;
       animation.stop();
     };
-  }, [open, duration, nativeDriver, progress]);
+  }, [open, duration, nativeDriver, progress, animateInitially]);
   return { progress, duration, visible: open || mounted };
 }
 

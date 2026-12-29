@@ -338,5 +338,45 @@
         "react": "NeuSkeleton"
       }
     ]
+  },
+  {
+    "scene": 19,
+    "components": [
+      {
+        "entry": "kanban",
+        "selector": "neu-kanban",
+        "react": "NeuKanban"
+      },
+      {
+        "entry": "pick-list",
+        "selector": "neu-pick-list",
+        "react": "NeuPickList"
+      }
+    ]
+  },
+  {
+    "scene": 20,
+    "components": [
+      {
+        "entry": "virtual-list",
+        "selector": "neu-virtual-list",
+        "react": "NeuVirtualList"
+      },
+      {
+        "entry": "section-list",
+        "selector": "neu-section-list",
+        "react": "NeuSectionList"
+      }
+    ]
+  },
+  {
+    "scene": 21,
+    "components": [
+      {
+        "entry": "data-view",
+        "selector": "neu-data-view",
+        "react": "NeuDataView"
+      }
+    ]
   }
 ]

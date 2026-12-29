@@ -106,6 +106,14 @@ export function Fields() {
       <UI.NeuInputTags label="Tags" onValueChange={(v) => v.join()} />
       <UI.NeuSlider label="Level" onValueChange={(n) => n.toFixed()} />
       <UI.NeuSkeleton variant="circle" />
+      <UI.NeuKanban columns={options} defaultCards={[]} onCardMove={(m) => m.to.trim()} />
+      <UI.NeuPickList label="Items" options={options} />
+      <UI.NeuDataView items={options}>{({ item, index }) => item.label + index}</UI.NeuDataView>
+      <UI.NeuSectionList
+        sections={[{ key: 'one', title: 'One', data: options }]}
+        onSelected={(v) => v.itemId.trim()}
+      />
+      <UI.NeuVirtualList items={options} onSelected={(id) => id.trim()} />
     </>
   );
 }

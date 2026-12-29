@@ -2,7 +2,7 @@
 
 Referencia [33e8f38](https://github.com/PedroMorenoTrujillo/neural-native/tree/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src) y catálogo de apps/showcase/src/app/catalogue-data.ts. Se cuentan entradas públicas, no etiquetas internas.
 
-49 de las 73 entradas del catálogo están implementadas y probadas en emulador Android y simulador iOS. Se completaron las 26 sencillas y 23 de las 47 difíciles. Quedan 24 pendientes.
+54 de las 73 entradas del catálogo están implementadas y probadas en emulador Android y simulador iOS. Se completaron las 26 sencillas y 28 de las 47 difíciles. Quedan 19 pendientes.
 
 Theme está implementado como proveedor de esquema y tokens. Foundation se reutiliza parcialmente. Haptics incluye proveedor, control de frecuencia y adaptador opcional. Son tres módulos fuera del catálogo. TabPanel pertenece a Tabs.
 
@@ -99,17 +99,17 @@ Las sencillas permiten composición, formatos y acciones locales. Las difíciles
 | Entrada | Selector | Líneas | React Native |
 | --- | --- | ---: | --- |
 | dashboard-grid | ng-template[neuDashboardTile], neu-dashboard-grid | 86 | Probado en Android e iOS |
-| data-view | neu-data-view | 164 | Pendiente |
-| kanban | neu-kanban | 118 | Pendiente |
+| data-view | neu-data-view | 164 | Probado en Android e iOS |
+| kanban | neu-kanban | 118 | Probado en Android e iOS |
 | listbox | neu-listbox | 94 | Probado en Android e iOS |
 | notification-center | neu-notification-center | 74 | Probado en Android e iOS |
-| pick-list | neu-pick-list | 147 | Pendiente |
-| section-list | neu-section-list | 121 | Pendiente |
+| pick-list | neu-pick-list | 147 | Probado en Android e iOS |
+| section-list | neu-section-list | 121 | Probado en Android e iOS |
 | stepper | neu-stepper | 103 | Probado en Android e iOS |
 | table | neu-table | 103 | Probado en Android e iOS |
 | tabs | neu-tab-panel, neu-tabs | 88 | Probado en Android e iOS |
 | tree | neu-tree | 122 | Probado en Android e iOS |
-| virtual-list | neu-virtual-list | 81 | Pendiente |
+| virtual-list | neu-virtual-list | 81 | Probado en Android e iOS |
 
 ## Difíciles · Calendarios, medios y archivos
 

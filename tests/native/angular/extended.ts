@@ -1,3 +1,8 @@
+import { NeuKanbanComponent } from '@neural-ui/native/kanban';
+import { NeuPickListComponent } from '@neural-ui/native/pick-list';
+import { NeuVirtualListComponent } from '@neural-ui/native/virtual-list';
+import { NeuSectionListComponent } from '@neural-ui/native/section-list';
+import { NeuDataViewComponent } from '@neural-ui/native/data-view';
 import { NeuInputOtpComponent } from '@neural-ui/native/input-otp';
 import { NeuInputTagsComponent } from '@neural-ui/native/input-tags';
 import { NeuSliderComponent } from '@neural-ui/native/slider';
@@ -32,6 +37,11 @@ import { NeuThemeComponent } from '@neural-ui/native/theme';
 @Component({
   selector: 'extended-case',
   imports: [
+    NeuKanbanComponent,
+    NeuPickListComponent,
+    NeuVirtualListComponent,
+    NeuSectionListComponent,
+    NeuDataViewComponent,
     NeuInputOtpComponent,
     NeuInputTagsComponent,
     NeuSliderComponent,
@@ -248,6 +258,41 @@ import { NeuThemeComponent } from '@neural-ui/native/theme';
           variant="rect"
           [animation]="result() === 'v100' ? 'pulse' : 'none'"
         />
+      }
+      @if (page() === 19) {
+        <neu-kanban
+          [columns]="lanes"
+          [cards]="tickets"
+          (cardMove)="hit('move' + $event.to)"
+        /><neu-pick-list
+          label="Prioridad"
+          [options]="cities.slice(0, 2)"
+          [value]="['p']"
+          (valueChange)="hit($event.join(''))"
+        />
+      }
+      @if (page() === 20) {
+        <neu-virtual-list
+          [items]="samples"
+          [height]="220"
+          (selected)="hit('v' + $event)"
+        /><neu-section-list
+          [sections]="groups"
+          [height]="240"
+          [refreshEnabled]="true"
+          (refresh)="hit('refresh')"
+          (selected)="hit($event.sectionKey + $event.itemId)"
+        />
+      }
+      @if (page() === 21) {
+        <neu-data-view
+          [items]="cities"
+          [virtualHeight]="dark() ? 210 : undefined"
+          (selected)="hit($event)"
+          (descendingChange)="hit($event ? 'desc' : 'asc')"
+          (queryChange)="hit('q' + $event)"
+          (refresh)="hit('refresh')"
+        />
       }</view
   ></neu-theme>`,
   styles: `
@@ -280,6 +325,30 @@ import { NeuThemeComponent } from '@neural-ui/native/theme';
   `,
 })
 class ParityCase {
+  readonly lanes = [
+    { id: 'a', label: 'Inicio' },
+    { id: 'b', label: 'Fin', limit: 1 },
+  ];
+  readonly tickets = [
+    { id: 't', title: 'Billete', tag: 'Equipo', description: 'Mañana', column: 'a' },
+  ];
+  readonly samples = Array.from({ length: 36 }, (_, i) => ({
+    id: String(i),
+    label: 'Dato ' + String(i).padStart(2, '0'),
+    description: 'Detalle',
+  }));
+  readonly groups = [
+    {
+      key: 'p',
+      title: 'Ciudad',
+      data: [
+        { id: 'p', label: 'Paris' },
+        { id: 'r', label: 'Roma' },
+        { id: 'v', label: 'Viena', disabled: true },
+      ],
+    },
+    { key: 's', title: 'Otras', data: this.samples },
+  ];
   readonly tabs = [
     { id: 'one', label: 'Lunes' },
     { id: 'two', label: 'Martes' },

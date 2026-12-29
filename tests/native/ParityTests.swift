@@ -130,6 +130,55 @@ final class ParityTests: XCTestCase {
         check("18-v100")
         tap("Decrease Nivel","18-v90")
     }
+    func testSortMotion() {
+        continueAfterFailure = false
+        app.launch()
+        tap("Next","20-ready")
+        tap("Next","21-ready")
+        Thread.sleep(forTimeInterval: 0.8)
+        tap("Reverse order","21-desc")
+        Thread.sleep(forTimeInterval: 0.6)
+        tap("Reverse order","21-asc")
+        Thread.sleep(forTimeInterval: 0.6)
+    }
+    func testLists() {
+        continueAfterFailure = false
+        app.launch()
+        themes("19")
+        tap("Billete","Move to Fin")
+        capture("19open")
+        tap("Move to Fin","19-moveb")
+        tap("Add Roma","19-pr")
+        tap("Move up Roma","19-rp")
+        capture("19active")
+        tap("Remove Paris","19-r")
+        tap("Next","20-ready")
+        themes("20")
+        tap("Dato 00","20-v0")
+        tap("Refresh","20-refresh")
+        tap("Roma","20-pr")
+        capture("20active")
+        let start = app.coordinate(withNormalizedOffset:CGVector(dx:0.5,dy:0.367))
+        start.press(forDuration:0.08,thenDragTo:app.coordinate(withNormalizedOffset:CGVector(dx:0.5,dy:0.17)))
+        XCTAssertFalse(element("Dato 00").isHittable)
+        tap("Next","21-ready")
+        dataRows()
+    }
+    func testRows(){
+        continueAfterFailure = false
+        app.launch()
+        dataRows()
+    }
+    func dataRows(){
+        themes("21")
+        tap("Reverse order","21-desc")
+        capture("21active")
+        tap("Refresh","21-refresh")
+        tap("Roma","21-r")
+        enter(app.textFields["Search items"].firstMatch,"Par","21-qPar")
+        check("Paris")
+        XCTAssertFalse(element("Roma").exists)
+    }
     func testData() {
         continueAfterFailure = false
         app.launch()

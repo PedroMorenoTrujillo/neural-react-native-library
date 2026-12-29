@@ -197,5 +197,25 @@
   "skeleton": {
     "states": "Texto, círculo, rectángulo, recorte de dimensiones y pulso.",
     "perf": "Escena 18 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.5/34 y Angular 34.7/35.7. iOS React 33.5/35.2 y Angular 31.7/33.1. Muestra compartida, sin aislar el componente."
+  },
+  "kanban": {
+    "states": "Vista compacta y amplia, límites de columna, lectura y cambio de destino.",
+    "perf": "Escena 19 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 32.9/35.1 y Angular 32.7/58. iOS React 34.0/34.8 y Angular 32.5/35.6. Muestra compartida, sin aislar el componente."
+  },
+  "pick-list": {
+    "states": "Alta, baja, identidad estable, duplicados, orden y límites.",
+    "perf": "Escena 19 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 32.9/35.1 y Angular 32.7/58. iOS React 34.0/34.8 y Angular 32.5/35.6. Muestra compartida, sin aislar el componente."
+  },
+  "section-list": {
+    "states": "Encabezados, identidad de sección e ítem, actualización y estados vacíos.",
+    "perf": "Escena 20 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 33.0/40.7 y Angular 51.2/60.3. iOS React 32.6/33.4 y Angular 32.9/33.8. Muestra compartida, sin aislar el componente."
+  },
+  "virtual-list": {
+    "states": "Selección, desplazamiento y posición visible. El desplazamiento imperativo no se verificó en físico.",
+    "perf": "Escena 20 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 33.0/40.7 y Angular 51.2/60.3. iOS React 32.6/33.4 y Angular 32.9/33.8. Muestra compartida, sin aislar el componente."
+  },
+  "data-view": {
+    "states": "Filtrado, orden inverso con movimiento, búsqueda, actualización, estados, personalización y lista virtual.",
+    "perf": "Escena 21 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 40.9/60.8 y Angular 38.1/41.7. iOS React 33.2/34.7 y Angular 32.3/33.4. Muestra compartida, sin aislar el componente."
   }
 }

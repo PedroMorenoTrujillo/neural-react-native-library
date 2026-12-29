@@ -319,3 +319,7 @@ La [PR 23](https://github.com/PedroMorenoTrujillo/neural-native/pull/23) agrupa 
 En el simulador iOS 27.3 coinciden 17 de 18 imágenes. La etiqueta inactiva del SpeedDial usa opacidad 0,45 en ambos motores. Persisten 623 píxeles distintos, con diferencias de diez niveles por canal o menos. La comparación combina la ruta completa y la repetición final de la escena 17 tras el ajuste de los dígitos. Los tiempos de la matriz se midieron en las tandas originales. No se volvió a perfilar cada variante.
 
 **Repetición local.** Usar `node tests/native/extended.cjs 10 react --review` o su equivalente `angular` en la app preparada desde el tarball. Ejecutar `android.cjs` con `--review` y el método testReview en iOS. Para repetir solo las casillas, iniciar la escena 17 sin el modificador de ruta y usar `--otp` y testOtp. La prueba de locución con TalkBack y VoiceOver y las pruebas físicas siguen pendientes.
+
+## Alcance local de tokens en los ejemplos
+
+El ejemplo de StatsCard combina métricas de 40/46 y 28/34. Se incorporaron `metricSize`, `metricLine` y `NeuThemeScope` para respetar sus valores por subárbol sin añadir vistas nativas. La regresión comprueba herencia, aislamiento de hermanos y tamaño por defecto. El paquete local pasó 88 pruebas. En la app Release del catálogo, el emulador Android y el simulador iOS pasaron el cambio de periodo de 26,5 h a 21 h. Los dos temas de la vista web se compararon con el ejemplo original. Sin mediciones en dispositivos físicos.

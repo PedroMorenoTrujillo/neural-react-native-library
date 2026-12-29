@@ -2271,3 +2271,19 @@ test('upload clamps values, allows retry, ignores progress after removal and abo
   await act(async () => task.resolve());
   assert.deepEqual(done, [fileA]);
 });
+
+test('nested token overrides change metrics locally without inserting a layout view', async (t) => {
+  const render = setup(t);
+  const tree = await render(h(NeuTheme, { scheme:'dark', tokens: { muted: '#c6d8f0' } },
+    h(ui.NeuThemeScope, { tokens: { text:'#f7faff', metricSize:40, metricLine:46 } },
+      h(ui.NeuStatsCard, {label:'Focus',value:42})),
+    h(ui.NeuStatsCard, {label:'Orders',value:2})));
+  const [focus, orders] = tree.children.map(card=>card.children[0].children[0].children);
+  assert.equal(style(focus[0]).color,'#c6d8f0');
+  assert.equal(style(focus[1]).color,'#f7faff');
+  assert.equal(style(focus[1]).fontSize,40);
+  assert.equal(style(focus[1]).lineHeight,46);
+  assert.equal(style(orders[1]).color,dark.text);
+  assert.equal(style(orders[1]).fontSize,32);
+  assert.equal(style(orders[1]).lineHeight,38);
+});

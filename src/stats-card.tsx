@@ -32,8 +32,8 @@ export function NeuStatsCard({
           <Text
             style={{
               color: s.t.text,
-              fontSize: em * 2,
-              lineHeight: em * 2.375,
+              fontSize: s.t.metricSize ?? em * 2,
+              lineHeight: s.t.metricLine ?? em * 2.375,
               fontWeight: '600',
               flexShrink: 1,
             }}

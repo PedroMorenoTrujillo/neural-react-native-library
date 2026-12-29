@@ -25,6 +25,9 @@ export interface NeuTokens {
   radius: number;
   spacing: number;
   fontSize: number;
+  /** Local overrides for --neu-metric-size and --neu-metric-line. */
+  metricSize?: number;
+  metricLine?: number;
   duration: number;
   /** Decorative surfaces; independent of the functional control border. */
   surfaceBorder?: string;

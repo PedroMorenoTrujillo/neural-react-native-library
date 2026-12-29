@@ -32,7 +32,7 @@ Las dos paletas literales de Angular y React coinciden. Las columnas muestran el
 | `--neu-label-size` | `fontSize * 0.875` | `14` | `14` |
 | `--neu-row-size` | `fontSize * 0.9375` | `15` | `15` |
 | `--neu-heading-size` | `fontSize * 1.125` | `18` | `18` |
-| `--neu-metric-size` | `fontSize * 2` | `32` | `32` |
+| `--neu-metric-size` | `metricSize ?? fontSize * 2` | `32` | `32` |
 | `--neu-space-4` | `spacing * 0.25` | `4` | `4` |
 | `--neu-space-6` | `spacing * 0.375` | `6` | `6` |
 | `--neu-space-8` | `spacing * 0.5` | `8` | `8` |
@@ -53,7 +53,7 @@ Las dos paletas literales de Angular y React coinciden. Las columnas muestran el
 | `--neu-label-line` | `fontSize * 1.25` | `20` | `20` |
 | `--neu-row-line` | `fontSize * 1.3125` | `21` | `21` |
 | `--neu-heading-line` | `fontSize * 1.5` | `24` | `24` |
-| `--neu-metric-line` | `fontSize * 2.375` | `38` | `38` |
+| `--neu-metric-line` | `metricLine ?? fontSize * 2.375` | `38` | `38` |
 | `--neu-duration` | `duration` | `120` | `120` |
 
 Otros tokens base sin variable CSS directa
@@ -256,7 +256,7 @@ Escena 1 · [neu-stats-card](https://github.com/PedroMorenoTrujillo/neural-nativ
 - React `label: string = !` · `value: string &#124; number = !` · `change: string` · `description: string` · `svg: string` · `tone: NeuTone = 'brand'` · `children: ReactNode`
 - Valores omitidos en React que Angular inicializa explícitamente `change = ''` · `description = ''` · `svg = ''`
 - Modelos y salidas —
-- CSS `--neu-caption-line → fontSize * 1.125 (18px)` · `--neu-caption-size → fontSize * 0.8125 (13px)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-metric-line → fontSize * 2.375 (38px)` · `--neu-metric-size → fontSize * 2 (32px)` · `--neu-muted → muted (#596477)` · `--neu-surface → surface (#ffffff)` · `--neu-surface-border → surfaceBorder (#e1e6ed)` · `--neu-surface-radius → radius * 4 / 3 (16px)` · `--neu-text → text (#172033)`
+- CSS `--neu-caption-line → fontSize * 1.125 (18px)` · `--neu-caption-size → fontSize * 0.8125 (13px)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-metric-line → metricLine ?? fontSize * 2.375 (38px)` · `--neu-metric-size → metricSize ?? fontSize * 2 (32px)` · `--neu-muted → muted (#596477)` · `--neu-surface → surface (#ffffff)` · `--neu-surface-border → surfaceBorder (#e1e6ed)` · `--neu-surface-radius → radius * 4 / 3 (16px)` · `--neu-text → text (#172033)`
 - Estilos enlazados en Angular `backgroundColor = palette().tonal`
 - Lecturas React `fontSize` · `text` · módulos `foundation` · `icon` · `styles`
 - Dependencias Angular `foundation/index` · `foundation/tone`

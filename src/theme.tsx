@@ -29,3 +29,13 @@ export function NeuTheme({ scheme = 'system', tokens, children }: NeuThemeProps)
 export function useNeuTheme() {
   return useContext(Theme);
 }
+
+/** Inherit the nearest palette and override a subtree without adding a host view. */
+export function NeuThemeScope({ tokens, children }: Pick<NeuThemeProps, 'tokens' | 'children'>) {
+  const parent = useNeuTheme();
+  const value = useMemo(
+    () => ({ ...(parent ?? NEU_LIGHT_TOKENS), ...tokens }),
+    [parent, tokens],
+  );
+  return <Theme.Provider value={value}>{children}</Theme.Provider>;
+}

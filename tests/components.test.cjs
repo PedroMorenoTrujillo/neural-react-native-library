@@ -1057,3 +1057,152 @@ test('filter bar tracks text, focus, selected chips and ordered clear', async (t
   assert.deepEqual(events, ['abc', ['a'], [], '']);
   assert.ok(s.by('Clear filters').props.disabled);
 });
+
+test('tabs choose the first enabled option and render only the active panel, with no change loop', async (t) => {
+  const s = scene(t),
+    changes = [];
+  const p = {
+    tabs: items,
+    defaultValue: 'b',
+    onValueChange: (v) => changes.push(v),
+    children: items.map((x) =>
+      h(ui.NeuTabPanel, { key: x.id, id: x.id }, h('Text', null, 'panel ' + x.id)),
+    ),
+  };
+  await s.render(ui.NeuTabs, p);
+  assert.equal(s.all('ScrollView')[0].props.contentContainerStyle.flexGrow, 1);
+  const strip = s.all('View').find((n) => n.props.accessibilityRole === 'tablist');
+  assert.equal(style(strip).flexGrow, 1);
+  assert.equal(style(strip).minWidth, undefined);
+  assert.deepEqual(changes, ['a']);
+  assert.ok(s.text().includes('panel a'));
+  assert.ok(!s.text().includes('panel c'));
+  await s.fire(s.by('Beta'));
+  await s.fire(s.by('Charlie'));
+  assert.deepEqual(changes, ['a', 'c']);
+  assert.ok(s.text().includes('panel c'));
+  assert.equal(s.by('Charlie').props.accessibilityState.selected, true);
+  await s.render(ui.NeuTabs, { ...p, tabs: [items[1]] });
+  assert.equal(changes.at(-1), '');
+  assert.ok(!s.text().some((x) => x.startsWith('panel ')));
+});
+test('linear stepper respects prerequisite ids, bounds and finish callbacks', async (t) => {
+  const s = scene(t),
+    events = [],
+    p = {
+      steps: [items[0], items[2]],
+      linear: true,
+      defaultActiveStep: -1,
+      onActiveStepChange: (i) => events.push(i),
+      onFinished: () => events.push('done'),
+    };
+  await s.render(ui.NeuStepper, p);
+  assert.ok(s.by('Previous').props.disabled);
+  assert.ok(s.by('Next').props.disabled);
+  await s.fire(s.by('Charlie'));
+  assert.deepEqual(events, []);
+  await s.render(ui.NeuStepper, { ...p, completed: ['a'] });
+  await s.fire(s.by('Next'));
+  assert.ok(s.by('Finish').props.disabled);
+  await s.render(ui.NeuStepper, { ...p, completed: ['a', 'c'] });
+  await s.fire(s.by('Finish'));
+  await s.fire(s.by('Previous'));
+  assert.deepEqual(events, [1, 'done', 0]);
+});
+test('notification activation updates read state once and mark all includes disabled ids in item order', async (t) => {
+  const s = scene(t),
+    events = [];
+  await s.render(ui.NeuNotificationCenter, {
+    items,
+    onReadIdsChange: (v) => events.push(v),
+    onActivated: (id) => events.push(id),
+  });
+  await s.fire(s.by('Beta · Unread'));
+  await s.fire(s.by('Charlie · Unread'));
+  await s.fire(s.by('Charlie'));
+  await s.fire(s.by('Mark all read'));
+  assert.deepEqual(events, [['c'], 'c', 'c', ['a', 'b', 'c']]);
+  assert.ok(s.by('Mark all read').props.disabled);
+});
+test('dashboard ranks live children, computes spans from width and emits only legal moves', async (t) => {
+  const s = scene(t),
+    orders = [];
+  const p = {
+    defaultOrder: ['gone', 'c'],
+    editing: true,
+    onOrderChange: (v) => orders.push(v),
+    children: items.map((x, i) =>
+      h(
+        ui.NeuDashboardTile,
+        { key: x.id, id: x.id, label: x.label, span: i === 1 ? 2 : 0 },
+        h('Text', null, 'tile ' + x.id),
+      ),
+    ),
+  };
+  await s.render(ui.NeuDashboardGrid, p);
+  const root = () => s.all('View')[0];
+  assert.equal(style(root().children[0].children[0]).width, '100%');
+  await s.fire(root(), 'onLayout', { nativeEvent: { layout: { width: 500 } } });
+  assert.equal(style(root().children[0].children[0]).width, 160);
+  assert.equal(style(root().children[0].children[2]).width, 330);
+  await s.fire(s.by('Move earlier Charlie'));
+  await s.fire(s.by('Move later Charlie'));
+  assert.deepEqual(orders, [['a', 'c', 'b']]);
+  await s.render(ui.NeuDashboardGrid, { ...p, editing: false, framed: false });
+  assert.deepEqual(s.text(), ['tile a', 'tile c', 'tile b']);
+});
+test('table sorts raw values without mutating rows, filters formatted cells and retains selection after a resize', async (t) => {
+  const s = scene(t),
+    chosen = [],
+    rows = [
+      { id: 'a', n: 10 },
+      { id: 'b', n: 2 },
+    ];
+  const columns = [
+    { key: 'id', label: 'ID', value: (r) => r.id, sortable: false },
+    {
+      key: 'amount',
+      label: 'Amount',
+      value: (r) => r.n,
+      format: (r) => 'EUR ' + r.n,
+      align: 'end',
+    },
+  ];
+  const p = { rows, columns, onSelected: (r) => chosen.push(r) };
+  await s.render(ui.NeuTable, p);
+  await s.fire(s.by('Amount'));
+  assert.equal(s.all('Pressable')[2].props.accessibilityLabel, 'ID b, Amount EUR 2');
+  assert.equal(rows[0].id, 'a');
+  assert.ok(s.by('ID').props.disabled);
+  await s.fire(s.by('ID b, Amount EUR 2'));
+  assert.equal(chosen[0], rows[1]);
+  await s.fire(s.all('View')[0], 'onLayout', { nativeEvent: { layout: { width: 340 } } });
+  assert.ok(s.by('ID b, Amount EUR 2').props.accessibilityState.selected);
+  await s.render(ui.NeuTable, { ...p, query: 'eur 10' });
+  assert.equal(s.all('Pressable').length, 3);
+  await s.fire(s.by('Amount'));
+  assert.equal(s.by('Amount').props.accessibilityValue.text, 'Descending');
+});
+test('tree terminates cycles, blocks disabled ancestors and restricts leaf selection independently of expansion', async (t) => {
+  const s = scene(t),
+    events = [],
+    root = { id: 'a', label: 'Root', children: [] };
+  root.children.push(root, { id: 'x', label: 'Leaf' });
+  const p = {
+    nodes: [root],
+    leafOnly: true,
+    onSelected: (v) => events.push(v),
+    onTouch: () => events.push('touch'),
+  };
+  await s.render(ui.NeuTree, p);
+  await s.fire(s.by('Root Expand'));
+  assert.ok(s.by('Root').props.disabled);
+  assert.ok(s.all('SvgXml').some((n) => n.props.xml.includes('V8ZM14 3v5')));
+  await s.fire(s.by('Leaf'));
+  assert.deepEqual(events, ['x', 'touch']);
+  await s.render(ui.NeuTree, { ...p, nodes: [{ ...root, disabled: true }] });
+  assert.ok(s.by('Leaf').props.disabled);
+  await s.render(ui.NeuTree, { ...p, readonly: true });
+  await s.fire(s.by('Root Expand'));
+  assert.ok(!s.by('Leaf'));
+});

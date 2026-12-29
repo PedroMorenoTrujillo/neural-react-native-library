@@ -1,3 +1,12 @@
+import { NeuTabPanelComponent, NeuTabsComponent } from '@neural-ui/native/tabs';
+import { NeuStepperComponent } from '@neural-ui/native/stepper';
+import {
+  NeuDashboardTileDirective,
+  NeuDashboardGridComponent,
+} from '@neural-ui/native/dashboard-grid';
+import { NeuTableComponent } from '@neural-ui/native/table';
+import { NeuTreeComponent } from '@neural-ui/native/tree';
+import { NeuNotificationCenterComponent } from '@neural-ui/native/notification-center';
 import { NeuCommandPaletteComponent } from '@neural-ui/native/command-palette';
 import { NeuListboxComponent } from '@neural-ui/native/listbox';
 import { NeuAutocompleteComponent } from '@neural-ui/native/autocomplete';
@@ -19,6 +28,14 @@ import { NeuThemeComponent } from '@neural-ui/native/theme';
 @Component({
   selector: 'extended-case',
   imports: [
+    NeuTabPanelComponent,
+    NeuDashboardTileDirective,
+    NeuTabsComponent,
+    NeuStepperComponent,
+    NeuDashboardGridComponent,
+    NeuTableComponent,
+    NeuTreeComponent,
+    NeuNotificationCenterComponent,
     NeuCommandPaletteComponent,
     NeuListboxComponent,
     NeuAutocompleteComponent,
@@ -130,6 +147,60 @@ import { NeuThemeComponent } from '@neural-ui/native/theme';
           (valueChange)="hit('f' + $event.join(''))"
           (queryChange)="hit('b' + $event)"
         />
+      }
+      @if (page() === 14) {
+        <neu-tabs label="Días" [tabs]="tabs" value="one" (valueChange)="hit('t' + $event)">
+          <neu-tab-panel id="one"><text [style.color]="color()">Primero</text></neu-tab-panel>
+          <neu-tab-panel id="two"><text [style.color]="color()">Segundo</text></neu-tab-panel>
+          <neu-tab-panel id="last"><text [style.color]="color()">Final</text></neu-tab-panel>
+        </neu-tabs>
+        <neu-stepper
+          [steps]="steps"
+          [completed]="['a']"
+          previousLabel="Volver"
+          nextLabel="Avanzar"
+          finishLabel="Terminar"
+          (activeStepChange)="hit('step' + $event)"
+          (finished)="hit('done')"
+          ><text [style.color]="color()">Contenido</text></neu-stepper
+        >
+      }
+      @if (page() === 15) {
+        <neu-dashboard-grid
+          [editing]="true"
+          [framed]="!dark()"
+          (orderChange)="hit($event.join(''))"
+        >
+          <ng-template neuDashboardTile="a" label="Ventas"
+            ><text [style.color]="color()">Uno</text></ng-template
+          >
+          <ng-template neuDashboardTile="b" label="Compras"
+            ><text [style.color]="color()">Dos</text></ng-template
+          >
+        </neu-dashboard-grid>
+        <view [style.width]="dark() ? '210px' : '100%'"
+          ><neu-table
+            [columns]="cols"
+            [rows]="records"
+            (sortChange)="hit($event!.direction)"
+            (selected)="hit('row' + $event.id)"
+        /></view>
+      }
+      @if (page() === 16) {
+        <neu-tree
+          [nodes]="nodes"
+          [leafOnly]="true"
+          (expandedChange)="hit('open' + $event.length)"
+          (selected)="hit('sel' + $event)"
+        />
+        <neu-notification-center
+          [items]="notices"
+          label="Avisos"
+          markAllLabel="Leer todo"
+          unreadLabel="Pendiente"
+          (activated)="hit($event)"
+          (readIdsChange)="hit('read' + $event.length)"
+        />
       }</view
   ></neu-theme>`,
   styles: `
@@ -162,6 +233,50 @@ import { NeuThemeComponent } from '@neural-ui/native/theme';
   `,
 })
 class ParityCase {
+  readonly tabs = [
+    { id: 'one', label: 'Lunes' },
+    { id: 'two', label: 'Martes' },
+    { id: 'x', label: 'Miércoles', disabled: true },
+    { id: 'y', label: 'Jueves' },
+    { id: 'z', label: 'Viernes' },
+    { id: 'last', label: 'Domingo' },
+  ];
+  readonly steps = [
+    { id: 'a', label: 'Inicio' },
+    { id: 'b', label: 'Resumen' },
+  ];
+  readonly records = [
+    { id: 'a', name: 'Ana', age: 30 },
+    { id: 'b', name: 'Luis', age: 8 },
+  ];
+  readonly cols = [
+    {
+      key: 'name',
+      label: 'Cliente',
+      value: (r: { id: string; name: string; age: number }) => r.name,
+    },
+    {
+      key: 'age',
+      label: 'Edad',
+      align: 'end' as const,
+      value: (r: { id: string; name: string; age: number }) => r.age,
+    },
+  ];
+  readonly notices = [
+    { id: 'n', label: 'Alerta', description: 'Revisar' },
+    { id: 'z', label: 'Archivo', disabled: true },
+  ];
+  readonly nodes = [
+    {
+      id: 'one',
+      label: 'Carpeta',
+      children: [
+        { id: 'a', label: 'Carta', description: 'Nota' },
+        { id: 'b', label: 'Borrador', disabled: true },
+      ],
+    },
+    { id: 'two', label: 'Factura' },
+  ];
   readonly cities = [
     { id: 'p', label: 'Paris' },
     { id: 'r', label: 'Roma' },

@@ -263,5 +263,50 @@
         "react": "NeuFilterBar"
       }
     ]
+  },
+  {
+    "scene": 14,
+    "components": [
+      {
+        "entry": "tabs",
+        "selector": "neu-tabs",
+        "react": "NeuTabs"
+      },
+      {
+        "entry": "stepper",
+        "selector": "neu-stepper",
+        "react": "NeuStepper"
+      }
+    ]
+  },
+  {
+    "scene": 15,
+    "components": [
+      {
+        "entry": "dashboard-grid",
+        "selector": "neu-dashboard-grid",
+        "react": "NeuDashboardGrid"
+      },
+      {
+        "entry": "table",
+        "selector": "neu-table",
+        "react": "NeuTable"
+      }
+    ]
+  },
+  {
+    "scene": 16,
+    "components": [
+      {
+        "entry": "tree",
+        "selector": "neu-tree",
+        "react": "NeuTree"
+      },
+      {
+        "entry": "notification-center",
+        "selector": "neu-notification-center",
+        "react": "NeuNotificationCenter"
+      }
+    ]
   }
 ]

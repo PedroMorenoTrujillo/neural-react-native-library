@@ -124,3 +124,30 @@ export function SearchControls() {
 }
 // @ts-expect-error Listbox always takes an array.
 const wrongList = <UI.NeuListbox label="List" value="a" />;
+
+export function DataControls() {
+  return (
+    <>
+      <UI.NeuTabs tabs={options}>
+        <UI.NeuTabPanel id="a">
+          <NeuBadge label="A" />
+        </UI.NeuTabPanel>
+      </UI.NeuTabs>
+      <UI.NeuStepper steps={options} onActiveStepChange={(index) => index.toFixed()} />
+      <UI.NeuNotificationCenter items={options} onActivated={(id) => id.trim()} />
+      <UI.NeuDashboardGrid>
+        <UI.NeuDashboardTile id="a" label="A">
+          <NeuBadge label="A" />
+        </UI.NeuDashboardTile>
+      </UI.NeuDashboardGrid>
+      <UI.NeuTable
+        rows={[{ id: 'a', age: 42 }]}
+        columns={[{ key: 'age', label: 'Years', value: (row) => row.age }]}
+        onSelected={(row) => row.age.toFixed()}
+      />
+      <UI.NeuTree nodes={options} onSelected={(id) => id.trim()} />
+    </>
+  );
+}
+// @ts-expect-error Rows must carry stable identifiers.
+const noId = <UI.NeuTable rows={[{ age: 42 }]} columns={[]} />;

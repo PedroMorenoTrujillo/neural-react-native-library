@@ -188,3 +188,32 @@ Coincidieron los 12 pares de capturas de la zona de contenido y los 118 registro
 Las escenas 12 y 13 comparan Autocomplete, Listbox, CommandPalette y FilterBar. Se probaron texto escrito, filtrado de ciudades y selección por id, exclusión de duplicados, selección múltiple, opción inactiva, presentación en tarjetas y plana, búsqueda de «Fácil» mediante «fac», selección de filtros y limpieza. Los componentes reutilizan la pulsación de Button y no incorporan curvas ni gestos propios. Las pruebas unitarias comprueban además la sustitución externa de la consulta, las plantillas, el foco del filtro y el orden de los eventos. Se verificaron 39 pruebas, la compilación, el consumidor TSX y los 105 archivos del paquete físico.
 
 Para repetir la preparación del bloque de campos, sustituir el número de escena por 12, usar `--search` en Android y `testSearch` en XCTest.
+
+## Navegación, datos y jerarquía
+
+Las escenas 14 a 16 cubren Tabs con TabPanel, Stepper, DashboardGrid con DashboardTile, Table, Tree y NotificationCenter. Los dos componentes auxiliares no suman entradas. Se usaron Expo Release sobre el emulador Pixel 6 API 35 y el simulador iPhone 17 iOS 27.3. Se probó el cambio de tema claro y oscuro, cambio de panel y arrastre hasta la última pestaña, avance, fin y vuelta del asistente, reordenación de tarjetas, ordenación y selección de filas, apertura, selección y cierre de ramas y lectura individual y conjunta de notificaciones.
+
+### Regresión de Tabs en la referencia
+
+Con `@neural-ui/native@0.1.0-beta.24`, UIAutomator no encontraba «Domingo» después de deslizar y XCTest lo encontraba fuera del área pulsable. En Android el contenido medía 954 px, igual que la ventana, aunque el último botón acababa en 1410 px. La rama local independiente `feature/tabs-horizontal-scroll` de Neural Native, commit `77955cd` sobre `33e8f38`, sustituye el mínimo porcentual de la fila por crecimiento flexible tanto en el contenido como en la fila. El test de regresión falló en la base y pasaron los tres tests de Tabs con el cambio. Con el paquete corregido, el contenido de ambas implementaciones mide 1410 px en Android y el deslizamiento permite pulsar la última pestaña y ver «Final» en ambos sistemas. Se mantuvieron separadas las correcciones de Spinner y Collapse.
+
+Para reproducir, preparar la app aislada como en los bloques anteriores. Usar `node tests/native/extended.cjs 14 react` para React. Para Angular usar `node tests/native/reference.cjs` y `node tests/native/extended.cjs 14 angular`. Para la referencia corregida instalar antes en esa app el `npm pack` de `77955cd` compilado con Angular 22.2.2 y `@ng-native` 0.34.1. Se comprobaron el SHA-512 y los 537 archivos de ese paquete físico. Compilar cada entrada en Release y ejecutar el controlador Android con `--data` o XCTest con `testData`.
+
+### Imagen, accesibilidad y movimiento
+
+La referencia corregida coincide píxel a píxel en 10 de 10 pares de capturas iOS y en 9 de 10 pares Android en la región de contenido. En Android se compararon las filas de píxeles 315 a 2149 y en iOS de 360 a 2449. En `15active` difieren 424 píxeles en los controles de DashboardGrid después de intercambiar las tarjetas. Los extremos derechos de «Move later Compras» y «Move later Ventas» están en 488 y 977 px en React frente a 487 y 978 px en Angular. Coinciden antes de moverlas. Se conservaron las mismas reglas de distribución flexible sin correcciones de píxeles por posición. Coincidieron 242 de 244 registros Android con nombre o texto, incluidos clase, estado y límites. Las dos diferencias son los límites anteriores. El icono de archivo de Tree usa el trazado combinado de Angular.
+
+En estos seis componentes no hay curvas ni duraciones personalizadas ni una variante propia para movimiento reducido. Tabs delega arrastre y retorno elástico en el desplazamiento nativo. Una grabación local por plataforma e implementación siguió el texto «Jueves» mediante desplazamiento horizontal de la región de glifos y marcas de tiempo de los fotogramas. Se usó un arrastre Android de 380 ms de (884, 395) a (110, 395) y el gesto de XCTest de la escena 14. Los tiempos se cuentan desde el primer cambio visible hasta el máximo y hasta la primera muestra de la posición final, respectivamente.
+
+| Sistema y biblioteca | Pico en px | Final en px | Hasta el pico en ms | Hasta la muestra final en ms |
+| --- | ---: | ---: | ---: | ---: |
+| Android Angular | 470 | 456 | 403 | 663 |
+| Android React | 475 | 456 | 467 | 751 |
+| iOS Angular | 668 | 580 | 484 | 1517 |
+| iOS React | 668 | 580 | 500 | 1067 |
+
+Se observó avance y retorno sin inversión adicional en las muestras. El simulador dejó intervalos irregulares al final, incluido un salto de 328 ms entre los últimos dos desplazamientos de Angular en iOS. Los tiempos de la última muestra no miden con precisión cuándo se detuvo el desplazamiento. Una ejecución por caso no certifica igualdad temporal ni rendimiento físico. No se repitió la prueba del ajuste del sistema de movimiento reducido para estos controles. No se probaron dispositivos físicos ni lectores de pantalla.
+
+### Balance de las 16 incorporaciones
+
+En los tres grupos coinciden 43 de 44 pares de capturas de contenido y 456 de 459 registros Android. Quedan la diferencia de metadatos de solo lectura y los dos bordes de DashboardGrid. Pasaron instalación limpia offline con pares estrictos, compilación TypeScript, 45 pruebas React, consumo TSX y verificación de los 119 archivos del paquete físico. Al reconstruir con el README previo a la documentación del grupo se obtuvo el mismo SHA-512 que en el paquete probado en los dos sistemas. Se retiraron los archivos multimedia, las compilaciones de prueba y los dos dispositivos virtuales temporales.

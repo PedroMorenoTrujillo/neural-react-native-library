@@ -79,6 +79,15 @@ Los campos admiten `value`, `defaultValue` y `onValueChange`. `onTouch` sigue el
 - `NeuCommandPalette` requiere `commands` y busca todas las palabras en etiqueta, detalle y palabras clave. `onCommandAction` entrega el objeto original.
 - `NeuFilterBar` ofrece dos modelos independientes, `query` y `value`. Al limpiar se notifica primero la selección y después el texto.
 
+## Navegación, datos y jerarquía
+
+- `NeuTabs` usa identificadores estables para relacionar `tabs` con sus hijos `NeuTabPanel`. Si el valor deja de estar disponible, selecciona la primera opción habilitada. La fila se puede desplazar horizontalmente.
+- `NeuStepper` controla el índice mediante `activeStep`. En modo `linear` consulta los identificadores de `completed`. Al terminar emite `onFinished`.
+- `NeuDashboardGrid` recibe hijos directos `NeuDashboardTile`, cada uno con `id` único, `label` y `span` opcional. En modo `editing` los botones cambian el orden y `onOrderChange` devuelve la lista de identificadores.
+- `NeuTable` usa filas con `id` y columnas con `value` y formato opcional. Admite búsqueda, selección y ordenación. `onSelected` entrega la fila original.
+- `NeuTree` separa la expansión de ramas de la selección. `leafOnly` limita la selección a hojas y cada nodo hereda el estado deshabilitado de sus antecesores.
+- `NeuNotificationCenter` muestra el recuento pendiente y expone `readIds`, `onReadIdsChange` y `onActivated`.
+
 ## Desarrollo
 
 Ejecutar `npm ci --strict-peer-deps` y `npm test` con Node 22. El segundo comando compila, genera declaraciones y ejecuta las pruebas con primitivas nativas simuladas. El recorrido de dispositivos consume un tarball verificado.

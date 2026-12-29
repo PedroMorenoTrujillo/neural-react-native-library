@@ -145,6 +145,40 @@ function search() {
   assert.ok(!node('Salir'));
   tap('Fácil', '13-f');
 }
+function data() {
+  themes(14);
+  expect('Primero');
+  tap('Martes', '14-ttwo');
+  expect('Segundo');
+  assert.ok(!node('Primero'));
+  shell('input', 'swipe', '884', '395', '110', '395', '380');
+  pause(500);
+  refresh();
+  tap('Domingo', '14-tlast');
+  expect('Final');
+  tap('Avanzar', '14-step1');
+  capture('14active');
+  tap('Terminar', '14-done');
+  tap('Volver', '14-step0');
+  tap('Next', '15-ready');
+  themes(15);
+  tap('Move later Ventas', '15-ba');
+  tap('Edad', '15-asc');
+  tap('Cliente Luis, Edad 8', '15-rowb');
+  capture('15active');
+  tap('Next', '16-ready');
+  themes(16);
+  tap('Carpeta Expand', '16-open1');
+  expect('Carta');
+  tap('Carta', '16-sela');
+  capture('16active');
+  tap('Carpeta Expand', '16-open0');
+  assert.ok(!node('Carta'));
+  tap('Alerta · Pendiente', '16-n');
+  expect('Alerta');
+  tap('Leer todo', '16-read2');
+  capture('16read');
+}
 function motion() {
   tap('Motion', '7-ready');
   expect('Una opción disponible');
@@ -195,6 +229,7 @@ try {
   shell('am', 'start', '-S', '-n', 'dev.neural.parity/.MainActivity');
   pause(1200);
   if (process.argv.includes('--search')) search();
+  else if (process.argv.includes('--data')) data();
   else if (process.argv.includes('--fields')) fields();
   else if (process.argv.includes('--motion')) motion();
   else

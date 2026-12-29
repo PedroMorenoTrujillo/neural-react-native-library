@@ -179,6 +179,30 @@
     "./filter-bar": {
       "types": "./dist/filter-bar.d.ts",
       "default": "./dist/filter-bar.js"
+    },
+    "./tabs": {
+      "types": "./dist/tabs.d.ts",
+      "default": "./dist/tabs.js"
+    },
+    "./stepper": {
+      "types": "./dist/stepper.d.ts",
+      "default": "./dist/stepper.js"
+    },
+    "./dashboard-grid": {
+      "types": "./dist/dashboard-grid.d.ts",
+      "default": "./dist/dashboard-grid.js"
+    },
+    "./table": {
+      "types": "./dist/table.d.ts",
+      "default": "./dist/table.js"
+    },
+    "./tree": {
+      "types": "./dist/tree.d.ts",
+      "default": "./dist/tree.js"
+    },
+    "./notification-center": {
+      "types": "./dist/notification-center.d.ts",
+      "default": "./dist/notification-center.js"
     }
   },
   "files": [

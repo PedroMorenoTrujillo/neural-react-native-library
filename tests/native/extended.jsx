@@ -1,8 +1,17 @@
+import { NeuTabPanel, NeuDashboardTile } from '@neural-ui/react-native';
 import {
   NeuCommandPalette,
   NeuListbox,
   NeuAutocomplete,
   NeuFilterBar,
+} from '@neural-ui/react-native';
+import {
+  NeuTabs,
+  NeuStepper,
+  NeuDashboardGrid,
+  NeuTable,
+  NeuTree,
+  NeuNotificationCenter,
 } from '@neural-ui/react-native';
 import { registerRootComponent } from 'expo';
 import { useState } from 'react';
@@ -30,6 +39,41 @@ const colors = [
 const cmds = [
   { id: 'f', label: 'Fácil', detail: 'Entrada', keywords: ['Abrir'] },
   { id: 's', label: 'Salir', disabled: true },
+];
+const tabs = [
+  { id: 'one', label: 'Lunes' },
+  { id: 'two', label: 'Martes' },
+  { id: 'x', label: 'Miércoles', disabled: true },
+  { id: 'y', label: 'Jueves' },
+  { id: 'z', label: 'Viernes' },
+  { id: 'last', label: 'Domingo' },
+];
+const steps = [
+  { id: 'a', label: 'Inicio' },
+  { id: 'b', label: 'Resumen' },
+];
+const records = [
+  { id: 'a', name: 'Ana', age: 30 },
+  { id: 'b', name: 'Luis', age: 8 },
+];
+const cols = [
+  { key: 'name', label: 'Cliente', value: (r) => r.name },
+  { key: 'age', label: 'Edad', align: 'end', value: (r) => r.age },
+];
+const notices = [
+  { id: 'n', label: 'Alerta', description: 'Revisar' },
+  { id: 'z', label: 'Archivo', disabled: true },
+];
+const nodes = [
+  {
+    id: 'one',
+    label: 'Carpeta',
+    children: [
+      { id: 'a', label: 'Carta', description: 'Nota' },
+      { id: 'b', label: 'Borrador', disabled: true },
+    ],
+  },
+  { id: 'two', label: 'Factura' },
 ];
 function Extended() {
   const [page, setPage] = useState(START_SCENE),
@@ -148,6 +192,75 @@ function Extended() {
               clearLabel="Limpiar"
               onValueChange={(ids) => hit('f' + ids.join(''))}
               onQueryChange={(v) => hit('b' + v)}
+            />
+          </>
+        )}
+        {page === 14 && (
+          <>
+            <NeuTabs
+              label="Días"
+              tabs={tabs}
+              defaultValue="one"
+              onValueChange={(v) => hit('t' + v)}
+            >
+              <NeuTabPanel id="one">
+                <Text style={{ color }}>Primero</Text>
+              </NeuTabPanel>
+              <NeuTabPanel id="two">
+                <Text style={{ color }}>Segundo</Text>
+              </NeuTabPanel>
+              <NeuTabPanel id="last">
+                <Text style={{ color }}>Final</Text>
+              </NeuTabPanel>
+            </NeuTabs>
+            <NeuStepper
+              steps={steps}
+              completed={['a']}
+              previousLabel="Volver"
+              nextLabel="Avanzar"
+              finishLabel="Terminar"
+              onActiveStepChange={(v) => hit('step' + v)}
+              onFinished={() => hit('done')}
+            >
+              <Text style={{ color }}>Contenido</Text>
+            </NeuStepper>
+          </>
+        )}
+        {page === 15 && (
+          <>
+            <NeuDashboardGrid editing framed={!dark} onOrderChange={(ids) => hit(ids.join(''))}>
+              <NeuDashboardTile id="a" label="Ventas">
+                <Text style={{ color }}>Uno</Text>
+              </NeuDashboardTile>
+              <NeuDashboardTile id="b" label="Compras">
+                <Text style={{ color }}>Dos</Text>
+              </NeuDashboardTile>
+            </NeuDashboardGrid>
+            <View style={{ width: dark ? 210 : '100%' }}>
+              <NeuTable
+                columns={cols}
+                rows={records}
+                onSortChange={(v) => hit(v.direction)}
+                onSelected={(v) => hit('row' + v.id)}
+              />
+            </View>
+          </>
+        )}
+        {page === 16 && (
+          <>
+            <NeuTree
+              nodes={nodes}
+              leafOnly
+              onExpandedChange={(v) => hit('open' + v.length)}
+              onSelected={(id) => hit('sel' + id)}
+            />
+            <NeuNotificationCenter
+              items={notices}
+              label="Avisos"
+              markAllLabel="Leer todo"
+              unreadLabel="Pendiente"
+              onActivated={(id) => hit(id)}
+              onReadIdsChange={(v) => hit('read' + v.length)}
             />
           </>
         )}

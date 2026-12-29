@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="grad_blue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#307AF0" />
+      <stop offset="100%" style="stop-color:#1D4ED8" />
+    </linearGradient>
+    <linearGradient id="grad_cyan" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#C67F7E" />
+      <stop offset="100%" style="stop-color:#A96870" />
+    </linearGradient>
+  </defs>
+
+  <g stroke-linecap="round" stroke-width="2.5" opacity="0.9">
+    <path d="M38 18 C38 35, 62 45, 62 60 C62 70, 38 75, 38 82" stroke="url(#grad_cyan)">
+
+    </path>
+
+    <path d="M50 18 C55 30, 35 40, 50 50 C65 60, 45 70, 62 82" stroke="#C5AC71">
+
+    </path>
+
+    <path d="M62 18 C62 35, 38 45, 38 60 C38 70, 55 75, 50 82" stroke="url(#grad_blue)">
+
+    </path>
+  </g>
+
+  <g fill="#FFFFFF" stroke-width="1.5">
+    <circle cx="38" cy="14" r="3" stroke="#C67F7E" />
+    <circle cx="50" cy="14" r="3" stroke="#C5AC71" />
+    <circle cx="62" cy="14" r="3" stroke="#307AF0" />
+  </g>
+
+  <g fill="#FFFFFF" stroke-width="1.5">
+    <circle cx="38" cy="86" r="3" stroke="#C67F7E">
+
+    </circle>
+
+    <circle cx="50" cy="86" r="3" stroke="#307AF0">
+
+    </circle>
+
+    <circle cx="62" cy="86" r="3" stroke="#C5AC71">
+
+    </circle>
+  </g>
+</svg>

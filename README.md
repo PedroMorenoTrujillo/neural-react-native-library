@@ -1,153 +1,132 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/PedroMorenoTrujillo/neural-react-native-library/main/brand/neural.svg" width="72" height="72" alt="Neural UI" />
+</p>
+
 # Neural React Native
 
-73 componentes para iOS y Android con React Native, TypeScript, temas claro y oscuro y la API de Neural Native adaptada a React.
+[![npm](https://img.shields.io/npm/v/@neural-ui/react-native)](https://www.npmjs.com/package/@neural-ui/react-native)
+[![MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/PedroMorenoTrujillo/neural-react-native-library/blob/main/LICENSE)
 
-## Instalación
+[English](#install) · [Español](#español) · [Issues](https://github.com/PedroMorenoTrujillo/neural-react-native-library/issues)
+
+**73 React Native components for iOS and Android.** Version 0.1.0 includes typed props, modular imports, light and dark themes, form controls, navigation, data views and feedback. The library shares its design with Neural Native for Angular. It runs in React Native without an Angular runtime.
+
+Documentation address planned for the bilingual showcase — [react-native.neuralui.org](https://react-native.neuralui.org/). While the site is being prepared, use the examples below and the TypeScript declarations included in the package.
+
+## Install
+
+In a React Native or Expo application, install the package from npm.
 
 ```sh
 npm install @neural-ui/react-native
 ```
 
-En una aplicación Expo compatible, instala también los módulos nativos del proyecto y vuelve a compilar la aplicación.
+With Expo, use the Expo installer for the native dependencies. Check their versions against the table below and rebuild the development client after adding native modules.
 
 ```sh
 npx expo install react-native-svg react-native-safe-area-context expo-document-picker
+npx expo run:ios
+npx expo run:android
 ```
 
-Consulta las versiones compatibles en `peerDependencies` antes de actualizar. Usa `SafeAreaProvider` en la raíz y configura los tokens con `NeuTheme`.
+For a bare React Native project, first configure [Expo modules](https://docs.expo.dev/bare/installing-expo-modules/) for the document picker. Install the same peers, run `npx pod-install` for iOS and rebuild your native application. The picker needs its native module even when a screen has no file upload action.
 
-## Ejemplo
+### Peer dependencies
+
+| Package | Supported range |
+| --- | --- |
+| `react` | `^19.3.1` |
+| `react-native` | `^0.88.2` |
+| `react-native-svg` | `15.15.4` |
+| `react-native-safe-area-context` | `^5.11.1` |
+| `expo-document-picker` | `57.0.3 \|\| ^58.0.0` |
+
+The reference app uses Expo SDK 58. Keep an application lockfile to reproduce native builds. Use a matching React and React Native pair when upgrading.
+
+## First screen
 
 ```tsx
-import { NeuBadge, NeuDivider, NeuProgressBar, NeuSpinner, NeuTheme } from '@neural-ui/react-native';
+import { useState } from 'react';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { NeuButton, NeuNumberInput, NeuTheme } from '@neural-ui/react-native';
+import { NeuProgressBar } from '@neural-ui/react-native/progress-bar';
 
-export function Download() {
+export default function App() {
+  const [quantity, setQuantity] = useState(2);
   return (
-    <NeuTheme scheme="system">
-      <NeuBadge label="Nuevo" />
-      <NeuDivider />
-      <NeuSpinner label="Cargando" showLabel />
-      <NeuProgressBar label="Descarga" value={65} />
-    </NeuTheme>
+    <SafeAreaProvider>
+      <NeuTheme scheme="system">
+        <SafeAreaView style={{ padding: 20, gap: 16 }}>
+          <NeuNumberInput label="Quantity" value={quantity} min={0} max={10}
+            onValueChange={setQuantity} />
+          <NeuProgressBar label="Capacity" value={quantity} max={10} />
+          <NeuButton label="Reset" disabled={quantity === 0} onPressed={() => setQuantity(0)} />
+        </SafeAreaView>
+      </NeuTheme>
+    </SafeAreaProvider>
   );
 }
 ```
 
-Los menús y selectores leen los márgenes de `SafeAreaProvider` de `react-native-safe-area-context`. Sin proveedor usan la separación mínima de Angular de 16 puntos.
+The example imports components from the package root and from a component subpath. `SafeAreaProvider` lets menus and popovers position themselves relative to device insets. Keep controlled values in the parent and update them in the matching change callback. Use `defaultValue` for an uncontrolled input.
 
-Cada componente se exporta por la raíz y por su ruta corta, por ejemplo `@neural-ui/react-native/progress-bar`. Las dependencias pares son React, React Native, react-native-svg, react-native-safe-area-context y expo-document-picker. Las pruebas usan React 19.3.1, React Native 0.88.2 y Expo 58.1.2.
+## Themes and accessibility
 
-## Contrato de los componentes base
+Choose `system`, `light` or `dark` on `NeuTheme`. Pass a partial `NeuTokens` object to override the palette. Use `NeuThemeScope` to change only a subtree without inserting a layout view.
 
-| Componente | Props y valores iniciales |
+```tsx
+import { NeuButton, NeuThemeScope, type NeuTokens } from '@neural-ui/react-native';
+
+const palette: Partial<NeuTokens> = { accent: '#1452AE', onAccent: '#FFFFFF' };
+
+export function Save({ onSave }: { onSave: () => void }) {
+  return (
+    <NeuThemeScope tokens={palette}>
+      <NeuButton label="Save" accessibilityLabel="Save profile" onPressed={onSave} />
+    </NeuThemeScope>
+  );
+}
+```
+
+Supply action labels in the user's language, especially for icon-only buttons. Keep the selected date separate from the month being browsed. Progress and meter values change immediately for assistive technology while the visual fill respects reduced motion. Verify your screens with VoiceOver and TalkBack.
+
+## Components
+
+| Group | Exports |
 | --- | --- |
-| NeuBadge | `label` obligatorio, `tone="neutral"` |
-| NeuDivider | `orientation="horizontal"` o `"vertical"` |
-| NeuSpinner | `label="Loading"`, `size="small"`, `active=true`, `showLabel=false`, `tone="brand"` |
-| NeuProgressBar | `label` obligatorio, `value=0`, `max=100`, `tone="brand"` |
-| NeuTheme | `scheme="system"`, `tokens` parciales, `children` |
+| Actions | `NeuButton`, `NeuIconButton`, `NeuButtonGroup`, `NeuToggleButtonGroup`, `NeuSpeedDial`, `NeuToolbar` |
+| Form controls | `NeuInput`, `NeuTextarea`, `NeuNumberInput`, `NeuPassword`, `NeuInputMask`, `NeuInputOtp`, `NeuInputTags`, `NeuInlineEditor`, `NeuFormField`, `NeuCheckbox`, `NeuSwitch`, `NeuRadioGroup`, `NeuSlider`, `NeuRating`, `NeuUploader` |
+| Selection | `NeuSelect`, `NeuAutocomplete`, `NeuCascadeSelect`, `NeuTreeSelect`, `NeuListbox`, `NeuPickList`, `NeuCalendar`, `NeuDateInput`, `NeuFilterBar` |
+| Navigation | `NeuNav`, `NeuTabs`, `NeuStepper`, `NeuMenu`, `NeuContextMenu`, `NeuSidebar`, `NeuBreadcrumb`, `NeuPagination`, `NeuCommandPalette` |
+| Surfaces | `NeuCard`, `NeuPanel`, `NeuAccordion`, `NeuDivider`, `NeuModal`, `NeuBottomSheet`, `NeuPopover`, `NeuConfirmDialog` |
+| Data & media | `NeuDataView`, `NeuTable`, `NeuScheduler`, `NeuKanban`, `NeuDashboardGrid`, `NeuDetailList`, `NeuVirtualList`, `NeuSectionList`, `NeuTree`, `NeuTimeline`, `NeuStatsCard`, `NeuAvatar`, `NeuAvatarGroup`, `NeuCarousel`, `NeuGallery`, `NeuImageViewer` |
+| Feedback | `NeuAlert`, `NeuBadge`, `NeuChip`, `NeuSpinner`, `NeuSkeleton`, `NeuEmptyState`, `NeuProgressBar`, `NeuMeterGroup`, `NeuToast`, `NeuNotificationCenter` |
 
-Los cuatro componentes de la tabla carecen de eventos propios en Angular Native. Las props de React conservan los nombres de las entradas. El contenido proyectado de Theme se pasa como `children`. El estilo del host de Badge se aplica a su View. Las variables CSS de Theme se resuelven con contexto y los estilos se expresan en unidades de React Native. El árbol usa View, Text y ActivityIndicator.
+## Support and contributions
 
-Los tokens, la paleta semántica y las funciones numéricas proceden de `packages/native/src/foundation` en la revisión indicada en [NOTICE](NOTICE). Angular solo interviene como referencia opcional para la comparación en dispositivos.
+Send questions to [support@neuralui.org](mailto:support@neuralui.org). Report a reproducible issue with the package version, platform, React Native version and a minimal example. Remove credentials and customer data before sharing it.
 
-## API de los componentes sencillos
+To contribute, fork the [repository](https://github.com/PedroMorenoTrujillo/neural-react-native-library) and open a [pull request](https://github.com/PedroMorenoTrujillo/neural-react-native-library/pulls). Use Node.js 22, run `npm ci --strict-peer-deps`, `npm test` and `node tests/package.cjs`. Include a regression test and describe the native checks performed. The unit tests use simulated native primitives.
 
-Cada selector de Angular se exporta como componente React sin el sufijo Component. La entrada radio se llama NeuRadioGroup. Las props booleanas aceptan booleanos. Para enlazar un modelo se usa la prop y su callback, por ejemplo checked y onCheckedChange. Para dejar que el control gestione el estado, usar defaultChecked, defaultValue, defaultSelected o defaultPage. Una prop controlada sigue siendo la fuente del valor mostrado.
+## Español
 
-| Componentes | Contenido o interacción |
-| --- | --- |
-| NeuCard, NeuStatsCard | children, header y footer en Card, svg opcional en StatsCard |
-| NeuFormField | children o función que recibe el identificador de etiqueta para accessibilityLabelledBy |
-| NeuAvatar, NeuAvatarGroup | uri, iniciales al fallar, límite de personas y moreLabel |
-| NeuMeterGroup, NeuTimeline | Segmentos porcentuales y estados traducibles por hito |
-| NeuButton, NeuIconButton | onPressed recibe el evento nativo. disabled y loading bloquean la acción |
-| NeuEmptyState, NeuChip | onAction, o bien onSelectedChange y onRemoved independientes |
-| NeuCheckbox, NeuSwitch | checked, onCheckedChange y onTouch |
-| NeuRadioGroup, NeuRating | value, onValueChange y onTouch |
-| NeuButtonGroup, NeuToolbar | onActivated recibe el id |
-| NeuToggleButtonGroup | value es una lista de ids incluso si multiple es falso |
-| NeuNav, NeuBreadcrumb | onNavigate recibe el id y onSelected recibe el elemento original |
-| NeuDetailList, NeuPagination | onAction recibe el detalle y onPageChange recibe una página desde 1 |
+**73 componentes para iOS y Android con React Native y TypeScript.** La versión 0.1.0 incluye formularios, navegación, superficies, datos y mensajes. Comparte el diseño de Neural Native para Angular y funciona directamente con React Native.
 
-La respuesta háptica es opcional. Proporcionar un driver a NeuHapticsProvider para activarla. nativeHapticsDriver adapta un módulo con impactAsync, notificationAsync y selectionAsync. Sin proveedor no se solicita vibración. El intervalo predeterminado es de 80 ms. Las pruebas comprueban la llamada al driver, sin inferir vibración física.
+Dirección prevista de la documentación bilingüe — [react-native.neuralui.org](https://react-native.neuralui.org/). Mientras se prepara el sitio, consulta la [primera pantalla](#first-screen) y las declaraciones de tipos del paquete.
 
-## Superficies plegables
+```sh
+npm install @neural-ui/react-native
+npx expo install react-native-svg react-native-safe-area-context expo-document-picker
+```
 
-- `NeuAccordion` recibe `items` y una lista de ids en `expanded` o `defaultExpanded`. Empieza cerrado por defecto. `multiple` permite varias secciones abiertas. `onExpandedChange` devuelve la lista actualizada. Se puede deshabilitar todo el control o una opción concreta.
-- `NeuPanel` empieza abierto. Admite `collapsed`, `defaultCollapsed`, `onCollapsedChange` y `collapsible`. El título obligatorio identifica la cabecera incluso con `header` personalizado. El cuerpo y el pie se proyectan mediante `children` y `footer`.
-- `NeuAlert` requiere `message`. Empieza visible, con tono informativo y sin botón de cierre. Admite `visible`, `defaultVisible`, `title`, `tone`, `variant`, `showIcon`, `svg` y contenido adicional. Con `closable`, al pulsar el botón identificado por `closeLabel` se emite primero `onVisibleChange(false)` y después `onClosed()` al iniciar la salida.
+Con Expo, comprueba los [rangos de dependencias](#peer-dependencies) y recompila la aplicación para iOS y Android. Si empleas React Native sin Expo, configura primero los módulos de Expo para el selector de documentos y actualiza los pods de iOS con `npx pod-install`.
 
-Los tres respetan el movimiento reducido y el token `duration`. Durante la salida, el contenido deja de responder y queda oculto a los lectores de pantalla. El cierre solo desenfoca un editor descendiente. [Pruebas de cierre y foco](PARITY.md#superficies-plegables).
+Puedes importar cada componente desde la raíz o su ruta individual. Coloca `SafeAreaProvider` y `NeuTheme` en la raíz. Usa `scheme="system"` para seguir el tema del sistema y `NeuThemeScope` para personalizar una sección. Controla el valor mediante `value` y `onValueChange`, o usa `defaultValue` para el estado interno. Traduce las etiquetas de accesibilidad y comprueba la navegación con lector de pantalla.
 
-## Texto y edición
+Para solicitar ayuda, escribe a [support@neuralui.org](mailto:support@neuralui.org). Se admiten incidencias y contribuciones mediante pull request con un ejemplo reproducible y pruebas de regresión.
 
-Los campos admiten `value`, `defaultValue` y `onValueChange`. `onTouch` sigue el contrato de cada control. Input y Textarea notifican al perder el foco. Password e InputMask notifican también al aceptar una edición.
+## License · Licencia
 
-- `NeuInput` y `NeuTextarea` comparten etiqueta, ayuda, validación y límite nativo. Textarea usa cuatro líneas, alineación superior y altura mínima de 112.
-- `NeuPassword` admite `revealed`, `defaultRevealed`, `onRevealedChange` y etiquetas para mostrar y ocultar.
-- `NeuInputMask` entrega el valor sin formato. La máscara admite `#` para cifras, `A` para letras ASCII y `*` para caracteres alfanuméricos.
-- `NeuNumberInput` conserva la escritura parcial mientras se edita. El modelo numérico respeta `min`, `max` y `step`, incluidos los extremos fuera de la cuadrícula.
-- `NeuInlineEditor` mantiene un borrador separado, con `editing`, `onEditingChange`, `onSaved` y `onCancelled`.
+[MIT](https://github.com/PedroMorenoTrujillo/neural-react-native-library/blob/main/LICENSE) © 2026 Pedro Moreno Trujillo.
 
-## Búsqueda y filtros
-
-- `NeuAutocomplete` conserva la consulta temporal aparte del identificador seleccionado. `minLength` regula cuándo ofrecer resultados. Un valor externo reemplaza una búsqueda pendiente.
-- `NeuListbox` usa listas de identificadores incluso en selección única. Admite las apariencias `cards` y `plain`. Para sustituir el contenido de cada fila, pasar una función como `itemTemplate` o `children` que reciba `item`, `index`, `selected` y `disabled`. Se mantiene el botón accesible de la biblioteca.
-- `NeuCommandPalette` requiere `commands` y busca todas las palabras en etiqueta, detalle y palabras clave. `onCommandAction` entrega el objeto original.
-- `NeuFilterBar` ofrece dos modelos independientes, `query` y `value`. Al limpiar se notifica primero la selección y después el texto.
-
-## Navegación, datos y jerarquía
-
-- `NeuTabs` usa identificadores estables para relacionar `tabs` con sus hijos `NeuTabPanel`. Si el valor deja de estar disponible, selecciona la primera opción habilitada. La fila se puede desplazar horizontalmente.
-- `NeuStepper` controla el índice mediante `activeStep`. En modo `linear` consulta los identificadores de `completed`. Al terminar emite `onFinished`.
-- `NeuDashboardGrid` recibe hijos directos `NeuDashboardTile`, cada uno con `id` único, `label` y `span` opcional. En modo `editing` los botones cambian el orden y `onOrderChange` devuelve la lista de identificadores.
-- `NeuTable` usa filas con `id` y columnas con `value` y formato opcional. Admite búsqueda, selección y ordenación. `onSelected` entrega la fila original.
-- `NeuTree` separa la expansión de ramas de la selección. `leafOnly` limita la selección a hojas y cada nodo hereda el estado deshabilitado de sus antecesores.
-- `NeuNotificationCenter` muestra el recuento pendiente y expone `readIds`, `onReadIdsChange` y `onActivated`.
-
-## Código, etiquetas, ajuste y carga
-
-- `NeuInputOtp` usa una entrada nativa con posiciones pulsables, admite hasta doce dígitos y emite `onCompleted` al completar un código distinto.
-- `NeuInputTags` admite alta desde teclado o botón, borrador, eliminación, límite y aviso de duplicados.
-- `NeuSlider` permite arrastre, botones opcionales y ajustes accesibles. Conserva los extremos aunque el paso no divida el intervalo.
-- `NeuSkeleton` admite texto, rectángulo y círculo. El pulso respeta movimiento reducido y duración cero.
-
-La [matriz por componente](MATRIX.md) relaciona entradas, salidas, modelos, referencias de tema, rendimiento por escena y límites. Las [mediciones](https://github.com/PedroMorenoTrujillo/neural-react-native-library/blob/main/PARITY.md) detallan los recorridos y diferencias.
-
-## Listas y organización
-
-- `NeuKanban` acepta `cards` o `defaultCards` y notifica el cambio de la colección, columna y movimiento. Los destinos llenos se bloquean.
-- `NeuPickList` conserva identificadores de selección en orden y separa las acciones para subir, bajar, eliminar y añadir.
-- `NeuVirtualList` usa filas medidas de FlatList, `listHeader`, `listFooter` y una función `itemTemplate` o `children`. La referencia expone `scrollToIndex` y `scrollToTop`.
-- `NeuSectionList` omite grupos vacíos y devuelve `sectionKey` e `itemId` en la selección. Los tamaños predeterminados consideran la escala de fuente.
-- `NeuDataView` usa filas animadas, o una lista virtual para `virtualHeight` positivo. El índice de la plantilla corresponde al resultado filtrado y ordenado.
-
-## Menús y selección
-
-`NeuMenu`, `NeuContextMenu` y `NeuPopover` aceptan `open`, `defaultOpen` y `onOpenChange`. `NeuSelect`, `NeuTreeSelect` y `NeuCascadeSelect` usan `value`, `defaultValue` y `onValueChange`. Para selección múltiple utiliza `multiple`, `values` y `onValuesChange`. La búsqueda se activa con `searchable`.
-
-## Diálogos y avisos
-
-`NeuModal` admite `header`, `footer` y `children`. `NeuConfirmDialog` permite mantener la confirmación abierta mediante `closeOnConfirm={false}`. `NeuBottomSheet`, `NeuSidebar`, `NeuSpeedDial` y `NeuToast` usan el mismo modelo de apertura. `onDismissed` en los diálogos corresponde al evento nativo de iOS. En Toast indica el descarte del aviso.
-
-## Calendario y agenda
-
-`NeuCalendar` y `NeuDateInput` reciben fechas locales `YYYY-MM-DD`. `NeuCalendar` también admite `month` en formato `YYYY-MM`. Las solicitudes de edición devuelven el evento original para que lo actualice la aplicación. `NeuScheduler` admite `day`, `week` o `auto` y horas locales `HH:mm`.
-
-## Imágenes y archivos
-
-- `NeuCarousel`, `NeuGallery` y `NeuImageViewer` comparten `items` con `id`, `label` y `uri`. El índice parte de cero. Se puede controlar con `index` y `onIndexChange` o inicializar mediante `defaultIndex`. Para la visibilidad se usan `open`, `onOpenChange` y `defaultOpen`.
-- El carrusel espera 4000 ms entre imágenes si se activa `autoplay`. Las preferencias de movimiento reducido, la pausa manual, el visor abierto y el contacto táctil suspenden el avance. La galería admite `grid`, `mosaic` y funciones de contenido o pie.
-- `NeuUploader` utiliza `expo-document-picker` o el adaptador `picker`. La aplicación proporciona `upload(file, progress, signal)` y decide el destino. El límite inicial es de diez archivos y 10 MiB por archivo. El selector requiere una compilación nativa con el módulo instalado.
-
-## Desarrollo
-
-Ejecutar `npm ci --strict-peer-deps` y `npm test` con Node 22. El segundo comando compila, genera declaraciones y ejecuta las pruebas con primitivas nativas simuladas. El recorrido de dispositivos consume un tarball verificado.
-
-- [Inventario y clasificación](https://github.com/PedroMorenoTrujillo/neural-react-native-library/blob/main/INVENTORY.md)
-- [Pruebas nativas y resultados](PARITY.md)
-
-## Licencia
-
-MIT © 2026 Pedro Moreno Trujillo. El archivo NOTICE conserva la atribución de las partes adaptadas de Angular Native.
+[NOTICE](https://github.com/PedroMorenoTrujillo/neural-react-native-library/blob/main/NOTICE) preserves the MIT attribution for portions adapted from [Neural Native for Angular](https://github.com/PedroMorenoTrujillo/neural-native). El paquete conserva la atribución MIT de las partes adaptadas de Angular Native.

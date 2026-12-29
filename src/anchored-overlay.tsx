@@ -13,7 +13,7 @@ import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { anchoredLayout } from './anchored-layout';
 import { Action } from './control';
 import { usePresence, useBlurOnExit } from './collapse';
-import { useMobile } from './styles';
+import { useMobile, webHidden } from './styles';
 type Anchor = RefObject<ComponentRef<typeof View> | null>;
 interface Props {
   open: boolean;
@@ -110,6 +110,7 @@ export function AnchoredOverlay({
           }
         }}
         pointerEvents={open ? 'auto' : 'none'}
+        {...webHidden(!open)}
         accessibilityElementsHidden={!open}
         importantForAccessibility={open ? 'auto' : 'no-hide-descendants'}
       >

@@ -1,3 +1,4 @@
+import { webHidden } from './styles';
 import { useLayoutEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { Animated, Easing, TextInput, View } from 'react-native';
 import { NEU_LIGHT_TOKENS } from './foundation';
@@ -117,6 +118,7 @@ export function Collapse({ open, children }: { open: boolean; children: ReactNod
         opacity: progress,
       }}
       pointerEvents={open ? 'auto' : 'none'}
+      {...webHidden(!open)}
       accessibilityElementsHidden={!open}
       importantForAccessibility={open ? 'auto' : 'no-hide-descendants'}
     >

@@ -1,3 +1,4 @@
+import { webHidden } from './styles';
 import { useRef, type ComponentRef, type ReactNode } from 'react';
 import { Platform, Animated, KeyboardAvoidingView, Modal, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
@@ -20,6 +21,7 @@ export function useOpen({ open, defaultOpen = false, onOpenChange }: OpenProps) 
 export function accessibility(open: boolean) {
   return {
     pointerEvents: open ? ('auto' as const) : ('none' as const),
+    ...webHidden(!open),
     accessibilityElementsHidden: !open,
     importantForAccessibility: open ? ('auto' as const) : ('no-hide-descendants' as const),
   };

@@ -1,9 +1,15 @@
+import { Platform } from 'react-native';
 import { NEU_LIGHT_TOKENS, neuTonePalette } from './foundation';
 import { useNeuTheme } from './theme';
 
 export const center = { alignItems: 'center', justifyContent: 'center' } as const;
 export const row = { flexDirection: 'row', alignItems: 'center' } as const;
+// RN Web does not translate accessibilityElementsHidden or importantForAccessibility.
+export function webHidden(hide: boolean) {
+  return Platform.OS === 'web' && hide ? { 'aria-hidden': true, inert: true } : {};
+}
 export const hidden = {
+  ...(Platform.OS === 'web' && { 'aria-hidden': true }),
   accessible: false,
   accessibilityElementsHidden: true,
   importantForAccessibility: 'no-hide-descendants',

@@ -2415,3 +2415,26 @@ test('unavailable text controls expose disabled semantics without a false native
     assert.equal(s.all('TextInput')[0].props['aria-disabled'], undefined);
   }
 });
+
+test('web excludes closed actions and decorative progress from the accessibility tree', async (t) => {
+  const { Platform } = require('react-native');
+  Platform.OS = 'web';
+  t.after(() => { Platform.OS = 'ios'; });
+  const s = scene(t);
+  await s.render(ui.NeuSpeedDial, { actions: items });
+  const layer = () => s.all('AnimatedView')[0].props;
+  assert.equal(layer()['aria-hidden'], true);
+  assert.equal(layer().inert, true);
+  await s.fire(s.by('Quick actions'));
+  assert.equal(layer()['aria-hidden'], undefined);
+  assert.equal(layer().inert, undefined);
+  await s.fire(s.by('Alpha'));
+  assert.equal(layer()['aria-hidden'], true);
+  await s.render(ui.NeuSpinner, { label: 'Fetching profile' });
+  assert.equal(s.all('ActivityIndicator')[0].props['aria-hidden'], true);
+  assert.equal(s.all('View')[0].props['aria-busy'], true);
+  Platform.OS = 'ios';
+  await s.render(ui.NeuSpeedDial, { actions: items });
+  assert.equal(layer().inert, undefined);
+  assert.equal(layer().accessibilityElementsHidden, true);
+});

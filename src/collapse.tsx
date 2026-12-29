@@ -61,7 +61,15 @@ export function useBlurOnExit(
       return;
     }
     // Blur only a descendant while it is still mounted. Never close an unrelated keyboard.
-    const focused = TextInput.State.currentlyFocusedInput();
+    // React Native Web exposes a node via currentlyFocusedField. Older
+    // native runtimes may instead return a numeric tag there.
+    const state = TextInput.State;
+    const candidate: unknown =
+      typeof state.currentlyFocusedInput === 'function'
+        ? state.currentlyFocusedInput()
+        : state.currentlyFocusedField?.();
+    if (!candidate || typeof candidate !== 'object' || !('blur' in candidate)) return;
+    const focused = candidate as ComponentRef<typeof TextInput>;
     if (!focused || !content.current?.contains(focused)) return;
     // Native blur is asynchronous. Keep the hidden host alive across the
     // native commit and event delivery even when motion has zero duration.

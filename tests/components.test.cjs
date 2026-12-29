@@ -799,6 +799,7 @@ test('zero duration delivers blur to a closing descendant, preserves outside foc
   t.after(async () => {
     await act(async () => root.unmount());
     state.currentlyFocusedInput = previous;
+    delete state.currentlyFocusedField;
     if (request) global.requestAnimationFrame = request;
     else delete global.requestAnimationFrame;
     if (cancel) global.cancelAnimationFrame = cancel;
@@ -833,6 +834,19 @@ test('zero duration delivers blur to a closing descendant, preserves outside foc
   await flush();
   assert.equal(mounted(), 0);
   assert.equal(calls, 2);
+
+  // The web renderer supplies the DOM node through currentlyFocusedField.
+  delete state.currentlyFocusedInput;
+  state.currentlyFocusedField = () => field;
+  await render(false);
+  await render(true);
+  assert.equal(calls, 3);
+  await flush();
+  await flush();
+  state.currentlyFocusedField = () => 42;
+  await render(false);
+  await render(true);
+  assert.equal(calls, 3);
 });
 
 test('button follows the CSS ease curve, interrupts a press and snaps on reduced motion', async (t) => {

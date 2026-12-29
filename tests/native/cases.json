@@ -488,5 +488,40 @@
         "react": "NeuScheduler"
       }
     ]
+  },
+  {
+    "scene": 29,
+    "components": [
+      {
+        "entry": "carousel",
+        "selector": "neu-carousel",
+        "react": "NeuCarousel"
+      },
+      {
+        "entry": "image-viewer",
+        "selector": "neu-image-viewer",
+        "react": "NeuImageViewer"
+      }
+    ]
+  },
+  {
+    "scene": 30,
+    "components": [
+      {
+        "entry": "gallery",
+        "selector": "neu-gallery",
+        "react": "NeuGallery"
+      }
+    ]
+  },
+  {
+    "scene": 31,
+    "components": [
+      {
+        "entry": "uploader",
+        "selector": "neu-uploader",
+        "react": "NeuUploader"
+      }
+    ]
   }
 ]

@@ -70,3 +70,7 @@ export * from './toast';
 export * from './calendar';
 export * from './date-input';
 export * from './scheduler';
+export * from './image-viewer';
+export * from './carousel';
+export * from './gallery';
+export * from './uploader';

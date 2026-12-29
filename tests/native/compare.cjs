@@ -93,7 +93,15 @@ if (!cases.length || JSON.stringify(cases) !== JSON.stringify(names(angular)))
 for (const f of cases) {
   const a = pixels(path.join(react, f)),
     b = pixels(path.join(angular, f));
-  const [top, bottom] = ios ? [360, 2450] : [315, 2150];
+  // Full-screen media replaces the test controls. Include both toolbars.
+  const viewer = /^(29(viewer|zoom|next|failure)|30view)\.png$/.test(f);
+  const [top, bottom] = viewer
+    ? ios
+      ? [189, 2520]
+      : [130, 2260]
+    : ios
+      ? [360, 2450]
+      : [315, 2150];
   if (a.w !== b.w || a.h !== b.h || bottom > a.h) throw Error('Unmatched or undersized image pair');
   let changed = 0,
     large = 0;

@@ -12,6 +12,7 @@ if (process.argv.includes('--refresh')) {
 } else {
   fs.mkdirSync(dir);
 }
+fs.writeFileSync(path.join(dir, 'media-samples.ts'), require('./media-fixture.cjs'));
 const npm = (...args) => execFileSync('npm', args, { encoding: 'utf8' });
 const [pack] = JSON.parse(npm('pack', '--json', '--pack-destination', dir));
 const file = path.join(dir, pack.filename);
@@ -59,7 +60,13 @@ execFileSync(
 const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'package.json')));
 manifest.dependencies['react-native-svg'] =
   require('../../package.json').peerDependencies['react-native-svg'];
-for (const name of ['expo', 'react', 'react-native', 'react-native-safe-area-context']) {
+for (const name of [
+  'expo',
+  'react',
+  'react-native',
+  'react-native-safe-area-context',
+  'expo-document-picker',
+]) {
   manifest.dependencies[name] = require('../../package.json').devDependencies[name];
 }
 fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify(manifest, null, 2));

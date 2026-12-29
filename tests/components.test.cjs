@@ -1,7 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { createRoot } = require('test-renderer');
-const { act, createElement: h } = require('react');
+const { act, createElement: h, useId } = require('react');
 
 global.IS_REACT_ACT_ENVIRONMENT = true;
 let scheme = 'light';
@@ -36,6 +36,7 @@ require.cache[require.resolve('react-native')] = {
     Text: 'Text',
     ActivityIndicator: 'ActivityIndicator',
     Image: 'Image',
+    StatusBar: 'StatusBar',
     Pressable: nativeHost('Pressable'),
     TextInput: Object.assign((props) => h('TextInput', props), {
       State: { currentlyFocusedInput: () => null },
@@ -50,6 +51,9 @@ require.cache[require.resolve('react-native')] = {
     },
     Animated: {
       View: 'AnimatedView',
+      Image: function AnimatedImage(props) {
+        return h('AnimatedImage', { ...props, instance: useId() });
+      },
       createAnimatedComponent: (x) => x,
       Color: class {
         constructor(color) {
@@ -1893,4 +1897,334 @@ test('scheduler truncates the first and last week at supported dates', async (t)
     assert.ok(s.by(unavailable).props.disabled);
     assert.ok(s.by(date).props.accessibilityState.selected);
   }
+});
+
+const photos = ['A', 'B', 'C'].map((label, i) => ({
+  label,
+  id: String(i),
+  uri: 'file:///' + label + '.jpg',
+}));
+test('media layers avoid a second Android image fade even when motion is reduced', async (t) => {
+  const s = scene(t);
+  for (const [Component, type, count] of [
+    [ui.NeuGallery, 'Image', photos.length],
+    [ui.NeuCarousel, 'AnimatedImage', 1],
+    [ui.NeuImageViewer, 'AnimatedImage', 1],
+  ]) {
+    await s.render(Component, { items: photos, defaultOpen: Component === ui.NeuImageViewer });
+    assert.deepEqual(
+      s.all(type).map((node) => node.props.fadeDuration),
+      Array(count).fill(0),
+    );
+  }
+});
+test('viewer fits, pinches, bounds zoom, suppresses accidental swipe and resets after changing image', async (t) => {
+  const s = scene(t),
+    calls = [];
+  await s.render(ui.NeuImageViewer, {
+    items: photos,
+    defaultOpen: true,
+    onIndexChange: (i) => calls.push(i),
+    onClosed: () => calls.push('close'),
+  });
+  const viewport = () => s.all('AnimatedView').find((n) => n.props.onTouchStart);
+  const touch = (ev, x, d = 0) =>
+    s.fire(viewport(), 'onTouch' + ev, {
+      nativeEvent: {
+        pageX: x,
+        touches: d
+          ? [
+              { pageX: 0, pageY: 0 },
+              { pageX: d, pageY: 0 },
+            ]
+          : [],
+      },
+    });
+  await s.fire(s.all('AnimatedImage')[0], 'onLoad');
+  await touch('Start', 120, 20);
+  await touch('Move', 20, 120);
+  assert.ok(s.text().includes('400%'));
+  assert.ok(s.by('Zoom in').props.disabled);
+  await touch('End', 0);
+  await touch('Start', 120);
+  await touch('End', 0);
+  assert.deepEqual(calls, []);
+  await s.fire(s.by('Next image'));
+  assert.ok(s.text().includes('100%'));
+  await touch('Start', 100);
+  await touch('End', 60);
+  assert.deepEqual(calls, [1]);
+  await touch('Start', 100);
+  await touch('End', 59);
+  assert.deepEqual(calls, [1, 2]);
+  await s.fire(s.all('Modal')[0], 'onRequestClose');
+  assert.deepEqual(calls, [1, 2, 'close']);
+});
+test('viewer handles missing images, ignores a stale error and resets on reopen', async (t) => {
+  const s = scene(t),
+    props = { items: photos, defaultOpen: true };
+  await s.render(ui.NeuImageViewer, props);
+  const stale = s.all('AnimatedImage')[0];
+  await s.fire(s.by('Next image'));
+  await s.fire(stale, 'onError');
+  assert.ok(!s.text().includes('Image could not be loaded'));
+  await s.fire(s.all('AnimatedImage').at(-1), 'onError');
+  assert.ok(s.text().includes('Image could not be loaded'));
+  assert.ok(s.by('Zoom in').props.disabled);
+  await s.render(ui.NeuImageViewer, { ...props, open: false });
+  await s.render(ui.NeuImageViewer, { ...props, open: true });
+  assert.equal(s.all('AnimatedImage').length, 1);
+});
+test('reduced motion waits for the replacement photo and swaps layers without a timing animation', async (t) => {
+  const s = scene(t);
+  await s.render(ui.NeuCarousel, { items: photos });
+  await act(async () => {
+    for (const fn of motionListeners) fn(true);
+  });
+  const layers = () => s.all('AnimatedImage');
+  const original = layers()[0].props.instance;
+  await s.fire(s.by('Next image'));
+  assert.equal(layers()[0].props.instance, original, 'preserve the decoded outgoing image');
+  const incoming = layers()[1].props.instance;
+  assert.deepEqual(
+    layers().map((n) => n.props.source.uri),
+    [photos[0].uri, photos[1].uri],
+  );
+  await s.fire(layers()[1], 'onLoad');
+  assert.equal(layers()[0].props.instance, incoming, 'retain the newly loaded image');
+  assert.deepEqual(
+    layers().map((n) => n.props.source.uri),
+    [photos[1].uri],
+  );
+});
+test('carousel keeps the last settled image opaque while a newer load interrupts an earlier request', async (t) => {
+  const s = scene(t);
+  queue = [];
+  try {
+    await s.render(ui.NeuCarousel, { items: photos });
+    await s.fire(s.all('AnimatedImage')[0], 'onLoad');
+    await s.fire(s.by('Next image'));
+    const second = s.all('AnimatedImage').at(-1);
+    await s.fire(s.by('Next image'));
+    await s.fire(second, 'onLoad');
+    assert.deepEqual(
+      s.all('AnimatedImage').map((n) => n.props.source.uri),
+      [photos[0].uri, photos[2].uri],
+    );
+    assert.equal(style(s.all('AnimatedImage')[0]).opacity, 1);
+    assert.deepEqual(
+      s.all('AnimatedImage').map((n) => n.props.fadeDuration),
+      [0, 0],
+    );
+    await s.fire(s.all('AnimatedImage').at(-1), 'onLoad');
+    const transition = queue.findLast((x) => x.config?.duration === 288);
+    assert.ok(transition);
+    assert.ok(transition.config.useNativeDriver);
+    await act(async () => transition.finish());
+    assert.equal(s.all('AnimatedImage').length, 1);
+  } finally {
+    queue = null;
+  }
+});
+test('carousel respects horizontal thresholds, loop, cancel and preview guards', async (t) => {
+  const s = scene(t),
+    calls = [];
+  await s.render(ui.NeuCarousel, {
+    items: photos,
+    loop: true,
+    onIndexChange: (i) => calls.push(i),
+    onOpenChange: (o) => calls.push(o),
+  });
+  const fire = (ev, x, y) =>
+    s.fire(
+      s.all('View').find((v) => v.props.onTouchStart),
+      'onTouch' + ev,
+      { nativeEvent: { pageX: x, pageY: y } },
+    );
+  await fire('Start', 70, 0);
+  await fire('End', 10, 130);
+  await s.fire(s.by('A'));
+  assert.deepEqual(calls, []);
+  await fire('Start', 40, 20);
+  await s.fire(s.by('A'));
+  await fire('End', 114, 19);
+  assert.deepEqual(calls, [2]);
+  await fire('Start', 0, 0);
+  await fire('Cancel', 0, 0);
+  await s.fire(s.by('C'));
+  assert.deepEqual(calls, [2]);
+  await fire('Start', 10, 10);
+  await s.fire(s.by('C'));
+  assert.deepEqual(calls, [2]);
+  await fire('End', 11, 10);
+  assert.deepEqual(calls, [2, true]);
+});
+test('autoplay clamps its timer and stops for manual pause, reduced motion and preview', async (t) => {
+  const s = scene(t),
+    calls = [];
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const props = {
+    items: photos,
+    autoplay: true,
+    loop: true,
+    autoplayInterval: 20,
+    onIndexChange: (i) => calls.push(i),
+  };
+  await s.render(ui.NeuCarousel, props);
+  const tick = (ms) => act(async () => t.mock.timers.tick(ms));
+  await tick(999);
+  assert.deepEqual(calls, []);
+  await tick(1);
+  assert.deepEqual(calls, [1]);
+  await s.fire(s.by('Pause slideshow'));
+  await tick(1000);
+  await s.fire(s.by('Play slideshow'));
+  await act(async () => {
+    for (const fn of motionListeners) fn(true);
+  });
+  await tick(2000);
+  assert.ok(s.by('Pause slideshow').props.disabled);
+  await act(async () => {
+    for (const fn of motionListeners) fn(false);
+  });
+  await s.render(ui.NeuCarousel, { ...props, open: true });
+  await tick(1500);
+  assert.deepEqual(calls, [1]);
+});
+test('gallery clamps layout, retains source indices in mosaic and hides outgoing items', async (t) => {
+  const s = scene(t),
+    calls = [];
+  const props = {
+    items: photos,
+    columns: 8,
+    gap: 12,
+    borderRadius: 2000,
+    aspectRatio: 2,
+    onIndexChange: (v) => calls.push(v),
+    itemTemplate: ({ index, aspectRatio, borderRadius }) =>
+      h('Text', {}, index + ' ' + aspectRatio + ' ' + borderRadius),
+  };
+  await s.render(ui.NeuGallery, props);
+  await s.fire(s.by('Gallery'), 'onLayout', { nativeEvent: { layout: { width: 120 } } });
+  assert.equal(style(s.by('A')).width, 54);
+  queue = [];
+  try {
+    await s.render(ui.NeuGallery, { ...props, layout: 'mosaic', showCaptions: false });
+    const layers = s.all('AnimatedView');
+    assert.equal(layers[0].props.pointerEvents, 'none');
+    assert.equal(layers[0].props.importantForAccessibility, 'no-hide-descendants');
+    assert.ok(s.text().includes('2 2.5 1000'));
+    await act(async () => queue.at(-1).finish());
+    assert.deepEqual(
+      s.text().map((v) => v[0]),
+      ['0', '2', '1'],
+    );
+    await s.fire(s.by('C'));
+    assert.deepEqual(calls, [2]);
+  } finally {
+    queue = null;
+  }
+});
+const fileA = { uri: 'file:///a', name: 'A', size: 3 },
+  fileB = { uri: 'file:///b', name: 'B', size: 5 };
+const initialFiles = [{ file: fileA, id: 'file-1', state: 'selected', progress: 0 }];
+test('picker filters duplicate URIs, respects limits and avoids preexisting IDs', async (t) => {
+  const s = scene(t),
+    changes = [],
+    accepted = [],
+    errors = [];
+  await s.render(ui.NeuUploader, {
+    defaultFiles: initialFiles,
+    picker: {
+      pick: async (opts) => {
+        assert.deepEqual(opts, { multiple: true, type: ['*/*'] });
+        return [fileA, { uri: 'file:///bad', name: 'bad', size: 7 }, fileB];
+      },
+    },
+    maxBytes: 6,
+    onSelected: (v) => accepted.push(v),
+    onFilesChange: (v) => changes.push(v),
+    onRejected: (m) => errors.push(m),
+  });
+  await s.fire(s.by('Choose files'));
+  assert.deepEqual(accepted, [[fileB]]);
+  assert.deepEqual(errors, ['File rejected: bad']);
+  assert.deepEqual(
+    changes[0].map((x) => x.id),
+    ['file-1', 'file-2'],
+  );
+  await s.fire(s.by('Remove B'));
+  assert.deepEqual(changes.at(-1), initialFiles);
+});
+test('file picker cancellation, failure and stale completion when disabled are safe', async (t) => {
+  const s = scene(t);
+  let finish,
+    calls = 0;
+  const picker = {
+    pick: () =>
+      new Promise((resolve) => {
+        finish = resolve;
+        calls++;
+      }),
+  };
+  await s.render(ui.NeuUploader, { picker });
+  await s.fire(s.by('Choose files'));
+  assert.ok(s.by('Choose files').props.disabled);
+  await s.render(ui.NeuUploader, { disabled: true, picker });
+  await act(async () => finish([fileA]));
+  assert.ok(!s.by('Remove A'));
+  assert.equal(calls, 1);
+  await s.render(ui.NeuUploader, { picker: { pick: async () => null } });
+  await s.fire(s.by('Choose files'));
+  assert.ok(!s.by('Remove A'));
+  await s.render(ui.NeuUploader, {
+    picker: {
+      pick: async () => {
+        throw Error('Missing');
+      },
+    },
+  });
+  await s.fire(s.by('Choose files'));
+  assert.ok(s.text().includes('Missing'));
+});
+test('upload clamps values, allows retry, ignores progress after removal and aborts reused IDs', async (t) => {
+  const s = scene(t),
+    changes = [],
+    done = [];
+  let task;
+  const upload = (file, progress, signal) =>
+    new Promise((resolve, reject) => {
+      task = { progress, signal, resolve, reject };
+    });
+  const props = {
+    defaultFiles: initialFiles,
+    upload,
+    onFilesChange: (v) => changes.push(v),
+    onCompleted: (v) => done.push(v),
+  };
+  await s.render(ui.NeuUploader, props);
+  await s.fire(s.by('Upload A'));
+  await act(async () => task.progress(162));
+  assert.equal(changes.at(-1)[0].progress, 100);
+  await act(async () => task.reject(Error('offline')));
+  assert.ok(s.text().includes('offline'));
+  await s.fire(s.by('Upload A'));
+  await act(async () => task.resolve());
+  assert.deepEqual(done, [fileA]);
+  assert.ok(s.text().includes('Upload complete'));
+  await s.render(ui.NeuUploader, { ...props, files: initialFiles });
+  await s.fire(s.by('Upload A'));
+  await s.render(ui.NeuUploader, { ...props, files: [{ ...initialFiles[0], file: fileB }] });
+  assert.equal(task.signal.aborted, true);
+  const count = changes.length;
+  await act(async () => {
+    task.progress(70);
+    task.resolve();
+  });
+  assert.equal(changes.length, count);
+  await s.fire(s.by('Upload B'));
+  await s.fire(s.by('Remove B'));
+  assert.ok(task.signal.aborted);
+  await act(async () => task.resolve());
+  assert.deepEqual(done, [fileA]);
 });

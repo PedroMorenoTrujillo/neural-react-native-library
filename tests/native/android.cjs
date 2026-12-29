@@ -340,6 +340,53 @@ function dates() {
   tap('Previous week', '28-w06');
   tap('Visita', '28-s1');
 }
+function media() {
+  themes(29);
+  tap('Pause slideshow', 'Play slideshow');
+  shell('input', 'swipe', '856', '625', '230', '625', '330');
+  pause(690);
+  refresh();
+  expect('29-i1');
+  capture('29slide');
+  tap('Bosque', 'Zoom in');
+  capture('29viewer');
+  tap('Zoom in', '200%');
+  capture('29zoom');
+  tap('Zoom out', '100%');
+  tap('Next image', '3 / 3');
+  capture('29next');
+  tap('Close viewer', '29-i2');
+  tap('Error local', 'Image could not be loaded');
+  capture('29failure');
+  tap('Close viewer', '29-closed');
+  tap('Next', '30-ready');
+  themes(30);
+  tap('Rio', 'Zoom in');
+  capture('30view');
+  tap('Close viewer', '30-i2');
+  tap('Next', '31-ready');
+  themes(31);
+  tap('Upload local.png', '31-ok');
+  capture('31complete');
+  tap('Remove local.png', '31-f0');
+  capture('31empty');
+  const [l, t, r, b] = node('Choose files')
+    .match(/bounds="[^"]+"/)[0]
+    .match(/\d+/g)
+    .map(Number);
+  shell('input', 'tap', String((l + r) >> 1), String((t + b) >> 1));
+  pause(1250);
+  const foreground = shell('dumpsys', 'window')
+    .split('\n')
+    .find((l) => l.includes('mCurrentFocus'));
+  assert.ok(/documentsui/i.test(foreground ?? ''), 'Expected Android document picker');
+  shell('input', 'keyevent', 'KEYCODE_BACK');
+  pause(750);
+  refresh();
+  expect('31-f0');
+  assert.ok(node('Choose files').includes('enabled="true"'));
+  console.log('Native document picker cancelled');
+}
 function data() {
   themes(14);
   expect('Primero');
@@ -430,6 +477,7 @@ try {
   else if (process.argv.includes('--overlays')) overlays();
   else if (process.argv.includes('--surfaces')) surfaces();
   else if (process.argv.includes('--dates')) dates();
+  else if (process.argv.includes('--media')) media();
   else if (process.argv.includes('--data')) data();
   else if (process.argv.includes('--fields')) fields();
   else if (process.argv.includes('--motion')) motion();

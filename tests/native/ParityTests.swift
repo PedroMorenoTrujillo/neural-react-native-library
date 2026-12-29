@@ -322,6 +322,65 @@ final class ParityTests: XCTestCase {
         tap("Previous week","28-w06")
         tap("Visita","28-s1")
     }
+    func testMediaMotion() {
+        continueAfterFailure = false
+        app.launch()
+        tap("Pause slideshow","Play slideshow")
+        tap("Next image","29-i1")
+        Thread.sleep(forTimeInterval: 0.6)
+        app.buttons["Bosque"].firstMatch.tap()
+        check("Zoom in")
+        Thread.sleep(forTimeInterval: 0.6)
+        tap("Zoom in","200%")
+        Thread.sleep(forTimeInterval: 0.6)
+        tap("Zoom out","100%")
+        Thread.sleep(forTimeInterval: 0.6)
+        tap("Close viewer","Next")
+    }
+    func testMedia() {
+        continueAfterFailure = false
+        app.launch()
+        themes("29")
+        tap("Pause slideshow","Play slideshow")
+        let start = app.coordinate(withNormalizedOffset:CGVector(dx:0.76,dy:0.28))
+        start.press(forDuration:0.08,thenDragTo:app.coordinate(withNormalizedOffset:CGVector(dx:0.24,dy:0.28)))
+        check("29-i1")
+        capture("29slide")
+        app.buttons["Bosque"].firstMatch.tap()
+        check("Zoom in")
+        capture("29viewer")
+        tap("Zoom in","200%")
+        capture("29zoom")
+        tap("Zoom out","100%")
+        tap("Next image","3 / 3")
+        capture("29next")
+        tap("Close viewer","29-i2")
+        tap("Error local","Image could not be loaded")
+        capture("29failure")
+        tap("Close viewer","29-closed")
+        tap("Next","30-ready")
+        themes("30")
+        app.buttons["Rio"].firstMatch.tap()
+        check("Zoom in")
+        capture("30view")
+        tap("Close viewer","30-i2")
+        tap("Next","31-ready")
+        themes("31")
+        tap("Upload local.png","31-ok")
+        capture("31complete")
+        tap("Remove local.png","31-f0")
+        capture("31empty")
+        app.buttons["Choose files"].firstMatch.tap()
+        let cancel = app.buttons.matching(NSPredicate(format:"label IN %@",["Cancel","Cancelar","Close","Cerrar"])).firstMatch
+        XCTAssertTrue(cancel.waitForExistence(timeout:15))
+        cancel.tap()
+        check("31-f0")
+        let ready = XCTNSPredicateExpectation(predicate:NSPredicate { object, _ in
+            guard let button = object as? XCUIElement else { return false }
+            return button.isEnabled && button.isHittable
+        },object:app.buttons["Choose files"].firstMatch)
+        wait(for:[ready],timeout:6)
+    }
     func testData() {
         continueAfterFailure = false
         app.launch()

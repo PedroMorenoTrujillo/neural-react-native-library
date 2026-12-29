@@ -1,3 +1,5 @@
+import { pictures, sampleFiles, localUpload } from './media-samples';
+import { NeuCarousel, NeuImageViewer, NeuGallery, NeuUploader } from '@neural-ui/react-native';
 import { NeuCalendar, NeuDateInput, NeuScheduler } from '@neural-ui/react-native';
 import {
   NeuModal,
@@ -128,6 +130,7 @@ const agenda = [{ id: 'a', label: 'Cita', date: '2024-02-29', description: 'Dent
     },
     { id: '2', date: '2024-03-06', title: 'Salida', start: '08:15', end: '08:45' },
   ];
+const broken = [{ id: 'missing', label: 'Sin foto', uri: 'file:///neural-parity-missing.png' }];
 function Extended() {
   const [surface, show] = useState('');
   const overlay = (id) => ({ open: surface === id, onOpenChange: (o) => show(o ? id : '') });
@@ -516,6 +519,35 @@ function Extended() {
               onDateChange={(v) => hit('w' + v.slice(-2))}
             />
           </>
+        )}
+        {page === 29 && (
+          <>
+            <NeuCarousel
+              items={pictures}
+              autoplay
+              autoplayInterval={60000}
+              onIndexChange={(v) => hit('i' + v)}
+            />
+            <Pressable accessibilityRole="button" onPress={() => show('bad')}>
+              <Text style={{ color }}>Error local</Text>
+            </Pressable>
+            <NeuImageViewer {...overlay('bad')} items={broken} onClosed={() => hit('closed')} />
+          </>
+        )}
+        {page === 30 && (
+          <NeuGallery
+            items={pictures}
+            layout={dark ? 'mosaic' : 'grid'}
+            onIndexChange={(v) => hit('i' + v)}
+          />
+        )}
+        {page === 31 && (
+          <NeuUploader
+            defaultFiles={sampleFiles}
+            upload={localUpload}
+            onCompleted={() => hit('ok')}
+            onFilesChange={(v) => hit('f' + v.length)}
+          />
         )}
       </View>
     </NeuTheme>

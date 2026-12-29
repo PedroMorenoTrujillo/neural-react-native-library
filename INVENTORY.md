@@ -2,7 +2,7 @@
 
 Referencia [33e8f38](https://github.com/PedroMorenoTrujillo/neural-native/tree/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src) y catálogo de apps/showcase/src/app/catalogue-data.ts. Se cuentan entradas públicas, no etiquetas internas.
 
-69 de las 73 entradas del catálogo están implementadas y probadas en emulador Android y simulador iOS. Se completaron las 26 sencillas y 43 de las 47 difíciles. Quedan 4 pendientes.
+Las 73 entradas del catálogo tienen implementación y recorrido local en emulador Android y simulador iOS. Se incluyen 26 sencillas y 47 difíciles. [La matriz](MATRIX.md) distingue lo comprobado de las variantes pendientes.
 
 Theme está implementado como proveedor de esquema y tokens. Foundation se reutiliza parcialmente. Haptics incluye proveedor, control de frecuencia y adaptador opcional. Son tres módulos fuera del catálogo. TabPanel pertenece a Tabs.
 
@@ -63,7 +63,7 @@ Las sencillas permiten composición, formatos y acciones locales. Las difíciles
 | bottom-sheet | neu-bottom-sheet | 128 | Probado en Android e iOS |
 | confirm-dialog | neu-confirm-dialog | 68 | Probado en Android e iOS |
 | context-menu | neu-context-menu | 76 | Probado en Android e iOS |
-| image-viewer | neu-image-viewer | 309 | Pendiente |
+| image-viewer | neu-image-viewer | 309 | Probado en Android e iOS |
 | menu | neu-menu | 77 | Probado en Android e iOS |
 | modal | neu-modal | 131 | Probado en Android e iOS |
 | panel | neu-panel | 44 | Probado en Android e iOS |
@@ -116,7 +116,7 @@ Las sencillas permiten composición, formatos y acciones locales. Las difíciles
 | Entrada | Selector | Líneas | React Native |
 | --- | --- | ---: | --- |
 | calendar | neu-calendar | 457 | Probado en Android e iOS |
-| carousel | neu-carousel | 176 | Pendiente |
-| gallery | neu-gallery | 161 | Pendiente |
+| carousel | neu-carousel | 176 | Probado en Android e iOS |
+| gallery | neu-gallery | 161 | Probado en Android e iOS |
 | scheduler | neu-scheduler | 128 | Probado en Android e iOS |
-| uploader | neu-uploader | 244 | Pendiente |
+| uploader | neu-uploader | 244 | Probado en Android e iOS |

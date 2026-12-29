@@ -117,7 +117,7 @@
   },
   "input": {
     "states": "Teclado, límite, obligatorio, error y solo lectura.",
-    "limits": "Clickabilidad tras reactivar solo lectura en Android. Sin prueba física.",
+    "limits": "El campo de solo lectura vuelve de deshabilitado con enabled=false en ambos y clickable=false en React frente a true en Angular. El teclado permanece cerrado. No se fuerza disabled=false.",
     "perf": "Escena 10 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.6/33.8 y Angular 39.3/41.2. iOS React 32.7/33 y Angular 32.7/33.3. Muestra compartida, sin aislar el componente."
   },
   "textarea": {
@@ -166,7 +166,7 @@
   },
   "dashboard-grid": {
     "states": "Orden de tarjetas y área de acción tras intercambio.",
-    "limits": "Dos extremos derechos difieren en un píxel después de reordenar en Android.",
+    "limits": "Dos bordes de controles difieren un píxel tras intercambiar las tarjetas en Android. En la escena 15active cambian 424 píxeles de la captura.",
     "perf": "Escena 15 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 37.5/40.7 y Angular 35.0/41.8. iOS React 33.2/34.8 y Angular 32.8/33.7. Muestra compartida, sin aislar el componente."
   },
   "table": {
@@ -224,7 +224,8 @@
   },
   "context-menu": {
     "perf": "Escena 22 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.9/33.5 y Angular 32.9/50.2. iOS React 33.0/33.6 y Angular 33.2/34.6. Muestra compartida, sin aislar el componente.",
-    "states": "Pulsación breve, mantenida y botón de acciones, selección y cierre. En Android se observa un píxel en el borde inferior."
+    "states": "Pulsación breve, mantenida y botón de acciones, selección y cierre. En Android se observa un píxel en el borde inferior.",
+    "limits": "22long Android presenta 2273 píxeles distintos en contornos e iconos. Ver comparación de los tres menús."
   },
   "popover": {
     "perf": "Escena 22 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.9/33.5 y Angular 32.9/50.2. iOS React 33.0/33.6 y Angular 33.2/34.6. Muestra compartida, sin aislar el componente.",
@@ -236,11 +237,13 @@
   },
   "tree-select": {
     "perf": "Escena 23 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 30.0/34.8 y Angular 31.6/36.8. iOS React 32.9/34.5 y Angular 32.0/32.7. Muestra compartida, sin aislar el componente.",
-    "states": "Rama expandida, hoja inactiva, selección y devolución del valor. El cambio de tamaño se contrastó también con la corrección de Angular. En Android hay diferencias de un píxel."
+    "states": "Rama expandida, hoja inactiva, selección y devolución del valor. El cambio de tamaño se contrastó también con la corrección de Angular. En Android hay diferencias de un píxel.",
+    "limits": "23tree Android presenta 4889 píxeles distintos. El límite inferior de filas puede variar un píxel."
   },
   "cascade-select": {
     "perf": "Escena 23 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 30.0/34.8 y Angular 31.6/36.8. iOS React 32.9/34.5 y Angular 32.0/32.7. Muestra compartida, sin aislar el componente.",
-    "states": "Navegación por nivel, retroceso, hoja desactivada, ruta y selección. En Android difiere un píxel en algunos límites."
+    "states": "Navegación por nivel, retroceso, hoja desactivada, ruta y selección. En Android difiere un píxel en algunos límites.",
+    "limits": "23path Android presenta 3141 píxeles distintos. El límite inferior de filas puede variar un píxel."
   },
   "modal": {
     "states": "Título, cabecera y pie personalizados, cierre nativo o por acción, contenido no descartable. En iOS se editó Alias y se cerró con el teclado activo. Se midió el fundido en ambas plataformas.",
@@ -248,7 +251,8 @@
   },
   "confirm-dialog": {
     "states": "Intención danger, confirmación y cancelación, modo ocupado y confirmación sin cierre automático. En Android varía el último píxel del borde inferior.",
-    "perf": "Escena 24 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 33.2/34.9 y Angular 33.5/36.6. iOS React 33.6/34.3 y Angular 33.0/33.3. Muestra compartida, sin aislar el componente."
+    "perf": "Escena 24 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 33.2/34.9 y Angular 33.5/36.6. iOS React 33.6/34.3 y Angular 33.0/33.3. Muestra compartida, sin aislar el componente.",
+    "limits": "El límite inferior del diálogo difiere en un píxel en Android."
   },
   "bottom-sheet": {
     "states": "Alturas auto y md en dispositivos virtuales. Todas las alturas, umbral estricto de 80 puntos y cancelación del gesto en pruebas unitarias. Deslizamiento real de cabecera y botón de cierre.",
@@ -256,11 +260,13 @@
   },
   "sidebar": {
     "states": "Medición inicial, panel al 86 % y ancho completo, opción desactivada, cambio de destino y cierre. En Android los límites inferiores de tres filas varían un píxel.",
-    "perf": "Escena 25 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 34.0/34.7 y Angular 33.0/34.4. iOS React 33.2/34.8 y Angular 33.3/34.8. Muestra compartida, sin aislar el componente."
+    "perf": "Escena 25 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 34.0/34.7 y Angular 33.0/34.4. iOS React 33.2/34.8 y Angular 33.3/34.8. Muestra compartida, sin aislar el componente.",
+    "limits": "El límite inferior de las filas difiere en un píxel en Android."
   },
   "speed-dial": {
     "states": "Expansión, rotación, selección y exclusión del foco al cerrar. En iOS hay diferencias pequeñas de composición del rótulo desactivado.",
-    "perf": "Escena 26 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 33.5/34.8 y Angular 32.2/44.7. iOS React 33.6/34.9 y Angular 32.1/33.5. Muestra compartida, sin aislar el componente."
+    "perf": "Escena 26 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 33.5/34.8 y Angular 32.2/44.7. iOS React 33.6/34.9 y Angular 32.1/33.5. Muestra compartida, sin aislar el componente.",
+    "limits": "26dial iOS muestra 623 píxeles con diferencias de hasta diez niveles por canal en la etiqueta inactiva."
   },
   "toast": {
     "states": "Aviso neutral y success, cierre manual, acción y descarte. Se probó la sustitución del temporizador con reloj simulado.",
@@ -268,14 +274,35 @@
   },
   "calendar": {
     "states": "Febrero bisiesto y días adyacentes, años y meses, límites, agenda y alta/edición/baja sin mutar eventos. Prueba de 42 claves únicas en los extremos del año ISO.",
-    "perf": "Escena 27 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 33.2/35.8 y Angular 35.5/55.3. iOS React 33.1/34.1 y Angular 33.9/36.5. Muestra compartida, sin aislar el componente."
+    "perf": "Escena 27 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 33.2/35.8 y Angular 35.5/55.3. iOS React 33.1/34.1 y Angular 33.9/36.5. Muestra compartida, sin aislar el componente.",
+    "limits": "Al aparecer dentro de DateInput en Android, siete celdas deshabilitadas difieren en un píxel de altura."
   },
   "date-input": {
     "states": "Fecha vacía, teclado de selección por hoja inferior, cambio al 29 de febrero, límites, eventos de valor y toque, solo lectura y formato de respaldo. Se midió el fundido de la hoja.",
-    "perf": "Escena 28 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.9/34.1 y Angular 34.1/36.1. iOS React 33.3/34.5 y Angular 34.0/38.3. Muestra compartida, sin aislar el componente."
+    "perf": "Escena 28 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.9/34.1 y Angular 34.1/36.1. iOS React 33.3/34.5 y Angular 34.0/38.3. Muestra compartida, sin aislar el componente.",
+    "limits": "28sheet Android muestra 122 píxeles distintos en el tirador. En siete celdas del calendario el límite inferior difiere en un píxel."
   },
   "scheduler": {
     "states": "Orden cronológico y eventos inválidos, cambio de semana, selección, vaciado de agenda. Pruebas unitarias en 319 y 700 puntos y límites 0001 y 9999.",
     "perf": "Escena 28 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.9/34.1 y Angular 34.1/36.1. iOS React 33.3/34.5 y Angular 34.0/38.3. Muestra compartida, sin aislar el componente."
+  },
+  "carousel": {
+    "perf": "Escena 29 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 30.8/32.1 y Angular 43.1/52.2. iOS React 32.6/35.3 y Angular 40.1/60.8. Muestra compartida, sin aislar el componente.",
+    "states": "Escena 29. Pausa, cambio por arrastre, toque para abrir y cambio de índice desde el visor. Umbrales, cancelación, bucle, reproducción automática, carga tardía y movimiento reducido con reloj controlado.",
+    "limits": "La sonda temporal registra muestras de color y no puede detectar movimientos más breves que el intervalo de captura."
+  },
+  "image-viewer": {
+    "perf": "Escena 29 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 30.8/32.1 y Angular 43.1/52.2. iOS React 32.6/35.3 y Angular 40.1/60.8. Muestra compartida, sin aislar el componente.",
+    "states": "Escena 29. Apertura, zoom de 100 a 200 % y vuelta, siguiente foto, error de carga y cierre en Release. Pinza, límites e interrupción de gestos en pruebas unitarias.",
+    "limits": "Pinza probada con eventos simulados. La escena 29 mide el cambio de tema con el visor cerrado. No mide la decodificación ni el coste del zoom."
+  },
+  "gallery": {
+    "perf": "Escena 30 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 51.6/61 y Angular 80.9/89.3. iOS React 33.3/34.3 y Angular 37.0/52.3. Muestra compartida, sin aislar el componente.",
+    "states": "Escena 30. Cuadrícula clara y mosaico oscuro, abrir la tercera imagen y volver. Límites, plantillas e inaccesibilidad de la capa saliente en pruebas unitarias."
+  },
+  "uploader": {
+    "perf": "Escena 31 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 29.9/35.2 y Angular 33.2/39.8. iOS React 33.2/34.1 y Angular 32.7/34.4. Muestra compartida, sin aislar el componente.",
+    "states": "Escena 31. Archivo sintético, progreso y finalización locales, quitar y cancelar el selector nativo. Límites, duplicados, reintento, cancelación, respuesta tardía y errores con adaptadores de prueba.",
+    "limits": "Se abrió y canceló el selector del sistema. La selección positiva se simuló y no se envió ningún archivo a un servidor."
   }
 }

@@ -43,7 +43,7 @@ for (const file of rnProgram.getSourceFiles())
     for (const v of file.statements)
       if (ts.isInterfaceDeclaration(v) || ts.isTypeAliasDeclaration(v))
         interfaces.set(v.name.text, v);
-const cssVars = (s) => unique(all(s, /var\(\s*(--[\w-]+)(?:\s*,\s*[^)]*)?\)/g));
+const cssVars = (s) => unique(all(s, /var\(\s*(--[\w-]+)/g));
 const theme = Object.fromEntries(
   [...load('theme/theme.ts').matchAll(/\[style\.(--neu-[\w-]+)\]="([^"]+)"/g)].map(
     ([, name, v]) => [
@@ -116,9 +116,14 @@ function reactProps(name, src) {
       if (value) defaults.set('closeLabel', value[1]);
     }
   }
-  if (/use(?:Presentation|Open)\(props/.test(file.text)) {
+  if (/use(?:Presentation|Open|Media)\(props/.test(file.text)) {
     const value = read('src/presentation.tsx').match(/defaultOpen\s*=\s*(false|true)/);
     if (value) defaults.set('defaultOpen', value[1]);
+  }
+  if (file.text.includes('useMedia(props)')) {
+    const index = read('src/media.ts').match(/defaultIndex\s*=\s*(\d+)/);
+    if (index) defaults.set('defaultIndex', index[1]);
+    if (read('src/media.ts').includes('items = emptyImages')) defaults.set('items', '[]');
   }
   return checker.getPropertiesOfType(checker.getTypeAtLocation(iface)).map((p) => {
     const type = checker.typeToString(
@@ -141,7 +146,7 @@ const out = [],
 write('# Matriz de paridad de Neural Native\n');
 write(
   'Generada con ' +
-    code('node tests/audit.cjs ../neural-native') +
+    code('npm run build && node tests/audit.cjs ../neural-native') +
     ' desde ' +
     code(ref) +
     ' y los tipos de este checkout. Las ramas de corrección se indican por separado. Una coincidencia de nombres o de una escena no certifica el resto de variantes. Ver [medidas y diferencias](PARITY.md).\n',
@@ -149,21 +154,87 @@ write(
 write(
   'El símbolo ! indica un argumento obligatorio. Los valores tras = proceden de señales o parámetros desestructurados. Los valores resueltos dentro de hooks se consultan en el enlace de implementación. La lista CSS incluye reglas locales y clases usadas de mobile.css. Las fórmulas de tema describen la equivalencia que se debe comprobar en React. El listado de lecturas directas de tokens puede excluir estilos heredados o calculados.\n',
 );
-write('## Contrato de tema\n\n| Variable Angular | Fórmula en unidades lógicas |\n| --- | --- |');
-for (const [k, v] of Object.entries(theme)) write('| ' + code(k) + ' | ' + code(v) + ' |');
+// Compare literal defaults in both sources without executing code from the reference repository.
+function defaults(source) {
+  const result = {};
+  for (const statement of parse('tokens.ts', source).statements) {
+    if (!ts.isVariableStatement(statement)) continue;
+    for (const { name, initializer } of statement.declarationList.declarations) {
+      const id = name.getText();
+      if (!['NEU_LIGHT_TOKENS', 'NEU_DARK_TOKENS'].includes(id)) continue;
+      const values = {};
+      for (const p of initializer.arguments[0].properties) {
+        if (ts.isSpreadAssignment(p) && result[p.expression.getText()])
+          Object.assign(values, result[p.expression.getText()]);
+        else if (ts.isPropertyAssignment(p) && ts.isStringLiteral(p.initializer))
+          values[p.name.getText()] = p.initializer.text;
+        else if (ts.isPropertyAssignment(p) && ts.isNumericLiteral(p.initializer))
+          values[p.name.getText()] = Number(p.initializer.text);
+        else throw Error('Review token initializer ' + p.getText());
+      }
+      result[id] = values;
+    }
+  }
+  return result;
+}
+const assert = require('node:assert/strict');
+const reference = defaults(load('foundation/index.ts'));
+const foundation = require('../dist/foundation.js');
+assert.deepEqual(defaults(read('src/foundation.ts')), reference);
+const palettes = ['NEU_LIGHT_TOKENS', 'NEU_DARK_TOKENS'].map((name) => {
+  assert.deepEqual(
+    foundation[name],
+    reference[name],
+    'Rebuild with npm run build before checking tokens',
+  );
+  return reference[name];
+});
+function resolveBinding(expression, tokens) {
+  const ink = expression.match(/^neuTonePalette\(t, "(\w+)"\)\.ink$/);
+  if (ink) return foundation.neuTonePalette(tokens, ink[1]).ink;
+  const match = expression.match(/^(\w+)(?: \* ([.\d]+)(?: \/ ([.\d]+))?)?$/);
+  if (!match || !(match[1] in tokens)) throw Error('Missing binding ' + expression);
+  const value = tokens[match[1]];
+  return match[2] ? (value * Number(match[2])) / Number(match[3] || 1) : value;
+}
+write('## Contrato de tema\n');
+write(
+  'Las dos paletas literales de Angular y React coinciden. Las columnas muestran el resultado esperado al resolver cada fórmula con los valores por defecto. Las tintas se calculan con neuTonePalette de React. La tabla no mide el estilo final de cada nodo.\n',
+);
+write(
+  '| Variable Angular | Fórmula en unidades lógicas | Claro | Oscuro |\n| --- | --- | --- | --- |',
+);
+for (const [k, v] of Object.entries(theme))
+  write('| ' + [k, v, ...palettes.map((t) => resolveBinding(v, t))].map(code).join(' | ') + ' |');
+write('\nOtros tokens base sin variable CSS directa\n');
+write('| Propiedad | Claro | Oscuro |\n| --- | --- | --- |');
+for (const k of Object.keys(palettes[0]).filter((k) => !Object.values(theme).includes(k)))
+  write('| ' + [k, ...palettes.map((t) => t[k])].map(code).join(' | ') + ' |');
 write('\n## Catálogo\n');
 for (const { entry, scene, react, selector } of entries)
   write('- [' + react + '](#' + entry + ') · ' + scene);
 const mobile = load('foundation/mobile.css').replace(/\/\*[\s\S]*?\*\//g, '');
 const evidence = require('./native/evidence.json');
+const names = entries.map((e) => e.entry).sort();
+assert.deepEqual(names, Object.keys(evidence).sort(), 'Every catalog entry needs evidence');
+assert.deepEqual(
+  names,
+  Object.keys(require('../package.json').exports)
+    .filter((p) => !['.', './theme', './foundation', './haptics'].includes(p))
+    .map((p) => p.slice(2))
+    .sort(),
+  'Missing public export or test fixture',
+);
 for (const { entry, scene, react, selector } of entries) {
-  const rev = ['calendar', 'date-input', 'scheduler'].includes(entry)
-    ? '6f8e743'
-    : entry === 'spinner'
-      ? '16eef02'
-      : entry === 'tabs'
-        ? '77955cd'
-        : ref;
+  const rev = ['carousel', 'gallery', 'image-viewer'].includes(entry)
+    ? '1db8482'
+    : ['calendar', 'date-input', 'scheduler'].includes(entry)
+      ? '6f8e743'
+      : entry === 'spinner'
+        ? '16eef02'
+        : entry === 'tabs'
+          ? '77955cd'
+          : ref;
   const name = entry + '/' + entry + '.ts',
     own = load(name, rev),
     anchored = own.includes('NeuAnchoredOverlay'),
@@ -172,6 +243,7 @@ for (const { entry, scene, react, selector } of entries) {
     jsx = [
       read(src),
       ...(anchored ? [read('src/anchored-overlay.tsx')] : []),
+      ...(read(src).includes("'./media'") ? [read('src/media.ts')] : []),
       ...['choice-field', 'menu-options', 'presentation']
         .filter((n) => read(src).includes("'./" + n + "'"))
         .map((n) => read('src/' + n + '.tsx')),
@@ -248,13 +320,13 @@ for (const { entry, scene, react, selector } of entries) {
     ...all(css, /transition\s*:\s*([^;}]+)/g),
     ...all(
       text,
-      /\b(neuPresence|Animated\.\w+|Easing\.\w+|reduceMotion|neuCollapse|touch\w+|setResponder|onResponder\w+)\b/g,
+      /\b(neuPresence|neuCrossfade|Animated\.\w+|Easing\.\w+|reduceMotion|neuCollapse|touch\w+|setResponder|onResponder\w+)\b/g,
     ),
   ]);
   const refs = unique(
     all(
       jsx,
-      /\b(usePresence|useButtonOpacity|useReducedMotion|Animated\.\w+|Easing\.\w+|onResponder\w+|onTouch\w+|onPress\w*|Collapse|Action)\b/g,
+      /\b(usePresence|useCrossfade|useButtonOpacity|useReducedMotion|Animated\.\w+|Easing\.\w+|onResponder\w+|onTouch\w+|onPress\w*|Collapse|Action)\b/g,
     ),
   );
   const children = entries.filter(
@@ -279,6 +351,12 @@ for (const { entry, scene, react, selector } of entries) {
       code(rev === ref ? ref.slice(0, 7) : rev) +
       '\n',
   );
+  if (['accordion', 'panel', 'alert'].includes(entry))
+    write('- Prueba temporal de plegado con la rama local `feature/collapse-focus` (`a4c994c`).');
+  if (entry === 'carousel')
+    write(
+      '- La prueba de gestos incluye además la rama local `feature/carousel-swipe-preview` (`4da033c`).',
+    );
   if (anchored)
     write(
       '- Superficie compartida de Angular en la rama local `feature/anchored-opacity` (`c2e22e5`). El fundido se aplica al contenedor fijo en esa rama y a la ventana emergente en React.',
@@ -310,6 +388,14 @@ for (const { entry, scene, react, selector } of entries) {
       ),
   );
 
+  const dynamicStyles = unique(
+    [...text.matchAll(/\[style(?:\.([\w-]+))?\]="([^"]+)"/g)].map(
+      (m) => (m[1] ?? 'style') + ' = ' + m[2],
+    ),
+  );
+  if (dynamicStyles.length) write('- Estilos enlazados en Angular ' + seq(dynamicStyles));
+  for (const token of tokens)
+    if (!theme[token]) throw Error('Missing theme formula ' + entry + ' ' + token);
   write('- Lecturas React ' + seq(local) + ' · módulos ' + seq(shared));
   write('- Dependencias Angular ' + seq(deps));
   write('- Eventos y accesibilidad Angular ' + seq([...actions, ...modes]));
@@ -328,6 +414,8 @@ for (const { entry, scene, react, selector } of entries) {
     '- Límites ' +
       (scan?.limits ?? 'Quedan variantes sin medir y dispositivos físicos sin probar.'),
   );
+  if (!scan?.perf || !scan.states || events.some((e) => e.endsWith('→ revisar')))
+    throw Error('Incomplete review ' + entry);
   if (!cls || !inputs.length || !props.length) throw Error('Missing API ' + entry);
 }
 const doc = out.join('\n') + '\n';

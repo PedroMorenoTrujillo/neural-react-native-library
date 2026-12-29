@@ -19,7 +19,7 @@ export function Download() {
 
 Los menús y selectores leen los márgenes de `SafeAreaProvider` de `react-native-safe-area-context`. Sin proveedor usan la separación mínima de Angular de 16 puntos.
 
-Cada componente se exporta por la raíz y por su ruta corta, por ejemplo `@neural-ui/react-native/progress-bar`. React, React Native y react-native-svg son dependencias pares. Las pruebas usan React 19.3.1, React Native 0.88.2 y Expo 58.1.2.
+Cada componente se exporta por la raíz y por su ruta corta, por ejemplo `@neural-ui/react-native/progress-bar`. Las dependencias pares son React, React Native, react-native-svg, react-native-safe-area-context y expo-document-picker. Las pruebas usan React 19.3.1, React Native 0.88.2 y Expo 58.1.2.
 
 ## Contrato de los componentes base
 
@@ -118,6 +118,12 @@ La [matriz por componente](MATRIX.md) relaciona entradas, salidas, modelos, refe
 ## Calendario y agenda
 
 `NeuCalendar` y `NeuDateInput` reciben fechas locales `YYYY-MM-DD`. `NeuCalendar` también admite `month` en formato `YYYY-MM`. Las solicitudes de edición devuelven el evento original para que lo actualice la aplicación. `NeuScheduler` admite `day`, `week` o `auto` y horas locales `HH:mm`.
+
+## Imágenes y archivos
+
+- `NeuCarousel`, `NeuGallery` y `NeuImageViewer` comparten `items` con `id`, `label` y `uri`. El índice parte de cero. Se puede controlar con `index` y `onIndexChange` o inicializar mediante `defaultIndex`. Para la visibilidad se usan `open`, `onOpenChange` y `defaultOpen`.
+- El carrusel espera 4000 ms entre imágenes si se activa `autoplay`. Las preferencias de movimiento reducido, la pausa manual, el visor abierto y el contacto táctil suspenden el avance. La galería admite `grid`, `mosaic` y funciones de contenido o pie.
+- `NeuUploader` utiliza `expo-document-picker` o el adaptador `picker`. La aplicación proporciona `upload(file, progress, signal)` y decide el destino. El límite inicial es de diez archivos y 10 MiB por archivo. El selector requiere una compilación nativa con el módulo instalado.
 
 ## Desarrollo
 

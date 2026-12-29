@@ -1,3 +1,8 @@
+import { pictures, sampleFiles, localUpload } from './media-samples';
+import { NeuCarouselComponent } from '@neural-ui/native/carousel';
+import { NeuImageViewerComponent } from '@neural-ui/native/image-viewer';
+import { NeuGalleryComponent } from '@neural-ui/native/gallery';
+import { NeuUploaderComponent } from '@neural-ui/native/uploader';
 import { NeuCalendarComponent } from '@neural-ui/native/calendar';
 import { NeuDateInputComponent } from '@neural-ui/native/date-input';
 import { NeuSchedulerComponent } from '@neural-ui/native/scheduler';
@@ -52,6 +57,10 @@ import { NeuThemeComponent } from '@neural-ui/native/theme';
 @Component({
   selector: 'extended-case',
   imports: [
+    NeuCarouselComponent,
+    NeuImageViewerComponent,
+    NeuGalleryComponent,
+    NeuUploaderComponent,
     NeuCalendarComponent,
     NeuDateInputComponent,
     NeuSchedulerComponent,
@@ -441,6 +450,36 @@ import { NeuThemeComponent } from '@neural-ui/native/theme';
           (selected)="hit('s' + $event.id)"
           (dateChange)="hit('w' + $event.slice(-2))"
         />
+      }
+      @if (page() === 29) {
+        <neu-carousel
+          [items]="pictures"
+          [autoplay]="true"
+          [autoplayInterval]="60000"
+          (indexChange)="hit('i' + $event)"
+        /><pressable accessibilityRole="button" (press)="surface.set('bad')"
+          ><text [style.color]="color()">Error local</text></pressable
+        ><neu-image-viewer
+          [open]="surface() === 'bad'"
+          (openChange)="surface.set('')"
+          [items]="broken"
+          (closed)="hit('closed')"
+        />
+      }
+      @if (page() === 30) {
+        <neu-gallery
+          [items]="pictures"
+          [layout]="dark() ? 'mosaic' : 'grid'"
+          (indexChange)="hit('i' + $event)"
+        />
+      }
+      @if (page() === 31) {
+        <neu-uploader
+          [files]="sampleFiles"
+          [upload]="localUpload"
+          (completed)="hit('ok')"
+          (filesChange)="hit('f' + $event.length)"
+        />
       }</view
   ></neu-theme>`,
   styles: `
@@ -473,6 +512,12 @@ import { NeuThemeComponent } from '@neural-ui/native/theme';
   `,
 })
 class ParityCase {
+  readonly pictures = pictures;
+  readonly sampleFiles = sampleFiles;
+  readonly localUpload = localUpload;
+  readonly broken = [
+    { id: 'missing', label: 'Sin foto', uri: 'file:///neural-parity-missing.png' },
+  ];
   readonly agenda = [{ id: 'a', label: 'Cita', date: '2024-02-29', description: 'Dentista' }];
   readonly meetings = [
     {

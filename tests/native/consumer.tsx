@@ -129,6 +129,15 @@ export function Fields() {
       <UI.NeuCalendar />
       <UI.NeuDateInput label="Date" />
       <UI.NeuScheduler events={[]} />
+      <UI.NeuGallery itemTemplate={({ item, index }) => item.label + index} />
+      <UI.NeuImageViewer />
+      <UI.NeuCarousel defaultIndex={0} onIndexChange={(index) => index.toFixed()} />
+      <UI.NeuUploader
+        picker={{ pick: async ({ multiple }) => (multiple ? [] : null) }}
+        upload={async (file, progress, signal) => {
+          if (file.uri && !signal.aborted) progress(100);
+        }}
+      />
     </>
   );
 }

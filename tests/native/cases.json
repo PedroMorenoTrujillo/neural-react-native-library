@@ -233,5 +233,35 @@
         "react": "NeuInlineEditor"
       }
     ]
+  },
+  {
+    "scene": 12,
+    "components": [
+      {
+        "entry": "autocomplete",
+        "selector": "neu-autocomplete",
+        "react": "NeuAutocomplete"
+      },
+      {
+        "entry": "listbox",
+        "selector": "neu-listbox",
+        "react": "NeuListbox"
+      }
+    ]
+  },
+  {
+    "scene": 13,
+    "components": [
+      {
+        "entry": "command-palette",
+        "selector": "neu-command-palette",
+        "react": "NeuCommandPalette"
+      },
+      {
+        "entry": "filter-bar",
+        "selector": "neu-filter-bar",
+        "react": "NeuFilterBar"
+      }
+    ]
   }
 ]

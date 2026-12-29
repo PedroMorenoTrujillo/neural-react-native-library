@@ -107,3 +107,20 @@ export function Fields() {
 }
 // @ts-expect-error A mask needs a pattern.
 const noPattern = <UI.NeuInputMask label="Date" />;
+
+export function SearchControls() {
+  return (
+    <>
+      <UI.NeuCommandPalette commands={options} onCommandAction={(c) => c.id} />
+      <UI.NeuAutocomplete options={options} label="Choice" />
+      <UI.NeuListbox
+        label="List"
+        options={options}
+        itemTemplate={({ item }) => <NeuBadge label={item.label} />}
+      />
+      <UI.NeuFilterBar options={options} />
+    </>
+  );
+}
+// @ts-expect-error Listbox always takes an array.
+const wrongList = <UI.NeuListbox label="List" value="a" />;

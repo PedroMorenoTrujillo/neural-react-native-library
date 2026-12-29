@@ -1,3 +1,9 @@
+import {
+  NeuCommandPalette,
+  NeuListbox,
+  NeuAutocomplete,
+  NeuFilterBar,
+} from '@neural-ui/react-native';
 import { registerRootComponent } from 'expo';
 import { useState } from 'react';
 import { Text, View, Pressable } from 'react-native';
@@ -10,6 +16,21 @@ import {
   NeuNumberInput,
   NeuInlineEditor,
 } from '@neural-ui/react-native';
+const cities = [
+  { id: 'p', label: 'Paris' },
+  { id: 'r', label: 'Roma' },
+  { id: 'v', label: 'Viena', disabled: true },
+];
+const colors = [
+  { id: 'a', label: 'Azul', description: 'Agua' },
+  { id: 'b', label: 'Rojo', disabled: true },
+  { id: 'c', label: 'Verde' },
+  { id: 'c', label: 'Duplicado' },
+];
+const cmds = [
+  { id: 'f', label: 'Fácil', detail: 'Entrada', keywords: ['Abrir'] },
+  { id: 's', label: 'Salir', disabled: true },
+];
 function Extended() {
   const [page, setPage] = useState(START_SCENE),
     [dark, setDark] = useState(false),
@@ -90,6 +111,43 @@ function Extended() {
               onEditingChange={(v) => hit(v ? 'edit' : 'idle')}
               onSaved={(v) => hit('s' + v)}
               onCancelled={() => hit('cancel')}
+            />
+          </>
+        )}
+        {page === 12 && (
+          <>
+            <NeuAutocomplete
+              label="Ciudad"
+              options={cities}
+              onValueChange={(v) => hit('city' + v)}
+              hint="Elige una ciudad"
+            />
+            <NeuListbox
+              label="Colores"
+              options={colors}
+              appearance={dark ? 'plain' : 'cards'}
+              multiple
+              defaultValue={['a']}
+              onValueChange={(ids) => hit('list' + ids.join(''))}
+            />
+          </>
+        )}
+        {page === 13 && (
+          <>
+            <NeuCommandPalette
+              commands={cmds}
+              searchLabel="Comando"
+              placeholder="Filtrar"
+              onQueryChange={(v) => hit('q' + v.toLowerCase())}
+              onCommandAction={(c) => hit(c.id)}
+            />
+            <NeuFilterBar
+              label="Colores"
+              options={colors}
+              searchLabel="Buscar"
+              clearLabel="Limpiar"
+              onValueChange={(ids) => hit('f' + ids.join(''))}
+              onQueryChange={(v) => hit('b' + v)}
             />
           </>
         )}

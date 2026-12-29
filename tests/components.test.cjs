@@ -965,3 +965,95 @@ test('inline editor preserves a required draft, cancels and emits successful edi
   await s.fire(s.by('Save'));
   assert.deepEqual(events, [true, false, 'cancel', true, 'Ada', 'touch', false, 'saved Ada']);
 });
+
+test('listbox de-duplicates and lets explicit content take precedence without losing the accessible press', async (t) => {
+  const s = scene(t),
+    events = [];
+  const p = {
+    label: 'Pick',
+    options: [...items, items[0]],
+    multiple: true,
+    defaultValue: ['a'],
+    onValueChange: (v) => events.push(v),
+    onSelected: (v) => events.push(v),
+    onTouch: () => events.push('touch'),
+    children: ({ item }) => h('Text', null, 'child ' + item.id),
+    itemTemplate: ({ item, index, selected, disabled }) =>
+      h('Text', null, [item.label, index, selected, disabled].join(':')),
+  };
+  await s.render(ui.NeuListbox, p);
+  assert.equal(s.all('Pressable').length, 3);
+  assert.ok(s.text().includes('Alpha:0:true:false'));
+  assert.ok(s.text().includes('Beta:1:false:true'));
+  assert.equal(s.by('Alpha').props.accessibilityRole, 'checkbox');
+  await s.fire(s.by('Beta'));
+  await s.fire(s.by('Charlie'));
+  await s.fire(s.by('Alpha'));
+  assert.deepEqual(events, [['a', 'c'], 'c', 'touch', ['c'], 'a', 'touch']);
+  await s.render(ui.NeuListbox, { ...p, readonly: true, itemTemplate: undefined });
+  assert.ok(s.text().includes('child a'));
+  await s.fire(s.by('Alpha'));
+  assert.equal(events.length, 6);
+});
+test('autocomplete separates a pending query from the selected id and accepts a parent reset', async (t) => {
+  const s = scene(t),
+    events = [],
+    p = {
+      label: 'City',
+      options: items,
+      minLength: 2,
+      onValueChange: (v) => events.push(v),
+      onTouch: () => events.push('touch'),
+    };
+  const enter = (v) => s.fire(s.all('TextInput')[0], 'onChangeText', v);
+  await s.render(ui.NeuAutocomplete, p);
+  await enter('a');
+  assert.ok(!s.by('Alpha'));
+  await enter('Al');
+  await s.fire(s.by('Alpha'));
+  assert.deepEqual(events, ['a', 'touch']);
+  assert.equal(s.all('TextInput')[0].props.value, 'Alpha');
+  await enter('zz');
+  assert.ok(s.text().includes('No matches'));
+  assert.equal(events.at(-1), '');
+  await s.render(ui.NeuAutocomplete, { ...p, value: 'c' });
+  assert.equal(s.all('TextInput')[0].props.value, 'Charlie');
+  assert.ok(!s.text().includes('No matches'));
+});
+test('command palette matches every normalized word and passes the original command', async (t) => {
+  const s = scene(t),
+    first = { id: 'a', label: 'Fácil', detail: 'Acción', keywords: ['Abrir'] },
+    events = [];
+  await s.render(ui.NeuCommandPalette, {
+    commands: [first, { id: 'b', label: 'Blocked', disabled: true }],
+    onCommandAction: (c) => events.push(c),
+  });
+  await s.fire(s.by('Blocked'));
+  const enter = (q) => s.fire(s.by('Search commands'), 'onChangeText', q);
+  await enter(' ABRIR fac accion ');
+  assert.ok(!s.by('Blocked'));
+  await s.fire(s.by('Fácil'));
+  assert.equal(events.length, 1);
+  assert.equal(events[0], first);
+  await enter('not there');
+  assert.equal(s.all('Text').at(-1).props.accessibilityLiveRegion, 'polite');
+});
+test('filter bar tracks text, focus, selected chips and ordered clear', async (t) => {
+  const s = scene(t),
+    events = [];
+  await s.render(ui.NeuFilterBar, {
+    options: [...items, items[0]],
+    onQueryChange: (q) => events.push(q),
+    onValueChange: (v) => events.push(v),
+  });
+  assert.ok(s.by('Clear filters').props.disabled);
+  await s.fire(s.by('Search'), 'onFocus');
+  assert.ok(s.all('View').some((n) => style(n).borderWidth === 2 && style(n).padding === 11));
+  await s.fire(s.by('Search'), 'onChangeText', 'abc');
+  await s.fire(s.by('Search'), 'onBlur');
+  await s.fire(s.by('Beta'));
+  await s.fire(s.by('Alpha'));
+  await s.fire(s.by('Clear filters'));
+  assert.deepEqual(events, ['abc', ['a'], [], '']);
+  assert.ok(s.by('Clear filters').props.disabled);
+});

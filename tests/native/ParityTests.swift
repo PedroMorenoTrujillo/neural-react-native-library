@@ -69,6 +69,25 @@ final class ParityTests: XCTestCase {
         enter(app.textFields["Código"],"1234","11-m1234")
         XCTAssertEqual(app.textFields["Código"].value as? String,"12-34")
     }
+    func testSearch(){
+        continueAfterFailure = false
+        app.launch()
+        themes("12")
+        XCTAssertFalse(element("Duplicado").exists)
+        tap("Verde","12-listac")
+        capture("12selected")
+        enter(app.textFields["Ciudad"],"pa","Paris")
+        XCTAssertFalse(element("Roma").exists)
+        tap("Paris","12-cityp")
+        tap("Next","13-ready")
+        themes("13")
+        tap("Azul","13-fa")
+        capture("13selected")
+        tap("Limpiar","13-f")
+        enter(app.textFields["Comando"],"fac","13-qfac")
+        XCTAssertFalse(element("Salir").exists)
+        tap("Fácil","13-f")
+    }
     func testCollapse() {
         continueAfterFailure = false
         app.launch()

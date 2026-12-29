@@ -1,3 +1,7 @@
+import { NeuCommandPaletteComponent } from '@neural-ui/native/command-palette';
+import { NeuListboxComponent } from '@neural-ui/native/listbox';
+import { NeuAutocompleteComponent } from '@neural-ui/native/autocomplete';
+import { NeuFilterBarComponent } from '@neural-ui/native/filter-bar';
 import 'expo';
 import { Component, signal } from '@angular/core';
 import { AppRegistry, Image, Platform, processColor } from 'react-native';
@@ -15,6 +19,10 @@ import { NeuThemeComponent } from '@neural-ui/native/theme';
 @Component({
   selector: 'extended-case',
   imports: [
+    NeuCommandPaletteComponent,
+    NeuListboxComponent,
+    NeuAutocompleteComponent,
+    NeuFilterBarComponent,
     View,
     Text,
     Pressable,
@@ -89,6 +97,39 @@ import { NeuThemeComponent } from '@neural-ui/native/theme';
           (saved)="hit('s' + $event)"
           (cancelled)="hit('cancel')"
         />
+      }
+      @if (page() === 12) {
+        <neu-autocomplete
+          label="Ciudad"
+          [options]="cities"
+          (valueChange)="hit('city' + $event)"
+          hint="Elige una ciudad"
+        />
+        <neu-listbox
+          label="Colores"
+          [options]="colors"
+          [appearance]="dark() ? 'plain' : 'cards'"
+          [multiple]="true"
+          [value]="['a']"
+          (valueChange)="hit('list' + $event.join(''))"
+        />
+      }
+      @if (page() === 13) {
+        <neu-command-palette
+          [commands]="cmds"
+          searchLabel="Comando"
+          placeholder="Filtrar"
+          (queryChange)="hit('q' + $event.toLowerCase())"
+          (commandAction)="hit($event.id)"
+        />
+        <neu-filter-bar
+          label="Colores"
+          [options]="colors"
+          searchLabel="Buscar"
+          clearLabel="Limpiar"
+          (valueChange)="hit('f' + $event.join(''))"
+          (queryChange)="hit('b' + $event)"
+        />
       }</view
   ></neu-theme>`,
   styles: `
@@ -121,6 +162,21 @@ import { NeuThemeComponent } from '@neural-ui/native/theme';
   `,
 })
 class ParityCase {
+  readonly cities = [
+    { id: 'p', label: 'Paris' },
+    { id: 'r', label: 'Roma' },
+    { id: 'v', label: 'Viena', disabled: true },
+  ];
+  readonly colors = [
+    { id: 'a', label: 'Azul', description: 'Agua' },
+    { id: 'b', label: 'Rojo', disabled: true },
+    { id: 'c', label: 'Verde' },
+    { id: 'c', label: 'Duplicado' },
+  ];
+  readonly cmds = [
+    { id: 'f', label: 'Fácil', detail: 'Entrada', keywords: ['Abrir'] },
+    { id: 's', label: 'Salir', disabled: true },
+  ];
   readonly page = signal(START_SCENE);
   readonly result = signal('ready');
   readonly dark = signal(false);

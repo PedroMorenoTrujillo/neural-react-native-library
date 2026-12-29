@@ -163,6 +163,22 @@
     "./inline-editor": {
       "types": "./dist/inline-editor.d.ts",
       "default": "./dist/inline-editor.js"
+    },
+    "./command-palette": {
+      "types": "./dist/command-palette.d.ts",
+      "default": "./dist/command-palette.js"
+    },
+    "./listbox": {
+      "types": "./dist/listbox.d.ts",
+      "default": "./dist/listbox.js"
+    },
+    "./autocomplete": {
+      "types": "./dist/autocomplete.d.ts",
+      "default": "./dist/autocomplete.js"
+    },
+    "./filter-bar": {
+      "types": "./dist/filter-bar.d.ts",
+      "default": "./dist/filter-bar.js"
     }
   },
   "files": [

@@ -2,7 +2,7 @@
 
 Referencia [33e8f38](https://github.com/PedroMorenoTrujillo/neural-native/tree/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src) y catálogo de apps/showcase/src/app/catalogue-data.ts. Se cuentan entradas públicas, no etiquetas internas.
 
-35 de las 73 entradas del catálogo están implementadas y probadas en emulador Android y simulador iOS. Se completaron las 26 sencillas y 9 de las 47 difíciles. Quedan 38 pendientes.
+39 de las 73 entradas del catálogo están implementadas y probadas en emulador Android y simulador iOS. Se completaron las 26 sencillas y 13 de las 47 difíciles. Quedan 34 pendientes.
 
 Theme está implementado como proveedor de esquema y tokens. Foundation se reutiliza parcialmente. Haptics incluye proveedor, control de frecuencia y adaptador opcional. Son tres módulos fuera del catálogo. TabPanel pertenece a Tabs.
 
@@ -78,11 +78,11 @@ Las sencillas permiten composición, formatos y acciones locales. Las difíciles
 
 | Entrada | Selector | Líneas | React Native |
 | --- | --- | ---: | --- |
-| autocomplete | neu-autocomplete | 97 | Pendiente |
+| autocomplete | neu-autocomplete | 97 | Probado en Android e iOS |
 | cascade-select | neu-cascade-select | 109 | Pendiente |
-| command-palette | neu-command-palette | 69 | Pendiente |
+| command-palette | neu-command-palette | 69 | Probado en Android e iOS |
 | date-input | neu-date-input | 101 | Pendiente |
-| filter-bar | neu-filter-bar | 86 | Pendiente |
+| filter-bar | neu-filter-bar | 86 | Probado en Android e iOS |
 | inline-editor | neu-inline-editor | 113 | Probado en Android e iOS |
 | input | neu-input | 91 | Probado en Android e iOS |
 | input-mask | neu-input-mask | 90 | Probado en Android e iOS |
@@ -101,7 +101,7 @@ Las sencillas permiten composición, formatos y acciones locales. Las difíciles
 | dashboard-grid | ng-template[neuDashboardTile], neu-dashboard-grid | 86 | Pendiente |
 | data-view | neu-data-view | 164 | Pendiente |
 | kanban | neu-kanban | 118 | Pendiente |
-| listbox | neu-listbox | 94 | Pendiente |
+| listbox | neu-listbox | 94 | Probado en Android e iOS |
 | notification-center | neu-notification-center | 74 | Pendiente |
 | pick-list | neu-pick-list | 147 | Pendiente |
 | section-list | neu-section-list | 121 | Pendiente |

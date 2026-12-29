@@ -128,6 +128,23 @@ function fields() {
   typeAt(0, '1234', '11-m1234');
   expect('12-34');
 }
+function search() {
+  themes(12);
+  assert.ok(!node('Duplicado'));
+  tap('Verde', '12-listac');
+  capture('12selected');
+  typeAt(0, 'pa', 'Paris');
+  assert.ok(!node('Roma'));
+  tap('Paris', '12-cityp');
+  tap('Next', '13-ready');
+  themes(13);
+  tap('Azul', '13-fa');
+  capture('13selected');
+  tap('Limpiar', '13-f');
+  typeAt(0, 'fac', '13-qfac');
+  assert.ok(!node('Salir'));
+  tap('Fácil', '13-f');
+}
 function motion() {
   tap('Motion', '7-ready');
   expect('Una opción disponible');
@@ -177,7 +194,8 @@ function motion() {
 try {
   shell('am', 'start', '-S', '-n', 'dev.neural.parity/.MainActivity');
   pause(1200);
-  if (process.argv.includes('--fields')) fields();
+  if (process.argv.includes('--search')) search();
+  else if (process.argv.includes('--fields')) fields();
   else if (process.argv.includes('--motion')) motion();
   else
     for (let i = 0; i < actions.length; i++) {

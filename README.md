@@ -72,6 +72,13 @@ Los campos admiten `value`, `defaultValue` y `onValueChange`. `onTouch` sigue el
 - `NeuNumberInput` conserva la escritura parcial mientras se edita. El modelo numérico respeta `min`, `max` y `step`, incluidos los extremos fuera de la cuadrícula.
 - `NeuInlineEditor` mantiene un borrador separado, con `editing`, `onEditingChange`, `onSaved` y `onCancelled`.
 
+## Búsqueda y filtros
+
+- `NeuAutocomplete` conserva la consulta temporal aparte del identificador seleccionado. `minLength` regula cuándo ofrecer resultados. Un valor externo reemplaza una búsqueda pendiente.
+- `NeuListbox` usa listas de identificadores incluso en selección única. Admite las apariencias `cards` y `plain`. Para sustituir el contenido de cada fila, pasar una función como `itemTemplate` o `children` que reciba `item`, `index`, `selected` y `disabled`. Se mantiene el botón accesible de la biblioteca.
+- `NeuCommandPalette` requiere `commands` y busca todas las palabras en etiqueta, detalle y palabras clave. `onCommandAction` entrega el objeto original.
+- `NeuFilterBar` ofrece dos modelos independientes, `query` y `value`. Al limpiar se notifica primero la selección y después el texto.
+
 ## Desarrollo
 
 Ejecutar `npm ci --strict-peer-deps` y `npm test` con Node 22. El segundo comando compila, genera declaraciones y ejecuta las pruebas con primitivas nativas simuladas. El recorrido de dispositivos consume un tarball verificado.

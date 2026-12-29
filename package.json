@@ -1,9 +1,8 @@
 {
   "name": "@neural-ui/react-native",
-  "version": "0.0.0",
-  "private": true,
-  "description": "Neural UI for React Native",
-  "license": "UNLICENSED",
+  "version": "0.1.0",
+  "description": "Accessible React Native UI components for iOS and Android, with TypeScript and light and dark themes",
+  "license": "MIT",
   "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -319,7 +318,9 @@
   },
   "files": [
     "dist",
-    "NOTICE"
+    "LICENSE",
+    "NOTICE",
+    "README.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -342,6 +343,16 @@
     "test-renderer": "1.3.4",
     "typescript": "6.0.3",
     "react-native-safe-area-context": "5.11.1",
-    "expo-document-picker": "57.0.3"
+    "expo-document-picker": "57.0.3",
+    "react-native-svg": "15.15.4"
+  },
+  "author": "Pedro Moreno Trujillo",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PedroMorenoTrujillo/neural-react-native-library.git"
   }
 }

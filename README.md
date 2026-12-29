@@ -1,6 +1,22 @@
 # Neural React Native
 
-Biblioteca privada de componentes React Native con la API y el aspecto de Neural Native. El paquete local se llama `@neural-ui/react-native`. No se ha publicado.
+73 componentes para iOS y Android con React Native, TypeScript, temas claro y oscuro y la API de Neural Native adaptada a React.
+
+## Instalación
+
+```sh
+npm install @neural-ui/react-native
+```
+
+En una aplicación Expo compatible, instala también los módulos nativos del proyecto y vuelve a compilar la aplicación.
+
+```sh
+npx expo install react-native-svg react-native-safe-area-context expo-document-picker
+```
+
+Consulta las versiones compatibles en `peerDependencies` antes de actualizar. Usa `SafeAreaProvider` en la raíz y configura los tokens con `NeuTheme`.
+
+## Ejemplo
 
 ```tsx
 import { NeuBadge, NeuDivider, NeuProgressBar, NeuSpinner, NeuTheme } from '@neural-ui/react-native';
@@ -97,7 +113,7 @@ Los campos admiten `value`, `defaultValue` y `onValueChange`. `onTouch` sigue el
 - `NeuSlider` permite arrastre, botones opcionales y ajustes accesibles. Conserva los extremos aunque el paso no divida el intervalo.
 - `NeuSkeleton` admite texto, rectángulo y círculo. El pulso respeta movimiento reducido y duración cero.
 
-La [matriz por componente](MATRIX.md) relaciona entradas, salidas, modelos, referencias de tema, rendimiento por escena y límites. Las [mediciones](PARITY.md) detallan los recorridos y diferencias.
+La [matriz por componente](MATRIX.md) relaciona entradas, salidas, modelos, referencias de tema, rendimiento por escena y límites. Las [mediciones](https://github.com/PedroMorenoTrujillo/neural-react-native-library/blob/main/PARITY.md) detallan los recorridos y diferencias.
 
 ## Listas y organización
 
@@ -129,5 +145,9 @@ La [matriz por componente](MATRIX.md) relaciona entradas, salidas, modelos, refe
 
 Ejecutar `npm ci --strict-peer-deps` y `npm test` con Node 22. El segundo comando compila, genera declaraciones y ejecuta las pruebas con primitivas nativas simuladas. El recorrido de dispositivos consume un tarball verificado.
 
-- [Inventario y clasificación](INVENTORY.md)
+- [Inventario y clasificación](https://github.com/PedroMorenoTrujillo/neural-react-native-library/blob/main/INVENTORY.md)
 - [Pruebas nativas y resultados](PARITY.md)
+
+## Licencia
+
+MIT © 2026 Pedro Moreno Trujillo. El archivo NOTICE conserva la atribución de las partes adaptadas de Angular Native.

@@ -6,47 +6,83 @@ const { act, createElement: h } = require('react');
 global.IS_REACT_ACT_ENVIRONMENT = true;
 let scheme = 'light';
 // Only replace the platform primitives. Render the packed API in the device suite.
-require.cache[require.resolve('react-native')] = { loaded: true, exports: {
-  View: 'View', Text: 'Text', ActivityIndicator: 'ActivityIndicator',
-  useColorScheme: () => scheme, StyleSheet: { create: styles => styles },
-} };
+require.cache[require.resolve('react-native')] = {
+  loaded: true,
+  exports: {
+    View: 'View',
+    Text: 'Text',
+    ActivityIndicator: 'ActivityIndicator',
+    Image: 'Image',
+    Pressable: 'Pressable',
+    ScrollView: 'ScrollView',
+    Switch: 'Switch',
+    useColorScheme: () => scheme,
+    StyleSheet: { create: (styles) => styles },
+  },
+};
+require.cache[require.resolve('react-native-svg')] = {
+  loaded: true,
+  exports: { SvgXml: 'SvgXml' },
+};
 const ui = require('@neural-ui/react-native');
 const {
-  NeuBadge, NeuDivider, NeuProgressBar, NeuSpinner, NeuTheme,
-  NEU_LIGHT_TOKENS: light, NEU_DARK_TOKENS: dark, neuTonePalette,
+  NeuBadge,
+  NeuDivider,
+  NeuProgressBar,
+  NeuSpinner,
+  NeuTheme,
+  NEU_LIGHT_TOKENS: light,
+  NEU_DARK_TOKENS: dark,
+  neuTonePalette,
 } = ui;
 
 function setup(t) {
   const root = createRoot();
   t.after(() => act(async () => root.unmount()));
-  return async element => {
+  return async (element) => {
     await act(async () => root.render(element));
     return root.container.toJSON().children[0];
   };
 }
-const style = node => Object.assign({}, ...[node.props.style].flat());
+const style = (node) => Object.assign({}, ...[node.props.style].flat());
 
 test('subpaths share the root components', () => {
-  for (const name of ['badge', 'divider', 'progress-bar', 'spinner', 'theme', 'foundation']) {
+  for (const name of Object.keys(require('../package.json').exports)
+    .filter((n) => n !== '.')
+    .map((n) => n.slice(2))) {
     for (const [key, value] of Object.entries(require('@neural-ui/react-native/' + name))) {
       assert.equal(ui[key], value);
     }
   }
 });
 
-test('badge has one label and follows live scheme, tone and custom ink', async t => {
+test('badge has one label and follows live scheme, tone and custom ink', async (t) => {
   const render = setup(t);
   const badge = await render(h(NeuBadge, { label: 'Nuevo' }));
-  assert.deepEqual(style(badge), { alignSelf: 'flex-start', paddingVertical: 4, paddingHorizontal: 9,
-    borderRadius: 6, backgroundColor: light.canvas });
+  assert.deepEqual(style(badge), {
+    alignSelf: 'flex-start',
+    paddingVertical: 4,
+    paddingHorizontal: 9,
+    borderRadius: 6,
+    backgroundColor: light.canvas,
+  });
   assert.equal(badge.children.length, 1);
-  assert.deepEqual(style(badge.children[0]), { fontSize: 12, fontWeight: '600', color: light.text });
+  assert.deepEqual(style(badge.children[0]), {
+    fontSize: 12,
+    fontWeight: '600',
+    color: light.text,
+  });
   assert.deepEqual(badge.children[0].children, ['Nuevo']);
   for (const tokens of [light, dark, { ...dark, accentText: '#abc', tonal: '#123' }]) {
     scheme = tokens === light ? 'light' : 'dark';
     for (const tone of ['neutral', 'brand', 'accent', 'info', 'success', 'warning', 'danger']) {
-      const tree = await render(h(NeuTheme, { tokens: tokens === dark || tokens === light ? {} : tokens },
-        h(NeuBadge, { label: 'Ready', tone })));
+      const tree = await render(
+        h(
+          NeuTheme,
+          { tokens: tokens === dark || tokens === light ? {} : tokens },
+          h(NeuBadge, { label: 'Ready', tone }),
+        ),
+      );
       const palette = neuTonePalette(tokens, tone);
       assert.equal(style(tree).backgroundColor, tokens.canvas);
       assert.equal(style(tree.children[0]).backgroundColor, palette.tonal);
@@ -55,16 +91,23 @@ test('badge has one label and follows live scheme, tone and custom ink', async t
   }
 });
 
-test('divider stays decorative in both directions', async t => {
+test('divider stays decorative in both directions', async (t) => {
   const render = setup(t);
   const line = await render(h(NeuDivider));
   assert.equal(line.props.accessible, false);
   assert.deepEqual(style(line), { height: 1, width: '100%', backgroundColor: '#a5afbf' });
-  const tree = await render(h(NeuTheme, { scheme: 'dark' }, h(NeuDivider, { orientation: 'vertical' })));
-  assert.deepEqual(style(tree.children[0]), { width: 1, height: '100%', minHeight: 24, backgroundColor: dark.border });
+  const tree = await render(
+    h(NeuTheme, { scheme: 'dark' }, h(NeuDivider, { orientation: 'vertical' })),
+  );
+  assert.deepEqual(style(tree.children[0]), {
+    width: 1,
+    height: '100%',
+    minHeight: 24,
+    backgroundColor: dark.border,
+  });
 });
 
-test('spinner announces a single busy state and switches the visible label', async t => {
+test('spinner announces a single busy state and switches the visible label', async (t) => {
   const render = setup(t);
   const initial = await render(h(NeuSpinner));
   assert.equal(initial.props.accessibilityLabel, 'Loading');
@@ -72,22 +115,41 @@ test('spinner announces a single busy state and switches the visible label', asy
   assert.equal(initial.children.length, 1);
   assert.equal(initial.children[0].props.size, 'small');
   assert.equal(initial.children[0].props.color, light.accent);
-  const tree = await render(h(NeuSpinner, {
-    label: 'Saving', active: false, size: 'large', tone: 'success', showLabel: true,
-  }));
+  const tree = await render(
+    h(NeuSpinner, {
+      label: 'Saving',
+      active: false,
+      size: 'large',
+      tone: 'success',
+      showLabel: true,
+    }),
+  );
   assert.equal(tree.props.accessibilityRole, 'progressbar');
   assert.equal(tree.props.accessibilityState.busy, false);
   assert.deepEqual(tree.children[0].props, {
-    accessible: false, accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants',
-    size: 'large', animating: false, color: light.success,
+    accessible: false,
+    accessibilityElementsHidden: true,
+    importantForAccessibility: 'no-hide-descendants',
+    size: 'large',
+    animating: false,
+    color: light.success,
   });
   assert.deepEqual(tree.children[1].children, ['Saving']);
 });
 
-test('download text, progress semantics and width agree for every boundary', async t => {
+test('download text, progress semantics and width agree for every boundary', async (t) => {
   const render = setup(t);
-  for (const [value, max, expected] of [[undefined, undefined, 0], [200, 100, 100], [-1, 100, 0],
-    [1, 3, 33], [2, 3, 67], [1, 0, 100], [NaN, 1, 0], [Infinity, 2, 0], [65, NaN, 65]]) {
+  for (const [value, max, expected] of [
+    [undefined, undefined, 0],
+    [200, 100, 100],
+    [-1, 100, 0],
+    [1, 3, 33],
+    [2, 3, 67],
+    [1, 0, 100],
+    [NaN, 1, 0],
+    [Infinity, 2, 0],
+    [65, NaN, 65],
+  ]) {
     const tree = await render(h(NeuProgressBar, { label: 'Descarga', value, max }));
     const [label, track] = tree.children;
     assert.equal(label.children.join(''), 'Descarga · ' + expected + '%');
@@ -97,10 +159,113 @@ test('download text, progress semantics and width agree for every boundary', asy
     assert.deepEqual(track.props.accessibilityValue, { min: 0, max: 100, now: expected });
     assert.equal(style(track.children[0]).width, expected + '%');
   }
-  const tree = await render(h(NeuTheme, { scheme: 'light', tokens: { fontSize: 20, info: '#abc' } },
-    h(NeuProgressBar, { label: 'Descarga', tone: 'info' })));
+  const tree = await render(
+    h(
+      NeuTheme,
+      { scheme: 'light', tokens: { fontSize: 20, info: '#abc' } },
+      h(NeuProgressBar, { label: 'Descarga', tone: 'info' }),
+    ),
+  );
   const [label, track] = tree.children[0].children;
   assert.equal(style(label).fontSize, 16.25);
   assert.equal(style(track).backgroundColor, light.tonal);
   assert.equal(style(track.children[0]).backgroundColor, '#abc');
+});
+
+function scene(t) {
+  const root = createRoot();
+  t.after(() => act(async () => root.unmount()));
+  const nodes = (n) =>
+    typeof n !== 'object' || !n ? [] : [n, ...(n.children || []).flatMap(nodes)];
+  const all = (type) => nodes(root.container.toJSON()).filter((x) => x.type === type);
+  const by = (label) =>
+    nodes(root.container.toJSON()).find((n) => n.props.accessibilityLabel === label);
+  return {
+    all,
+    by,
+    text: () => all('Text').map((n) => n.children.join('')),
+    render: async (C, props) => act(async () => root.render(h(C, props))),
+    fire: async (node, event = 'onPress', value) => {
+      assert.ok(node?.props[event], event);
+      await act(async () => node.props[event](value));
+    },
+  };
+}
+const items = [
+  { id: 'a', label: 'Alpha' },
+  { id: 'b', label: 'Beta', disabled: true },
+  { id: 'c', label: 'Charlie' },
+];
+
+test('projected card and field labels preserve order, identity and live errors', async (t) => {
+  const s = scene(t),
+    children = h('Text', null, 'body');
+  await s.render(ui.NeuCard, {
+    title: 'A',
+    description: 'D',
+    children,
+    header: h('Text', null, 'H'),
+    footer: h('Text', null, 'F'),
+  });
+  assert.deepEqual(s.text(), ['H', 'body', 'F']);
+  await s.render(ui.NeuCard, { title: 'A', description: 'D', children, variant: 'outlined' });
+  assert.deepEqual(s.text(), ['A', 'D', 'body']);
+  assert.equal(s.all('Text')[0].props.accessibilityRole, 'header');
+  assert.equal(style(s.all('View')[0]).borderWidth, 1);
+  const props = {
+    label: 'Email',
+    hint: 'Hint',
+    error: 'Error',
+    required: true,
+    children: (id) => h('Text', { accessibilityLabelledBy: id }, 'Child'),
+  };
+  await s.render(ui.NeuFormField, props);
+  assert.deepEqual(s.text(), ['Email *', 'Child', 'Hint']);
+  const id = s.all('Text')[0].props.nativeID;
+  await s.render(ui.NeuFormField, { ...props, invalid: true });
+  assert.equal(s.all('Text')[1].props.accessibilityLabelledBy, id);
+  assert.equal(s.all('Text')[2].props.accessibilityRole, 'alert');
+  assert.deepEqual(s.text(), ['Email *', 'Child', 'Error']);
+});
+test('avatar retries after a source change, handles Unicode, overlap and overflow', async (t) => {
+  const s = scene(t),
+    label = '  🐈 Ana  Díaz';
+  await s.render(ui.NeuAvatar, { label, uri: 'a' });
+  await s.fire(s.all('Image')[0], 'onError');
+  assert.deepEqual(s.text(), ['🐈A']);
+  await s.render(ui.NeuAvatar, { label, uri: 'b' });
+  assert.equal(s.all('Image')[0].props.source.uri, 'b');
+  await s.render(ui.NeuAvatarGroup, { items, max: 0, moreLabel: 'más', size: 'sm' });
+  assert.equal(style(s.by('Alpha')).width, 32);
+  assert.equal(style(s.by('2 más')).marginLeft, -12);
+  assert.deepEqual(s.text(), ['A', '+2']);
+  await s.render(ui.NeuAvatarGroup, { items, max: NaN });
+  assert.deepEqual(s.text(), ['A', 'B', 'C']);
+});
+test('meters clamp, stats hide decorative icons, timeline localizes explicit states', async (t) => {
+  const s = scene(t);
+  await s.render(ui.NeuMeterGroup, {
+    items: items.map((x, i) => ({ ...x, value: [-1, 2, 6][i] })),
+  });
+  assert.deepEqual(
+    items.map((x) => s.by(x.label).props.accessibilityValue.now),
+    [0, 25, 75],
+  );
+  await s.render(ui.NeuStatsCard, {
+    label: 'Sales',
+    value: 0,
+    change: '+1',
+    svg: ui.NEU_PLUS_ICON,
+  });
+  assert.deepEqual(s.text(), ['Sales', '0', '+1']);
+  assert.equal(s.all('SvgXml')[0].props.width, 20);
+  assert.ok(s.all('View').some((n) => n.props.accessibilityElementsHidden));
+  await s.render(ui.NeuTimeline, {
+    items: items.map((x, i) => ({ ...x, done: [true, false, undefined][i] })),
+    completedLabel: 'Hecho',
+  });
+  assert.deepEqual(
+    s.all('Text').map((n) => n.props.accessibilityLabel),
+    ['Alpha, Hecho', 'Beta, Pending', 'Charlie'],
+  );
 });

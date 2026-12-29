@@ -35,6 +35,34 @@
     "./foundation": {
       "types": "./dist/foundation.d.ts",
       "default": "./dist/foundation.js"
+    },
+    "./avatar": {
+      "types": "./dist/avatar.d.ts",
+      "default": "./dist/avatar.js"
+    },
+    "./avatar-group": {
+      "types": "./dist/avatar-group.d.ts",
+      "default": "./dist/avatar-group.js"
+    },
+    "./card": {
+      "types": "./dist/card.d.ts",
+      "default": "./dist/card.js"
+    },
+    "./form-field": {
+      "types": "./dist/form-field.d.ts",
+      "default": "./dist/form-field.js"
+    },
+    "./stats-card": {
+      "types": "./dist/stats-card.d.ts",
+      "default": "./dist/stats-card.js"
+    },
+    "./timeline": {
+      "types": "./dist/timeline.d.ts",
+      "default": "./dist/timeline.js"
+    },
+    "./meter-group": {
+      "types": "./dist/meter-group.d.ts",
+      "default": "./dist/meter-group.js"
     }
   },
   "files": [
@@ -48,15 +76,16 @@
   },
   "peerDependencies": {
     "react": "^19.3.1",
-    "react-native": "^0.88.2"
+    "react-native": "^0.88.2",
+    "react-native-svg": "15.15.4"
   },
   "devDependencies": {
+    "@babel/core": "7.29.7",
     "@types/react": "19.3.0",
+    "expo": "58.1.2",
     "react": "19.3.1",
     "react-native": "0.88.2",
     "test-renderer": "1.3.4",
-    "typescript": "6.0.3",
-    "expo": "58.1.2",
-    "@babel/core": "7.29.7"
+    "typescript": "6.0.3"
   }
 }

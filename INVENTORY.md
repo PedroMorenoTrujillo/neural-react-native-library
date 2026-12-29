@@ -2,7 +2,7 @@
 
 Referencia [33e8f38](https://github.com/PedroMorenoTrujillo/neural-native/tree/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src) y catálogo de apps/showcase/src/app/catalogue-data.ts. Se cuentan entradas públicas, no etiquetas internas.
 
-45 de las 73 entradas del catálogo están implementadas y probadas en emulador Android y simulador iOS. Se completaron las 26 sencillas y 19 de las 47 difíciles. Quedan 28 pendientes.
+49 de las 73 entradas del catálogo están implementadas y probadas en emulador Android y simulador iOS. Se completaron las 26 sencillas y 23 de las 47 difíciles. Quedan 24 pendientes.
 
 Theme está implementado como proveedor de esquema y tokens. Foundation se reutiliza parcialmente. Haptics incluye proveedor, control de frecuencia y adaptador opcional. Son tres módulos fuera del catálogo. TabPanel pertenece a Tabs.
 
@@ -69,8 +69,8 @@ Las sencillas permiten composición, formatos y acciones locales. Las difíciles
 | panel | neu-panel | 44 | Probado en Android e iOS |
 | popover | neu-popover | 46 | Pendiente |
 | sidebar | neu-sidebar | 92 | Pendiente |
-| skeleton | neu-skeleton | 91 | Pendiente |
-| slider | neu-slider | 147 | Pendiente |
+| skeleton | neu-skeleton | 91 | Probado en Android e iOS |
+| slider | neu-slider | 147 | Probado en Android e iOS |
 | speed-dial | neu-speed-dial | 165 | Pendiente |
 | toast | neu-toast | 158 | Pendiente |
 
@@ -86,8 +86,8 @@ Las sencillas permiten composición, formatos y acciones locales. Las difíciles
 | inline-editor | neu-inline-editor | 113 | Probado en Android e iOS |
 | input | neu-input | 91 | Probado en Android e iOS |
 | input-mask | neu-input-mask | 90 | Probado en Android e iOS |
-| input-otp | neu-input-otp | 180 | Pendiente |
-| input-tags | neu-input-tags | 127 | Pendiente |
+| input-otp | neu-input-otp | 180 | Probado en Android e iOS |
+| input-tags | neu-input-tags | 127 | Probado en Android e iOS |
 | number-input | neu-number-input | 108 | Probado en Android e iOS |
 | password | neu-password | 86 | Probado en Android e iOS |
 | select | neu-select | 143 | Pendiente |

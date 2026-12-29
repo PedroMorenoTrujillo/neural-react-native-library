@@ -145,6 +145,43 @@ function search() {
   assert.ok(!node('Salir'));
   tap('Fácil', '13-f');
 }
+function controls() {
+  themes(17);
+  shell('input', 'tap', '112', '460');
+  pause(550);
+  shell('input', 'text', '1234');
+  pause(400);
+  refresh();
+  expect('17-otp1234');
+  if (/mInputShown=true/.test(shell('dumpsys', 'input_method')))
+    shell('input', 'keyevent', 'KEYCODE_BACK');
+  pause(300);
+  typeAt(1, 'Nuevo', '17-otp1234');
+  tap('Add', '17-tags2');
+  tap('Remove React', '17-tags1');
+  capture('17active');
+  tap('Next', '18-ready');
+  themes(18);
+  tap('Increase Nivel', '18-v30');
+  capture('18active');
+  const field = xml
+    .split('<node ')
+    .find(
+      (n) =>
+        n.includes('class="android.widget.EditText"') && n.includes('content-desc="Solo lectura"'),
+    );
+  assert.ok(field?.includes('enabled="false"'));
+  shell('input', 'tap', '350', '948');
+  pause(400);
+  assert.ok(!/mInputShown=true/.test(shell('dumpsys', 'input_method')));
+  refresh();
+  expect('18-v30');
+  shell('input', 'swipe', '382', '475', '866', '475', '450');
+  pause(380);
+  refresh();
+  expect('18-v100');
+  tap('Decrease Nivel', '18-v90');
+}
 function data() {
   themes(14);
   expect('Primero');
@@ -229,6 +266,7 @@ try {
   shell('am', 'start', '-S', '-n', 'dev.neural.parity/.MainActivity');
   pause(1200);
   if (process.argv.includes('--search')) search();
+  else if (process.argv.includes('--controls')) controls();
   else if (process.argv.includes('--data')) data();
   else if (process.argv.includes('--fields')) fields();
   else if (process.argv.includes('--motion')) motion();

@@ -1,3 +1,4 @@
+import { NeuInputOtp, NeuInputTags, NeuSlider, NeuSkeleton } from '@neural-ui/react-native';
 import { NeuTabPanel, NeuDashboardTile } from '@neural-ui/react-native';
 import {
   NeuCommandPalette,
@@ -75,6 +76,7 @@ const nodes = [
   },
   { id: 'two', label: 'Factura' },
 ];
+
 function Extended() {
   const [page, setPage] = useState(START_SCENE),
     [dark, setDark] = useState(false),
@@ -261,6 +263,45 @@ function Extended() {
               unreadLabel="Pendiente"
               onActivated={(id) => hit(id)}
               onReadIdsChange={(v) => hit('read' + v.length)}
+            />
+          </>
+        )}
+        {page === 17 && (
+          <>
+            <NeuInputOtp
+              label="Código"
+              length={4}
+              required
+              hint="Cuatro"
+              invalid={dark}
+              error="Reintenta"
+              onCompleted={(v) => hit('otp' + v)}
+            />
+            <NeuInputTags
+              label="Temas"
+              placeholder="Otro"
+              defaultValue={['React']}
+              onValueChange={(v) => hit('tags' + v.length)}
+            />
+          </>
+        )}
+        {page === 18 && (
+          <>
+            <NeuSlider
+              label="Nivel"
+              defaultValue={20}
+              step={10}
+              onValueChange={(v) => hit('v' + v)}
+            />
+            <NeuSlider label="Fijo" defaultValue={50} readonly showButtons={false} />
+            <NeuInput label="Solo lectura" defaultValue="Fijo" readonly disabled={dark} />
+            <NeuSkeleton label="Texto" animation="none" />
+            <NeuSkeleton label="Avatar" variant="circle" animation="none" />
+            <NeuSkeleton
+              label="Carga"
+              width="70%"
+              variant="rect"
+              animation={result === 'v100' ? 'pulse' : 'none'}
             />
           </>
         )}

@@ -88,6 +88,15 @@ Los campos admiten `value`, `defaultValue` y `onValueChange`. `onTouch` sigue el
 - `NeuTree` separa la expansión de ramas de la selección. `leafOnly` limita la selección a hojas y cada nodo hereda el estado deshabilitado de sus antecesores.
 - `NeuNotificationCenter` muestra el recuento pendiente y expone `readIds`, `onReadIdsChange` y `onActivated`.
 
+## Código, etiquetas, ajuste y carga
+
+- `NeuInputOtp` usa una entrada nativa con posiciones pulsables, admite hasta doce dígitos y emite `onCompleted` al completar un código distinto.
+- `NeuInputTags` admite alta desde teclado o botón, borrador, eliminación, límite y aviso de duplicados.
+- `NeuSlider` permite arrastre, botones opcionales y ajustes accesibles. Conserva los extremos aunque el paso no divida el intervalo.
+- `NeuSkeleton` admite texto, rectángulo y círculo. El pulso respeta movimiento reducido y duración cero.
+
+La [matriz por componente](MATRIX.md) relaciona entradas, salidas, modelos, referencias de tema, rendimiento por escena y límites. Las [mediciones](PARITY.md) detallan los recorridos y diferencias.
+
 ## Desarrollo
 
 Ejecutar `npm ci --strict-peer-deps` y `npm test` con Node 22. El segundo comando compila, genera declaraciones y ejecuta las pruebas con primitivas nativas simuladas. El recorrido de dispositivos consume un tarball verificado.

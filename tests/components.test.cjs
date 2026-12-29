@@ -19,10 +19,33 @@ require.cache[require.resolve('react-native')] = {
     TextInput: Object.assign((props) => h('TextInput', props), {
       State: { currentlyFocusedInput: () => null },
     }),
-    Easing: { bezier: (...points) => points, out: (fn) => fn, cubic: (v) => v ** 3 },
+    processColor: (s) => parseInt('ff' + s.slice(1), 16),
+    Easing: {
+      inOut: (f) => f,
+      ease: (n) => n,
+      bezier: (...points) => points,
+      out: (fn) => fn,
+      cubic: (v) => v ** 3,
+    },
     Animated: {
       View: 'AnimatedView',
       createAnimatedComponent: (x) => x,
+      Color: class {
+        constructor(color) {
+          this.value = color;
+        }
+        setValue(v) {
+          this.value = v;
+        }
+      },
+      sequence: (steps) => ({
+        start() {
+          if (queue) queue.push(...steps);
+        },
+        stop() {
+          steps.forEach((x) => x.stop());
+        },
+      }),
       Value: class {
         constructor(value) {
           this.setValue(value);
@@ -876,6 +899,7 @@ test('textarea retains multiline metrics, controlled text and a finite limit onl
   });
   const n = s.by('Body');
   assert.equal(n.props.multiline, true);
+  assert.equal(n.props.accessibilityState.disabled, true);
   assert.equal(n.props.numberOfLines, 4);
   assert.equal(n.props.textAlignVertical, 'top');
   assert.equal(n.props.maxLength, undefined);
@@ -1205,4 +1229,79 @@ test('tree terminates cycles, blocks disabled ancestors and restricts leaf selec
   await s.render(ui.NeuTree, { ...p, readonly: true });
   await s.fire(s.by('Root Expand'));
   assert.ok(!s.by('Leaf'));
+});
+
+test('otp splits rows, strips non-digits, emits completion only on change and guards readonly', async (t) => {
+  const s = scene(t),
+    events = [],
+    p = {
+      label: 'Code',
+      length: 7,
+      onValueChange: (v) => events.push(v),
+      onCompleted: (v) => events.push('done' + v),
+    };
+  await s.render(ui.NeuInputOtp, p);
+  assert.equal(s.all('Pressable').length, 7);
+  assert.equal(s.all('TextInput')[0].props.textContentType, 'oneTimeCode');
+  for (let i = 0; i < 2; i++) await s.fire(s.all('TextInput')[0], 'onChangeText', 'a12-345678');
+  assert.deepEqual(events, ['1234567', 'done1234567']);
+  await s.render(ui.NeuInputOtp, { ...p, readonly: true, length: 50 });
+  assert.equal(s.all('Pressable').length, 12);
+  await s.fire(s.all('TextInput')[0], 'onChangeText', '1');
+  assert.equal(events.length, 2);
+});
+test('tags reject duplicates and enforce maximum on submit and removal', async (t) => {
+  const s = scene(t),
+    tags = [];
+  const p = { label: 'Tags', defaultValue: ['A'], max: 2, onValueChange: (v) => tags.push(v) };
+  await s.render(ui.NeuInputTags, p);
+  const submit = async (v) => {
+    await s.fire(s.all('TextInput')[0], 'onChangeText', v);
+    await s.fire(s.all('TextInput')[0], 'onSubmitEditing');
+  };
+  await submit(' A ');
+  assert.ok(s.text().includes('Duplicate: A'));
+  await submit(' B ');
+  await submit('C');
+  await s.fire(s.by('Remove A'));
+  assert.deepEqual(tags, [['A', 'B'], ['B']]);
+  await s.render(ui.NeuInputTags, { ...p, readonly: true });
+  assert.equal(s.all('TextInput').length, 0);
+});
+test('slider keeps a drag and supports accessibility boundaries, readonly and partial steps', async (t) => {
+  const s = scene(t),
+    events = [],
+    p = { label: 'Level', max: 5, step: 2, onValueChange: (v) => events.push(v) };
+  await s.render(ui.NeuSlider, p);
+  const bar = () => s.by('Level');
+  await s.fire(bar(), 'onLayout', { nativeEvent: { layout: { width: 124 } } });
+  assert.ok(bar().props.onStartShouldSetResponder());
+  assert.equal(bar().props.onResponderTerminationRequest(), false);
+  await s.fire(bar(), 'onResponderMove', { nativeEvent: { locationX: 140 } });
+  await s.fire(bar(), 'onAccessibilityAction', { nativeEvent: { actionName: 'decrement' } });
+  await s.fire(bar(), 'onAccessibilityAction', { nativeEvent: { actionName: 'setMinimum' } });
+  await s.render(ui.NeuSlider, { ...p, readonly: true });
+  await s.fire(bar(), 'onResponderMove', { nativeEvent: { locationX: 100 } });
+  assert.deepEqual(events, [5, 4, 0]);
+});
+test('skeleton clamps lines and width and stops its two phase native pulse', async (t) => {
+  const s = scene(t);
+  queue = [];
+  try {
+    await s.render(ui.NeuSkeleton, { lines: 22, lastLineWidth: '140%' });
+    assert.equal(s.all('AnimatedView').length, 20);
+    assert.equal(style(s.all('AnimatedView').at(-1)).width, '100%');
+    assert.deepEqual(
+      queue.map((x) => [x.config.duration, x.config.toValue]),
+      [
+        [720, 0.4],
+        [720, 1],
+      ],
+    );
+    await s.render(ui.NeuSkeleton, { variant: 'circle', height: 30, animation: 'none' });
+    assert.ok(queue.every((x) => x.stopped));
+    assert.equal(style(s.all('View')[0]).width, 30);
+  } finally {
+    queue = null;
+  }
 });

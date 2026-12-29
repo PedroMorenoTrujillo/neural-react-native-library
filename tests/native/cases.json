@@ -308,5 +308,35 @@
         "react": "NeuNotificationCenter"
       }
     ]
+  },
+  {
+    "scene": 17,
+    "components": [
+      {
+        "entry": "input-otp",
+        "selector": "neu-input-otp",
+        "react": "NeuInputOtp"
+      },
+      {
+        "entry": "input-tags",
+        "selector": "neu-input-tags",
+        "react": "NeuInputTags"
+      }
+    ]
+  },
+  {
+    "scene": 18,
+    "components": [
+      {
+        "entry": "slider",
+        "selector": "neu-slider",
+        "react": "NeuSlider"
+      },
+      {
+        "entry": "skeleton",
+        "selector": "neu-skeleton",
+        "react": "NeuSkeleton"
+      }
+    ]
   }
 ]

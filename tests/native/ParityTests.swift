@@ -88,6 +88,48 @@ final class ParityTests: XCTestCase {
         XCTAssertFalse(element("Salir").exists)
         tap("Fácil","13-f")
     }
+    func testControlMotion() {
+        continueAfterFailure = false
+        app.launch()
+        check("17-ready")
+        app.coordinate(withNormalizedOffset:CGVector(dx:0.11,dy:0.206)).tap()
+        Thread.sleep(forTimeInterval: 1.0)
+        tap("Next","18-ready")
+        let start = app.coordinate(withNormalizedOffset:CGVector(dx:0.37,dy:0.208))
+        start.press(forDuration:0.08,thenDragTo:app.coordinate(withNormalizedOffset:CGVector(dx:0.82,dy:0.208)))
+        check("18-v100")
+        Thread.sleep(forTimeInterval: 3.8)
+        tap("Decrease Nivel","18-v90")
+    }
+    func testBenchmark() {
+        continueAfterFailure = false
+        app.launch()
+        let marker = app.descendants(matching:.any).matching(NSPredicate(format:"label CONTAINS 'Bench' AND label ENDSWITH 'End'")).firstMatch
+        XCTAssertTrue(marker.waitForExistence(timeout:90))
+        print("MEASURE",marker.label)
+    }
+    func testControls() {
+        continueAfterFailure = false
+        app.launch()
+        themes("17")
+        app.coordinate(withNormalizedOffset:CGVector(dx:0.11,dy:0.206)).tap()
+        XCTAssertTrue(app.keys["1"].firstMatch.waitForExistence(timeout:4))
+        Thread.sleep(forTimeInterval: 0.65)
+        for digit in ["1","2","3","4"] { app.keys[digit].firstMatch.tap() }
+        check("17-otp1234")
+        enter(app.textFields["Temas"].firstMatch,"Nuevo","17-otp1234")
+        tap("Add","17-tags2")
+        tap("Remove React","17-tags1")
+        capture("17active")
+        tap("Next","18-ready")
+        themes("18")
+        tap("Increase Nivel","18-v30")
+        capture("18active")
+        let start = app.coordinate(withNormalizedOffset:CGVector(dx:0.37,dy:0.208))
+        start.press(forDuration:0.08,thenDragTo:app.coordinate(withNormalizedOffset:CGVector(dx:0.82,dy:0.208)))
+        check("18-v100")
+        tap("Decrease Nivel","18-v90")
+    }
     func testData() {
         continueAfterFailure = false
         app.launch()

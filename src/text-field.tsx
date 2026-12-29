@@ -53,6 +53,8 @@ export function useField(props: NeuTextControlProps) {
     accessibilityLabel: props.label,
     accessibilityLabelledBy: props.label ? id : undefined,
     accessibilityHint: hint,
+    // Android also maps accessibilityState.disabled to setEnabled. Sending
+    // false can reopen the keyboard on a readonly native EditText.
     accessibilityState: { disabled: off },
     'aria-required': props.required || undefined,
     'data-invalid': props.invalid ? '' : undefined,

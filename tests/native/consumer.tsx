@@ -102,6 +102,10 @@ export function Fields() {
       <UI.NeuInputMask label="Day" mask="##" />
       <UI.NeuNumberInput label="Value" onValueChange={(v) => v.toFixed(2)} />
       <UI.NeuInlineEditor label="Name" onSaved={(v) => v.trim()} />
+      <UI.NeuInputOtp label="Code" onCompleted={(v) => v.trim()} />
+      <UI.NeuInputTags label="Tags" onValueChange={(v) => v.join()} />
+      <UI.NeuSlider label="Level" onValueChange={(n) => n.toFixed()} />
+      <UI.NeuSkeleton variant="circle" />
     </>
   );
 }

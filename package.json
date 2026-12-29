@@ -203,6 +203,22 @@
     "./notification-center": {
       "types": "./dist/notification-center.d.ts",
       "default": "./dist/notification-center.js"
+    },
+    "./input-tags": {
+      "types": "./dist/input-tags.d.ts",
+      "default": "./dist/input-tags.js"
+    },
+    "./input-otp": {
+      "types": "./dist/input-otp.d.ts",
+      "default": "./dist/input-otp.js"
+    },
+    "./slider": {
+      "types": "./dist/slider.d.ts",
+      "default": "./dist/slider.js"
+    },
+    "./skeleton": {
+      "types": "./dist/skeleton.d.ts",
+      "default": "./dist/skeleton.js"
     }
   },
   "files": [

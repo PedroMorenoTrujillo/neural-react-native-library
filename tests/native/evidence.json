@@ -1,0 +1,201 @@
+{
+  "badge": {
+    "states": "Texto, tono, tinta y cambio de tema.",
+    "perf": "Escena 0 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 33.3/34.5 y Angular 35.6/38.6. iOS React 34.1/35.1 y Angular 32.5/33.6. Muestra compartida, sin aislar el componente."
+  },
+  "divider": {
+    "states": "Ambos ejes y exclusión del árbol accesible.",
+    "perf": "Escena 0 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 33.3/34.5 y Angular 35.6/38.6. iOS React 34.1/35.1 y Angular 32.5/33.6. Muestra compartida, sin aislar el componente."
+  },
+  "spinner": {
+    "states": "Carga, texto y único estado ocupado. Referencia corregida 16eef02.",
+    "perf": "Escena 0 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 33.3/34.5 y Angular 35.6/38.6. iOS React 34.1/35.1 y Angular 32.5/33.6. Muestra compartida, sin aislar el componente."
+  },
+  "progress-bar": {
+    "states": "Límites de porcentaje, anchura y texto de descarga.",
+    "perf": "Escena 0 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 33.3/34.5 y Angular 35.6/38.6. iOS React 34.1/35.1 y Angular 32.5/33.6. Muestra compartida, sin aislar el componente."
+  },
+  "card": {
+    "states": "Contenido proyectado y orden.",
+    "perf": "Escena 1 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.1/33.4 y Angular 35.3/54.2. iOS React 33.3/33.6 y Angular 31.7/33.8. Muestra compartida, sin aislar el componente."
+  },
+  "form-field": {
+    "states": "Identidad de etiqueta, ayuda y error.",
+    "perf": "Escena 1 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.1/33.4 y Angular 35.3/54.2. iOS React 33.3/33.6 y Angular 31.7/33.8. Muestra compartida, sin aislar el componente."
+  },
+  "stats-card": {
+    "states": "Métrica e icono decorativo.",
+    "perf": "Escena 1 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.1/33.4 y Angular 35.3/54.2. iOS React 33.3/33.6 y Angular 31.7/33.8. Muestra compartida, sin aislar el componente."
+  },
+  "empty-state": {
+    "states": "Contenido proyectado y acción Crear.",
+    "perf": "Escena 1 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.1/33.4 y Angular 35.3/54.2. iOS React 33.3/33.6 y Angular 31.7/33.8. Muestra compartida, sin aislar el componente."
+  },
+  "avatar": {
+    "states": "Iniciales Unicode y nueva fuente tras fallo de imagen.",
+    "perf": "Escena 2 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 30.1/34.1 y Angular 37.8/50. iOS React 33.8/35.1 y Angular 31.8/32.4. Muestra compartida, sin aislar el componente."
+  },
+  "avatar-group": {
+    "states": "Límite de personas, solapamiento y contador.",
+    "perf": "Escena 2 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 30.1/34.1 y Angular 37.8/50. iOS React 33.8/35.1 y Angular 31.8/32.4. Muestra compartida, sin aislar el componente."
+  },
+  "timeline": {
+    "states": "Paso completado y estados localizados.",
+    "perf": "Escena 2 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 30.1/34.1 y Angular 37.8/50. iOS React 33.8/35.1 y Angular 31.8/32.4. Muestra compartida, sin aislar el componente."
+  },
+  "meter-group": {
+    "states": "Reparto 1 a 3 y normalización de valores.",
+    "perf": "Escena 2 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 30.1/34.1 y Angular 37.8/50. iOS React 33.8/35.1 y Angular 31.8/32.4. Muestra compartida, sin aislar el componente."
+  },
+  "button": {
+    "states": "Pulsación, bloqueo y carga. Curva, interrupción y duración cero.",
+    "perf": "Escena 3 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 30.6/35 y Angular 36.9/39.8. iOS React 32.4/34.8 y Angular 33.2/33.3. Muestra compartida, sin aislar el componente."
+  },
+  "icon-button": {
+    "states": "Pulsación por nombre, icono y bloqueo.",
+    "perf": "Escena 3 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 30.6/35 y Angular 36.9/39.8. iOS React 32.4/34.8 y Angular 33.2/33.3. Muestra compartida, sin aislar el componente."
+  },
+  "chip": {
+    "states": "Selección controlada y eliminación independiente.",
+    "perf": "Escena 3 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 30.6/35 y Angular 36.9/39.8. iOS React 32.4/34.8 y Angular 33.2/33.3. Muestra compartida, sin aislar el componente."
+  },
+  "checkbox": {
+    "states": "Error, activación y orden de eventos.",
+    "perf": "Escena 4 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 33.6/37.1 y Angular 35.0/52.5. iOS React 32.3/34.6 y Angular 32.5/33.5. Muestra compartida, sin aislar el componente."
+  },
+  "switch": {
+    "states": "Cambio, bloqueo y ranura centrada.",
+    "perf": "Escena 4 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 33.6/37.1 y Angular 35.0/52.5. iOS React 32.3/34.6 y Angular 32.5/33.5. Muestra compartida, sin aislar el componente."
+  },
+  "radio": {
+    "states": "Cambio único, repetición y opciones bloqueadas.",
+    "perf": "Escena 4 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 33.6/37.1 y Angular 35.0/52.5. iOS React 32.3/34.6 y Angular 32.5/33.5. Muestra compartida, sin aislar el componente."
+  },
+  "rating": {
+    "states": "Límite de estrellas, selección, borrado y solo lectura.",
+    "perf": "Escena 4 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 33.6/37.1 y Angular 35.0/52.5. iOS React 32.3/34.6 y Angular 32.5/33.5. Muestra compartida, sin aislar el componente."
+  },
+  "button-group": {
+    "states": "Identificador de acción y bloqueo.",
+    "perf": "Escena 5 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.7/35.3 y Angular 42.5/57. iOS React 33.2/34.4 y Angular 32.9/34.2. Muestra compartida, sin aislar el componente."
+  },
+  "toggle-button-group": {
+    "states": "Selección múltiple y deselección.",
+    "perf": "Escena 5 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.7/35.3 y Angular 42.5/57. iOS React 33.2/34.4 y Angular 32.9/34.2. Muestra compartida, sin aislar el componente."
+  },
+  "toolbar": {
+    "states": "Acción Editar y bloqueo.",
+    "perf": "Escena 5 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.7/35.3 y Angular 42.5/57. iOS React 33.2/34.4 y Angular 32.9/34.2. Muestra compartida, sin aislar el componente."
+  },
+  "nav": {
+    "states": "Cambio de página y bloqueo.",
+    "perf": "Escena 5 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.7/35.3 y Angular 42.5/57. iOS React 33.2/34.4 y Angular 32.9/34.2. Muestra compartida, sin aislar el componente."
+  },
+  "breadcrumb": {
+    "states": "Contracción y expansión de la ruta.",
+    "perf": "Escena 6 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 30.9/33.5 y Angular 34.1/40.1. iOS React 33.2/33.4 y Angular 31.9/33.2. Muestra compartida, sin aislar el componente."
+  },
+  "detail-list": {
+    "states": "Adaptación al ancho y acción de detalle.",
+    "perf": "Escena 6 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 30.9/33.5 y Angular 34.1/40.1. iOS React 33.2/33.4 y Angular 31.9/33.2. Muestra compartida, sin aislar el componente."
+  },
+  "pagination": {
+    "states": "Límites de ventana, total vacío y cambio de página.",
+    "perf": "Escena 6 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 30.9/33.5 y Angular 34.1/40.1. iOS React 33.2/33.4 y Angular 31.9/33.2. Muestra compartida, sin aislar el componente."
+  },
+  "accordion": {
+    "states": "Selección simple y múltiple. Apertura, cierre, interrupción y duración cero.",
+    "perf": "Escena 7 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.5/37.9 y Angular 32.8/38.5. iOS React 33.8/35 y Angular 32.1/34.8. Muestra compartida, sin aislar el componente."
+  },
+  "panel": {
+    "states": "Contenido y pie proyectados. Cierre, foco, reapertura y salida sin animación sobre a4c994c.",
+    "perf": "Escena 8 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 32.0/34.3 y Angular 36.0/55.2. iOS React 32.9/34.1 y Angular 33.1/34.6. Muestra compartida, sin aislar el componente."
+  },
+  "alert": {
+    "states": "Iconos semánticos, estados tonal y contorno, cierre y accesibilidad durante la salida.",
+    "perf": "Escena 9 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.4/35.8 y Angular 35.5/45.3. iOS React 32.5/35 y Angular 34.0/36.5. Muestra compartida, sin aislar el componente."
+  },
+  "input": {
+    "states": "Teclado, límite, obligatorio, error y solo lectura.",
+    "limits": "Clickabilidad tras reactivar solo lectura en Android. Sin prueba física.",
+    "perf": "Escena 10 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.6/33.8 y Angular 39.3/41.2. iOS React 32.7/33 y Angular 32.7/33.3. Muestra compartida, sin aislar el componente."
+  },
+  "textarea": {
+    "states": "Edición multilínea y límites.",
+    "perf": "Escena 10 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.6/33.8 y Angular 39.3/41.2. iOS React 32.7/33 y Angular 32.7/33.3. Muestra compartida, sin aislar el componente."
+  },
+  "password": {
+    "states": "Visibilidad, protección y acción independiente de solo lectura.",
+    "perf": "Escena 10 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.6/33.8 y Angular 39.3/41.2. iOS React 32.7/33 y Angular 32.7/33.3. Muestra compartida, sin aislar el componente."
+  },
+  "input-mask": {
+    "states": "Normalización y teclado.",
+    "perf": "Escena 11 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 33.3/34.7 y Angular 34.5/42.7. iOS React 32.8/34.9 y Angular 31.9/32.1. Muestra compartida, sin aislar el componente."
+  },
+  "number-input": {
+    "states": "Paso parcial al máximo y regreso.",
+    "perf": "Escena 11 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 33.3/34.7 y Angular 34.5/42.7. iOS React 32.8/34.9 y Angular 31.9/32.1. Muestra compartida, sin aislar el componente."
+  },
+  "inline-editor": {
+    "states": "Entrada, borrador, guardar y cancelar.",
+    "perf": "Escena 11 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 33.3/34.7 y Angular 34.5/42.7. iOS React 32.8/34.9 y Angular 31.9/32.1. Muestra compartida, sin aislar el componente."
+  },
+  "autocomplete": {
+    "states": "Consulta transitoria, filtrado y selección.",
+    "perf": "Escena 12 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 32.7/34.3 y Angular 33.3/38.6. iOS React 33.2/34.3 y Angular 31.6/33.3. Muestra compartida, sin aislar el componente."
+  },
+  "listbox": {
+    "states": "Duplicados, deshabilitados, elección múltiple y apariencias.",
+    "perf": "Escena 12 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 32.7/34.3 y Angular 33.3/38.6. iOS React 33.2/34.3 y Angular 31.6/33.3. Muestra compartida, sin aislar el componente."
+  },
+  "command-palette": {
+    "states": "Palabras y búsqueda sin acentos.",
+    "perf": "Escena 13 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.9/34.8 y Angular 37.7/52.5. iOS React 33.5/34.3 y Angular 31.7/33.1. Muestra compartida, sin aislar el componente."
+  },
+  "filter-bar": {
+    "states": "Selección, consulta y orden de limpieza.",
+    "perf": "Escena 13 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.9/34.8 y Angular 37.7/52.5. iOS React 33.5/34.3 y Angular 31.7/33.1. Muestra compartida, sin aislar el componente."
+  },
+  "tabs": {
+    "states": "Pestaña bloqueada, selección automática, arrastre y último panel. Referencia 77955cd.",
+    "perf": "Escena 14 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 32.5/36.1 y Angular 32.8/47.7. iOS React 33.5/34.5 y Angular 32.6/33.3. Muestra compartida, sin aislar el componente."
+  },
+  "stepper": {
+    "states": "Paso lineal, validación, fin y vuelta.",
+    "perf": "Escena 14 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 32.5/36.1 y Angular 32.8/47.7. iOS React 33.5/34.5 y Angular 32.6/33.3. Muestra compartida, sin aislar el componente."
+  },
+  "dashboard-grid": {
+    "states": "Orden de tarjetas y área de acción tras intercambio.",
+    "limits": "Dos extremos derechos difieren en un píxel después de reordenar en Android.",
+    "perf": "Escena 15 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 37.5/40.7 y Angular 35.0/41.8. iOS React 33.2/34.8 y Angular 32.8/33.7. Muestra compartida, sin aislar el componente."
+  },
+  "table": {
+    "states": "Ordenación, formato compacto y selección de fila.",
+    "perf": "Escena 15 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 37.5/40.7 y Angular 35.0/41.8. iOS React 33.2/34.8 y Angular 32.8/33.7. Muestra compartida, sin aislar el componente."
+  },
+  "tree": {
+    "states": "Expandir, elegir hoja y cerrar. Ciclos y antecesores deshabilitados.",
+    "perf": "Escena 16 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.9/34.8 y Angular 33.9/54.6. iOS React 33.9/34.4 y Angular 32.9/33.4. Muestra compartida, sin aislar el componente."
+  },
+  "notification-center": {
+    "states": "Lectura individual y conjunta.",
+    "perf": "Escena 16 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.9/34.8 y Angular 33.9/54.6. iOS React 33.9/34.4 y Angular 32.9/33.4. Muestra compartida, sin aislar el componente."
+  },
+  "input-otp": {
+    "states": "Dígitos, pegado, límite, selección, estados de error y completado.",
+    "limits": "UIAutomator añade etiquetas en las casillas. Ver recuento en PARITY.md. Sin prueba de locución ni de dispositivo físico.",
+    "perf": "Escena 17 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 32.0/36.2 y Angular 30.3/32.4. iOS React 33.3/33.4 y Angular 33.3/39.2. Muestra compartida, sin aislar el componente."
+  },
+  "input-tags": {
+    "states": "Duplicados, alta, baja, límite y solo lectura.",
+    "perf": "Escena 17 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 32.0/36.2 y Angular 30.3/32.4. iOS React 33.3/33.4 y Angular 33.3/39.2. Muestra compartida, sin aislar el componente."
+  },
+  "slider": {
+    "states": "Arrastre, límite, acción accesible y último paso parcial.",
+    "perf": "Escena 18 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.5/34 y Angular 34.7/35.7. iOS React 33.5/35.2 y Angular 31.7/33.1. Muestra compartida, sin aislar el componente."
+  },
+  "skeleton": {
+    "states": "Texto, círculo, rectángulo, recorte de dimensiones y pulso.",
+    "perf": "Escena 18 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.5/34 y Angular 34.7/35.7. iOS React 33.5/35.2 y Angular 31.7/33.1. Muestra compartida, sin aislar el componente."
+  }
+}

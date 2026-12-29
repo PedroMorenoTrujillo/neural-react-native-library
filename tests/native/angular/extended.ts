@@ -1,3 +1,7 @@
+import { NeuInputOtpComponent } from '@neural-ui/native/input-otp';
+import { NeuInputTagsComponent } from '@neural-ui/native/input-tags';
+import { NeuSliderComponent } from '@neural-ui/native/slider';
+import { NeuSkeletonComponent } from '@neural-ui/native/skeleton';
 import { NeuTabPanelComponent, NeuTabsComponent } from '@neural-ui/native/tabs';
 import { NeuStepperComponent } from '@neural-ui/native/stepper';
 import {
@@ -28,6 +32,10 @@ import { NeuThemeComponent } from '@neural-ui/native/theme';
 @Component({
   selector: 'extended-case',
   imports: [
+    NeuInputOtpComponent,
+    NeuInputTagsComponent,
+    NeuSliderComponent,
+    NeuSkeletonComponent,
     NeuTabPanelComponent,
     NeuDashboardTileDirective,
     NeuTabsComponent,
@@ -200,6 +208,45 @@ import { NeuThemeComponent } from '@neural-ui/native/theme';
           unreadLabel="Pendiente"
           (activated)="hit($event)"
           (readIdsChange)="hit('read' + $event.length)"
+        />
+      }
+      @if (page() === 17) {
+        <neu-input-otp
+          label="Código"
+          [length]="4"
+          [required]="true"
+          hint="Cuatro"
+          [invalid]="dark()"
+          error="Reintenta"
+          (completed)="hit('otp' + $event)"
+        /><neu-input-tags
+          label="Temas"
+          placeholder="Otro"
+          [value]="['React']"
+          (valueChange)="hit('tags' + $event.length)"
+        />
+      }
+      @if (page() === 18) {
+        <neu-slider
+          label="Nivel"
+          [value]="20"
+          [step]="10"
+          (valueChange)="hit('v' + $event)"
+        /><neu-slider label="Fijo" [value]="50" [readonly]="true" [showButtons]="false" /><neu-input
+          label="Solo lectura"
+          value="Fijo"
+          [readonly]="true"
+          [disabled]="dark()"
+        />
+        <neu-skeleton label="Texto" animation="none" /><neu-skeleton
+          label="Avatar"
+          variant="circle"
+          animation="none"
+        /><neu-skeleton
+          label="Carga"
+          width="70%"
+          variant="rect"
+          [animation]="result() === 'v100' ? 'pulse' : 'none'"
         />
       }</view
   ></neu-theme>`,

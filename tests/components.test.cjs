@@ -412,3 +412,71 @@ test('rating caps stars, selects one, clears and respects readonly', async (t) =
   await s.fire(s.by('1 / 1'));
   assert.deepEqual(events, [3, 0]);
 });
+
+test('button group, toolbar and nav forward the enabled id and suppress disabled gestures', async (t) => {
+  for (const C of [ui.NeuButtonGroup, ui.NeuToolbar, ui.NeuNav]) {
+    const s = scene(t),
+      hits = [],
+      emit = (id) => hits.push(id),
+      props = { items, actions: items, onActivated: emit, onNavigate: emit };
+    await s.render(C, props);
+    await s.fire(s.by('Beta'));
+    await s.fire(s.by('Alpha'));
+    if (C === ui.NeuNav) assert.ok(s.by('Alpha').props.accessibilityState.selected);
+    else {
+      await s.fire(s.by('Charlie'), 'onPressIn');
+      assert.equal(style(s.by('Charlie')).backgroundColor, light.tonal);
+    }
+    await s.render(C, { ...props, disabled: true });
+    await s.fire(s.by('Charlie'));
+    assert.deepEqual(hits, ['a']);
+  }
+});
+test('toggle group supports deselection and multiple selection without disabled options', async (t) => {
+  const s = scene(t),
+    events = [],
+    props = { label: 'Filters', options: items, onValueChange: (v) => events.push(v) };
+  await s.render(ui.NeuToggleButtonGroup, props);
+  for (const label of ['Alpha', 'Charlie', 'Charlie']) await s.fire(s.by(label));
+  await s.render(ui.NeuToggleButtonGroup, { ...props, multiple: true });
+  for (const label of ['Alpha', 'Beta', 'Charlie']) await s.fire(s.by(label));
+  assert.deepEqual(events, [['a'], ['c'], [], ['a'], ['a', 'c']]);
+});
+test('breadcrumb collapse and details respond to measured width, preserve original objects', async (t) => {
+  const s = scene(t),
+    events = [],
+    more = [...items, { id: 'd', label: 'Here' }];
+  const resize = (width) =>
+    s.fire(s.all('View')[0], 'onLayout', { nativeEvent: { layout: { width } } });
+  await s.render(ui.NeuBreadcrumb, { items: more, onSelected: (x) => events.push(x) });
+  assert.equal(s.by('Alpha'), undefined);
+  await s.fire(s.by('Show full path'));
+  await s.fire(s.by('Alpha'));
+  assert.equal(s.by('Alpha'), undefined);
+  assert.equal(events[0], items[0]);
+  await resize(560);
+  assert.ok(s.by('Alpha'));
+  assert.equal(s.by('Show full path'), undefined);
+  const details = items.map((x) => ({ ...x, value: '', action: 'Edit' }));
+  await s.render(ui.NeuDetailList, { items: details, onAction: (x) => events.push(x) });
+  await resize(495);
+  assert.equal(style(s.all('View')[1]).width, '33.333%');
+  await resize(200);
+  assert.equal(style(s.all('View')[1]).width, '100%');
+  await s.fire(s.by('Edit Alpha'));
+  assert.equal(events[1], details[0]);
+});
+test('pagination limits the window, handles an empty total and stops at boundaries', async (t) => {
+  const s = scene(t),
+    events = [],
+    props = { total: 100, defaultPage: 9, onPageChange: (v) => events.push(v) };
+  await s.render(ui.NeuPagination, props);
+  await s.fire(s.all('View')[0], 'onLayout', { nativeEvent: { layout: { width: 264 } } });
+  assert.equal(s.all('Pressable').length, 5);
+  await s.fire(s.by('Next page'));
+  await s.fire(s.by('Next page'));
+  assert.deepEqual(events, [10]);
+  await s.render(ui.NeuPagination, { ...props, total: 0 });
+  assert.ok(s.text().includes('No pages'));
+  assert.ok(s.by('Previous page').props.disabled && s.by('Next page').props.disabled);
+});

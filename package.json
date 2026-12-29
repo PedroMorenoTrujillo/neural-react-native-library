@@ -99,6 +99,34 @@
     "./rating": {
       "types": "./dist/rating.d.ts",
       "default": "./dist/rating.js"
+    },
+    "./button-group": {
+      "types": "./dist/button-group.d.ts",
+      "default": "./dist/button-group.js"
+    },
+    "./toggle-button-group": {
+      "types": "./dist/toggle-button-group.d.ts",
+      "default": "./dist/toggle-button-group.js"
+    },
+    "./toolbar": {
+      "types": "./dist/toolbar.d.ts",
+      "default": "./dist/toolbar.js"
+    },
+    "./nav": {
+      "types": "./dist/nav.d.ts",
+      "default": "./dist/nav.js"
+    },
+    "./breadcrumb": {
+      "types": "./dist/breadcrumb.d.ts",
+      "default": "./dist/breadcrumb.js"
+    },
+    "./detail-list": {
+      "types": "./dist/detail-list.d.ts",
+      "default": "./dist/detail-list.js"
+    },
+    "./pagination": {
+      "types": "./dist/pagination.d.ts",
+      "default": "./dist/pagination.js"
     }
   },
   "files": [

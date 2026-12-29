@@ -122,6 +122,9 @@ El símbolo ! indica un argumento obligatorio. Los valores tras = proceden de se
 - [NeuSidebar](#sidebar) · 25
 - [NeuSpeedDial](#speed-dial) · 26
 - [NeuToast](#toast) · 26
+- [NeuCalendar](#calendar) · 27
+- [NeuDateInput](#date-input) · 28
+- [NeuScheduler](#scheduler) · 28
 
 ## badge
 
@@ -1268,4 +1271,57 @@ Escena 26 · [neu-toast](https://github.com/PedroMorenoTrujillo/neural-native/bl
 - Movimiento y gestos Angular `neuPresence` · React `Action` · `Animated.Value` · `Animated.View` · `Animated.createAnimatedComponent` · `onPress` · `usePresence`
 - Estados y comprobaciones Aviso neutral y success, cierre manual, acción y descarte. Se probó la sustitución del temporizador con reloj simulado.
 - Rendimiento Escena 26 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 33.5/34.8 y Angular 32.2/44.7. iOS React 33.6/34.9 y Angular 32.1/33.5. Muestra compartida, sin aislar el componente.
+- Límites Quedan variantes sin medir y dispositivos físicos sin probar.
+
+## calendar
+
+Escena 27 · [neu-calendar](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/calendar/calendar.ts) · [NeuCalendar](src/calendar.tsx) · referencia `6f8e743`
+
+- Componentes internos y sus estilos [NeuButton](#button) · [NeuIconButton](#icon-button)
+- Angular `input label = 'Calendar'` · `model value = ''` · `model month = todayISO().slice(0, 7)` · `input locale = 'en'` · `input firstDay = 1` · `input min = ''` · `input max = ''` · `input disabled = false` · `input readonly = false` · `input previousLabel = 'Previous month'` · `input nextLabel = 'Next month'` · `input previousYearLabel = 'Previous year'` · `input nextYearLabel = 'Next year'` · `input previousYearsLabel = 'Previous 12 years'` · `input nextYearsLabel = 'Next 12 years'` · `input events<readonly NeuCalendarEvent[]> = []` · `input showAgenda = true` · `input editable = false` · `input agendaLabel = 'Agenda'` · `input emptyAgendaLabel = 'No events on this day'` · `input hasEventsLabel = 'Day with events'` · `input addEventLabel = 'Add event'` · `input editEventLabel = 'Edit'` · `input deleteEventLabel = 'Delete'` · `output eventCreateRequested<string>` · `output eventEditRequested<NeuCalendarEvent>` · `output eventDeleteRequested<NeuCalendarEvent>` · `output touch<void>`
+- React `label: string = 'Calendar'` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((date: string) => void)` · `month: string` · `defaultMonth: string = todayISO().slice(0, 7)` · `onMonthChange: ((month: string) => void)` · `firstDay: number = 1` · `disabled: boolean = false` · `readonly: boolean = false` · `events: readonly NeuCalendarEvent[] = noEvents` · `showAgenda: boolean = true` · `editable: boolean = false` · `agendaLabel: string = 'Agenda'` · `emptyAgendaLabel: string = 'No events on this day'` · `hasEventsLabel: string = 'Day with events'` · `addEventLabel: string = 'Add event'` · `editEventLabel: string = 'Edit'` · `deleteEventLabel: string = 'Delete'` · `onEventCreateRequested: ((date: string) => void)` · `onEventEditRequested: ((event: NeuCalendarEvent) => void)` · `onEventDeleteRequested: ((event: NeuCalendarEvent) => void)` · `onTouch: (() => void)` · `min: string = ''` · `max: string = ''` · `locale: string = 'en'` · `previousLabel: string = 'Previous month'` · `nextLabel: string = 'Next month'` · `previousYearLabel: string = 'Previous year'` · `nextYearLabel: string = 'Next year'` · `previousYearsLabel: string = 'Previous 12 years'` · `nextYearsLabel: string = 'Next 12 years'`
+- Modelos y salidas `value → defaultValue, onValueChange` · `month → defaultMonth, onMonthChange` · `eventCreateRequested → onEventCreateRequested` · `eventEditRequested → onEventEditRequested` · `eventDeleteRequested → onEventDeleteRequested` · `touch → onTouch`
+- CSS `--neu-accent → accent (#006ee6, #3155d9)` · `--neu-heading-size → fontSize * 1.125 (18px)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-on-accent → onAccent (#ffffff)` · `--neu-row-line → fontSize * 1.3125 (21px)` · `--neu-row-size → fontSize * 0.9375 (15px)` · `--neu-surface-border → surfaceBorder (#e1e6ed)` · `--neu-text → text (#172033)` · `--neu-tonal → tonal (#e9edfc)`
+- Lecturas React `accent` · `onAccent` · `surfaceBorder` · módulos `button` · `calendar-dates` · `control` · `foundation` · `icon-button` · `styles` · `tree-icons`
+- Dependencias Angular `button/button` · `foundation/calendar` · `foundation/icons` · `foundation/mobile` · `foundation/native-pressable` · `icon-button/icon-button`
+- Eventos y accesibilidad Angular `press` · `pressed` · `accessibilityHint` · `accessibilityLabel` · `accessibilityRole` · `accessibilityState` · `accessible`
+- Eventos y accesibilidad React `accessibilityHint` · `accessibilityLabel` · `accessibilityRole` · `accessibilityState` · `accessible` · `onAccent` · `onEventCreateRequested` · `onEventDeleteRequested` · `onEventEditRequested` · `onMonthChange` · `onPress` · `onPressed` · `onTouch` · `onValueChange`
+- Movimiento y gestos Angular — · React `Action` · `onPress` · `onPressed`
+- Estados y comprobaciones Febrero bisiesto y días adyacentes, años y meses, límites, agenda y alta/edición/baja sin mutar eventos. Prueba de 42 claves únicas en los extremos del año ISO.
+- Rendimiento Escena 27 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 33.2/35.8 y Angular 35.5/55.3. iOS React 33.1/34.1 y Angular 33.9/36.5. Muestra compartida, sin aislar el componente.
+- Límites Quedan variantes sin medir y dispositivos físicos sin probar.
+
+## date-input
+
+Escena 28 · [neu-date-input](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/date-input/date-input.ts) · [NeuDateInput](src/date-input.tsx) · referencia `6f8e743`
+
+- Componentes internos y sus estilos [NeuBottomSheet](#bottom-sheet) · [NeuCalendar](#calendar)
+- Angular `model value = ''` · `input label<string> = !` · `input disabled = false` · `input readonly = false` · `input invalid = false` · `input touched = false` · `input hint = ''` · `input required = false` · `input requiredLabel = 'Required'` · `input error = ''` · `output touch<void>` · `input min = ''` · `input max = ''` · `input locale = 'en'` · `input placeholder = 'Choose date'` · `input closeLabel = 'Close'` · `input previousLabel = 'Previous month'` · `input nextLabel = 'Next month'` · `input previousYearLabel = 'Previous year'` · `input nextYearLabel = 'Next year'` · `input previousYearsLabel = 'Previous 12 years'` · `input nextYearsLabel = 'Next 12 years'`
+- React `placeholder: string = 'Choose date'` · `closeLabel: string = 'Close'` · `label: string = !` · `value: string` · `defaultValue: string = ''` · `onValueChange: ((text: string) => void)` · `onTouch: (() => void)` · `disabled: boolean` · `readonly: boolean` · `touched: boolean` · `invalid: boolean` · `required: boolean` · `requiredLabel: string = 'Required'` · `error: string` · `hint: string = ''` · `min: string = ''` · `max: string = ''` · `locale: string = 'en'` · `previousLabel: string = 'Previous month'` · `nextLabel: string = 'Next month'` · `previousYearLabel: string = 'Previous year'` · `nextYearLabel: string = 'Next year'` · `previousYearsLabel: string = 'Previous 12 years'` · `nextYearsLabel: string = 'Next 12 years'`
+- Modelos y salidas `value → defaultValue, onValueChange` · `touch → onTouch`
+- CSS `--neu-border → border (#a5afbf)` · `--neu-control-radius → radius * 5 / 6 (10px)` · `--neu-danger-ink → neuTonePalette(t, "danger").ink (#b3261e)` · `--neu-heading-size → fontSize * 1.125 (18px)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-surface → surface (#ffffff)` · `--neu-text → text (#172033)`
+- Lecturas React — · módulos `bottom-sheet` · `calendar` · `calendar-dates` · `control` · `text-field`
+- Dependencias Angular `bottom-sheet/bottom-sheet` · `calendar/calendar` · `foundation/calendar` · `foundation/mobile` · `foundation/native-pressable`
+- Eventos y accesibilidad Angular `press` · `valueChange` · `accessibilityHint` · `accessibilityLabel` · `accessibilityRole` · `accessibilityState` · `accessibilityValue`
+- Eventos y accesibilidad React `accessibilityHint` · `accessibilityLabel` · `accessibilityRole` · `accessibilityState` · `accessibilityValue` · `onOpenChange` · `onPress` · `onValueChange`
+- Movimiento y gestos Angular — · React `Action` · `onPress`
+- Estados y comprobaciones Fecha vacía, teclado de selección por hoja inferior, cambio al 29 de febrero, límites, eventos de valor y toque, solo lectura y formato de respaldo. Se midió el fundido de la hoja.
+- Rendimiento Escena 28 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.9/34.1 y Angular 34.1/36.1. iOS React 33.3/34.5 y Angular 34.0/38.3. Muestra compartida, sin aislar el componente.
+- Límites Quedan variantes sin medir y dispositivos físicos sin probar.
+
+## scheduler
+
+Escena 28 · [neu-scheduler](https://github.com/PedroMorenoTrujillo/neural-native/blob/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src/scheduler/scheduler.ts) · [NeuScheduler](src/scheduler.tsx) · referencia `6f8e743`
+
+- Angular `model date = todayISO()` · `input events<readonly NeuSchedulerEvent[]> = !` · `input locale = 'en'` · `input firstDay<0 &#124; 1> = 1` · `input view<'auto' &#124; 'day' &#124; 'week'> = 'auto'` · `model selection = ''` · `output selected<NeuSchedulerEvent>` · `input previousLabel = 'Previous week'` · `input nextLabel = 'Next week'` · `input emptyLabel = 'No events'`
+- React `date: string` · `defaultDate: string = todayISO()` · `onDateChange: ((date: string) => void)` · `events: readonly NeuSchedulerEvent[] = !` · `locale: string = 'en'` · `firstDay: 0 &#124; 1 = 1` · `view: "auto" &#124; "day" &#124; "week" = 'auto'` · `selection: string` · `defaultSelection: string = ''` · `onSelectionChange: ((id: string) => void)` · `onSelected: ((event: NeuSchedulerEvent) => void)` · `previousLabel: string = 'Previous week'` · `nextLabel: string = 'Next week'` · `emptyLabel: string = 'No events'`
+- Modelos y salidas `date → defaultDate, onDateChange` · `selection → defaultSelection, onSelectionChange` · `selected → onSelected`
+- CSS `--neu-accent → accent (#3155d9)` · `--neu-heading-size → fontSize * 1.125 (18px)` · `--neu-label-size → fontSize * 0.875 (14px)` · `--neu-muted → muted (#596477)` · `--neu-on-accent → onAccent (#fff, #ffffff)` · `--neu-surface → surface (#fff)` · `--neu-surface-border → surfaceBorder (#e1e6ed)` · `--neu-text → text (#172033)` · `--neu-tonal → tonal (#e9edfc)`
+- Lecturas React `onAccent` · `surface` · módulos `calendar-dates` · `control` · `scheduler-dates` · `styles`
+- Dependencias Angular `foundation/calendar` · `foundation/native-pressable`
+- Eventos y accesibilidad Angular `layout` · `press` · `accessibilityHint` · `accessibilityLabel` · `accessibilityRole` · `accessibilityState`
+- Eventos y accesibilidad React `accessibilityHint` · `accessibilityLabel` · `accessibilityRole` · `accessibilityState` · `onAccent` · `onDateChange` · `onLayout` · `onPress` · `onSelected` · `onSelectionChange`
+- Movimiento y gestos Angular — · React `Action` · `onPress`
+- Estados y comprobaciones Orden cronológico y eventos inválidos, cambio de semana, selección, vaciado de agenda. Pruebas unitarias en 319 y 700 puntos y límites 0001 y 9999.
+- Rendimiento Escena 28 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.9/34.1 y Angular 34.1/36.1. iOS React 33.3/34.5 y Angular 34.0/38.3. Muestra compartida, sin aislar el componente.
 - Límites Quedan variantes sin medir y dispositivos físicos sin probar.

@@ -1,3 +1,6 @@
+import { NeuCalendarComponent } from '@neural-ui/native/calendar';
+import { NeuDateInputComponent } from '@neural-ui/native/date-input';
+import { NeuSchedulerComponent } from '@neural-ui/native/scheduler';
 import { NeuModalComponent } from '@neural-ui/native/modal';
 import { NeuConfirmDialogComponent } from '@neural-ui/native/confirm-dialog';
 import { NeuBottomSheetComponent } from '@neural-ui/native/bottom-sheet';
@@ -49,6 +52,9 @@ import { NeuThemeComponent } from '@neural-ui/native/theme';
 @Component({
   selector: 'extended-case',
   imports: [
+    NeuCalendarComponent,
+    NeuDateInputComponent,
+    NeuSchedulerComponent,
     NeuModalComponent,
     NeuConfirmDialogComponent,
     NeuBottomSheetComponent,
@@ -409,6 +415,32 @@ import { NeuThemeComponent } from '@neural-ui/native/theme';
           [tone]="dark() ? 'success' : 'neutral'"
           (action)="hit('undo')"
         />
+      }
+      @if (page() === 27) {
+        <neu-calendar
+          value="2024-02-29"
+          min="2023-02-10"
+          max="2025-08-20"
+          [editable]="true"
+          [events]="agenda"
+          (eventEditRequested)="hit('edit' + $event.id)"
+          (eventDeleteRequested)="hit('delete' + $event.id)"
+          (eventCreateRequested)="hit('add' + $event.slice(-2))"
+          (valueChange)="hit('d' + $event.slice(-2))"
+        />
+      }
+      @if (page() === 28) {
+        <neu-date-input
+          label="Fecha"
+          min="2024-02-01"
+          max="2024-02-29"
+          (valueChange)="hit('d' + $event.slice(-2))"
+        /><neu-scheduler
+          date="2024-03-06"
+          [events]="meetings"
+          (selected)="hit('s' + $event.id)"
+          (dateChange)="hit('w' + $event.slice(-2))"
+        />
       }</view
   ></neu-theme>`,
   styles: `
@@ -441,6 +473,18 @@ import { NeuThemeComponent } from '@neural-ui/native/theme';
   `,
 })
 class ParityCase {
+  readonly agenda = [{ id: 'a', label: 'Cita', date: '2024-02-29', description: 'Dentista' }];
+  readonly meetings = [
+    {
+      id: '1',
+      date: '2024-03-06',
+      title: 'Visita',
+      detail: 'Centro',
+      start: '10:00',
+      end: '11:00',
+    },
+    { id: '2', date: '2024-03-06', title: 'Salida', start: '08:15', end: '08:45' },
+  ];
   readonly surface = signal('');
   readonly lanes = [
     { id: 'a', label: 'Inicio' },

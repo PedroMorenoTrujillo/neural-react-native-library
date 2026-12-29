@@ -265,5 +265,17 @@
   "toast": {
     "states": "Aviso neutral y success, cierre manual, acción y descarte. Se probó la sustitución del temporizador con reloj simulado.",
     "perf": "Escena 26 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 33.5/34.8 y Angular 32.2/44.7. iOS React 33.6/34.9 y Angular 32.1/33.5. Muestra compartida, sin aislar el componente."
+  },
+  "calendar": {
+    "states": "Febrero bisiesto y días adyacentes, años y meses, límites, agenda y alta/edición/baja sin mutar eventos. Prueba de 42 claves únicas en los extremos del año ISO.",
+    "perf": "Escena 27 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 33.2/35.8 y Angular 35.5/55.3. iOS React 33.1/34.1 y Angular 33.9/36.5. Muestra compartida, sin aislar el componente."
+  },
+  "date-input": {
+    "states": "Fecha vacía, teclado de selección por hoja inferior, cambio al 29 de febrero, límites, eventos de valor y toque, solo lectura y formato de respaldo. Se midió el fundido de la hoja.",
+    "perf": "Escena 28 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.9/34.1 y Angular 34.1/36.1. iOS React 33.3/34.5 y Angular 34.0/38.3. Muestra compartida, sin aislar el componente."
+  },
+  "scheduler": {
+    "states": "Orden cronológico y eventos inválidos, cambio de semana, selección, vaciado de agenda. Pruebas unitarias en 319 y 700 puntos y límites 0001 y 9999.",
+    "perf": "Escena 28 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 31.9/34.1 y Angular 34.1/36.1. iOS React 33.3/34.5 y Angular 34.0/38.3. Muestra compartida, sin aislar el componente."
   }
 }

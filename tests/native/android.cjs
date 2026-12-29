@@ -314,6 +314,32 @@ function surfaces() {
   capture('26notice');
   tap('Dismiss', 'Reset');
 }
+function dates() {
+  themes(27);
+  tap('Edit Cita', '27-edita');
+  tap('Delete Cita', '27-deletea');
+  tap('Add event', '27-add29');
+  tap('2024-02-28', '27-d28');
+  capture('27day');
+  tap('February', 'Next year');
+  capture('27month');
+  tap('2024', 'Next 12 years');
+  capture('27years');
+  tap('2025', 'Next year');
+  tap('March', '2025-03-01');
+  tap('Previous month', '2025-02-01');
+  tap('Next', '28-ready');
+  themes(28);
+  tap('Fecha, Choose date', '2024-02-29');
+  capture('28sheet');
+  tap('2024-02-29', '28-d29');
+  tap('Salida', '28-s2');
+  capture('28active');
+  tap('Next week', '28-w13');
+  capture('28empty');
+  tap('Previous week', '28-w06');
+  tap('Visita', '28-s1');
+}
 function data() {
   themes(14);
   expect('Primero');
@@ -403,6 +429,7 @@ try {
   else if (process.argv.includes('--lists')) lists();
   else if (process.argv.includes('--overlays')) overlays();
   else if (process.argv.includes('--surfaces')) surfaces();
+  else if (process.argv.includes('--dates')) dates();
   else if (process.argv.includes('--data')) data();
   else if (process.argv.includes('--fields')) fields();
   else if (process.argv.includes('--motion')) motion();

@@ -11,3 +11,4 @@ export const NEU_MORE = svg(
   '<circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>',
 );
 export const NEU_CHEVRON_LEFT = svg('<path d="m15 6-6 6 6 6"/>');
+export const NEU_EDIT = svg('<path d="m16 3 5 5-13 13H3v-5zM14 5l5 5"/>');

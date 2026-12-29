@@ -2,7 +2,7 @@
 
 Referencia [33e8f38](https://github.com/PedroMorenoTrujillo/neural-native/tree/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src) y catálogo de apps/showcase/src/app/catalogue-data.ts. Se cuentan entradas públicas, no etiquetas internas.
 
-66 de las 73 entradas del catálogo están implementadas y probadas en emulador Android y simulador iOS. Se completaron las 26 sencillas y 40 de las 47 difíciles. Quedan 7 pendientes.
+69 de las 73 entradas del catálogo están implementadas y probadas en emulador Android y simulador iOS. Se completaron las 26 sencillas y 43 de las 47 difíciles. Quedan 4 pendientes.
 
 Theme está implementado como proveedor de esquema y tokens. Foundation se reutiliza parcialmente. Haptics incluye proveedor, control de frecuencia y adaptador opcional. Son tres módulos fuera del catálogo. TabPanel pertenece a Tabs.
 
@@ -81,7 +81,7 @@ Las sencillas permiten composición, formatos y acciones locales. Las difíciles
 | autocomplete | neu-autocomplete | 97 | Probado en Android e iOS |
 | cascade-select | neu-cascade-select | 109 | Probado en Android e iOS |
 | command-palette | neu-command-palette | 69 | Probado en Android e iOS |
-| date-input | neu-date-input | 101 | Pendiente |
+| date-input | neu-date-input | 101 | Probado en Android e iOS |
 | filter-bar | neu-filter-bar | 86 | Probado en Android e iOS |
 | inline-editor | neu-inline-editor | 113 | Probado en Android e iOS |
 | input | neu-input | 91 | Probado en Android e iOS |
@@ -115,8 +115,8 @@ Las sencillas permiten composición, formatos y acciones locales. Las difíciles
 
 | Entrada | Selector | Líneas | React Native |
 | --- | --- | ---: | --- |
-| calendar | neu-calendar | 457 | Pendiente |
+| calendar | neu-calendar | 457 | Probado en Android e iOS |
 | carousel | neu-carousel | 176 | Pendiente |
 | gallery | neu-gallery | 161 | Pendiente |
-| scheduler | neu-scheduler | 128 | Pendiente |
+| scheduler | neu-scheduler | 128 | Probado en Android e iOS |
 | uploader | neu-uploader | 244 | Pendiente |

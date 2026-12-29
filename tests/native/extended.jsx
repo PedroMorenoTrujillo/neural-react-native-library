@@ -1,3 +1,4 @@
+import { NeuCalendar, NeuDateInput, NeuScheduler } from '@neural-ui/react-native';
 import {
   NeuModal,
   NeuConfirmDialog,
@@ -115,9 +116,22 @@ const lanes = [
     { key: 's', title: 'Otras', data: samples },
   ];
 
+const agenda = [{ id: 'a', label: 'Cita', date: '2024-02-29', description: 'Dentista' }],
+  meetings = [
+    {
+      id: '1',
+      date: '2024-03-06',
+      title: 'Visita',
+      detail: 'Centro',
+      start: '10:00',
+      end: '11:00',
+    },
+    { id: '2', date: '2024-03-06', title: 'Salida', start: '08:15', end: '08:45' },
+  ];
 function Extended() {
   const [surface, show] = useState('');
   const overlay = (id) => ({ open: surface === id, onOpenChange: (o) => show(o ? id : '') });
+
   const [page, setPage] = useState(START_SCENE),
     [dark, setDark] = useState(false),
     [result, hit] = useState('ready');
@@ -471,6 +485,35 @@ function Extended() {
               actionLabel="Undo"
               tone={dark ? 'success' : 'neutral'}
               onAction={() => hit('undo')}
+            />
+          </>
+        )}
+        {page === 27 && (
+          <NeuCalendar
+            defaultValue="2024-02-29"
+            min="2023-02-10"
+            max="2025-08-20"
+            editable
+            events={agenda}
+            onEventEditRequested={(e) => hit('edit' + e.id)}
+            onEventDeleteRequested={(e) => hit('delete' + e.id)}
+            onEventCreateRequested={(d) => hit('add' + d.slice(-2))}
+            onValueChange={(v) => hit('d' + v.slice(-2))}
+          />
+        )}
+        {page === 28 && (
+          <>
+            <NeuDateInput
+              label="Fecha"
+              min="2024-02-01"
+              max="2024-02-29"
+              onValueChange={(v) => hit('d' + v.slice(-2))}
+            />
+            <NeuScheduler
+              defaultDate="2024-03-06"
+              events={meetings}
+              onSelected={(v) => hit('s' + v.id)}
+              onDateChange={(v) => hit('w' + v.slice(-2))}
             />
           </>
         )}

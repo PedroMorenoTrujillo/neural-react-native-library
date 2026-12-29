@@ -282,6 +282,46 @@ final class ParityTests: XCTestCase {
         capture("26notice")
         tap("Dismiss","Reset")
     }
+    func testDateMotion() {
+        continueAfterFailure = false
+        app.launch()
+        tap("Next","28-ready")
+        Thread.sleep(forTimeInterval: 0.6)
+        app.buttons["Fecha"].firstMatch.tap()
+        check("2024-02-29")
+        Thread.sleep(forTimeInterval: 0.65)
+        tap("2024-02-29","28-d29")
+        Thread.sleep(forTimeInterval: 0.65)
+    }
+    func testDates() {
+        continueAfterFailure = false
+        app.launch()
+        themes("27")
+        tap("Edit Cita","27-edita")
+        tap("Delete Cita","27-deletea")
+        tap("Add event","27-add29")
+        tap("2024-02-28","27-d28")
+        capture("27day")
+        tap("February","Next year")
+        capture("27month")
+        tap("2024","Next 12 years")
+        capture("27years")
+        tap("2025","Next year")
+        tap("March","2025-03-01")
+        tap("Previous month","2025-02-01")
+        tap("Next","28-ready")
+        themes("28")
+        app.buttons["Fecha"].firstMatch.tap()
+        check("2024-02-29")
+        capture("28sheet")
+        tap("2024-02-29","28-d29")
+        tap("Salida","28-s2")
+        capture("28active")
+        tap("Next week","28-w13")
+        capture("28empty")
+        tap("Previous week","28-w06")
+        tap("Visita","28-s1")
+    }
     func testData() {
         continueAfterFailure = false
         app.launch()

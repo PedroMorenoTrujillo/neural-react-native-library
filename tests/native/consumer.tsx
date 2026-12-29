@@ -126,6 +126,9 @@ export function Fields() {
       <UI.NeuSidebar title="Drawer" />
       <UI.NeuSpeedDial />
       <UI.NeuToast message="Message" />
+      <UI.NeuCalendar />
+      <UI.NeuDateInput label="Date" />
+      <UI.NeuScheduler events={[]} />
     </>
   );
 }

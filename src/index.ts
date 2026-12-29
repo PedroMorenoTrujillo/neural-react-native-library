@@ -67,3 +67,6 @@ export * from './confirm-dialog';
 export * from './sidebar';
 export * from './speed-dial';
 export * from './toast';
+export * from './calendar';
+export * from './date-input';
+export * from './scheduler';

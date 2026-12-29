@@ -1757,3 +1757,140 @@ test('toast action precedes dismissal and clears its timer, changing duration re
   await act(async () => t.mock.timers.tick(80));
   assert.equal(calls.length, 3);
 });
+
+test('calendar helpers validate leap years and keep 42 unique keys at signed year boundaries', () => {
+  const { isoDate, monthCells, shiftMonth } = require('../dist/calendar-dates');
+  assert.equal(isoDate('2025-02-29'), null);
+  assert.ok(isoDate('2024-02-29'));
+  assert.equal(shiftMonth('2025-01', -1), '2024-12');
+  for (const year of ['9999-12', '0000-01']) {
+    const cells = monthCells(year);
+    assert.equal(new Set(cells.map((d) => d.date)).size, 42);
+    assert.ok(cells.some((d) => !isoDate(d.date)));
+  }
+  assert.deepEqual(monthCells('bad'), []);
+});
+test('calendar selects dates, keeps the agenda app-owned and guards read-only events', async (t) => {
+  const s = scene(t),
+    calls = [],
+    event = Object.freeze({ id: 'c', label: 'Lunch', date: '2024-02-29' }),
+    props = {
+      defaultValue: '2024-02-29',
+      editable: true,
+      min: '2024-02-15',
+      max: '2024-03-05',
+      events: [event, { ...event, id: 'bad', date: '2024-02-31' }],
+      onEventEditRequested: (e) => calls.push(e),
+      onEventDeleteRequested: (e) => calls.push(e),
+      onEventCreateRequested: (d) => calls.push(d),
+      onTouch: () => calls.push('touch'),
+      onValueChange: (v) => calls.push(v),
+    };
+  await s.render(ui.NeuCalendar, props);
+  assert.ok(s.by('Previous month').props.disabled);
+  assert.ok(s.by('2024-02-14').props.disabled);
+  assert.equal(s.by(event.date).props.accessibilityHint, 'Day with events');
+  await s.fire(s.by('Edit Lunch'));
+  await s.fire(s.by('Delete Lunch'));
+  await s.fire(s.by('Add event'));
+  assert.equal(calls[0], event);
+  assert.deepEqual(calls, [event, event, event.date]);
+  await s.render(ui.NeuCalendar, { ...props, readonly: true });
+  assert.ok(s.by('Edit Lunch').props.disabled);
+  assert.ok(s.by('2024-02-28').props.disabled);
+  await s.fire(s.by('Next month'));
+  assert.ok(s.by('Next month').props.disabled);
+  await s.render(ui.NeuCalendar, props);
+  await s.fire(s.by('2024-03-04'));
+  assert.deepEqual(calls.slice(-2), ['2024-03-04', 'touch']);
+  assert.ok(s.text().includes('No events on this day'));
+});
+test('calendar year selection enforces month bounds and gracefully falls back on invalid locales', async (t) => {
+  const s = scene(t),
+    calls = [];
+  await s.render(ui.NeuCalendar, {
+    locale: '!',
+    defaultMonth: '2024-06',
+    max: '2025-02-03',
+    min: '2023-08-01',
+    onMonthChange: (x) => calls.push(x),
+  });
+  const presses = () =>
+    s.all('Pressable').filter((p) => p.props.accessibilityState?.expanded !== undefined);
+  await s.fire(presses()[1]);
+  assert.ok(s.by('2022').props.disabled);
+  await s.fire(s.by('2025'));
+  assert.ok(s.by('2025-03').props.disabled);
+  await s.fire(s.by('2025-01'));
+  assert.deepEqual(calls, ['2025-02', '2025-01']);
+  assert.ok(s.by('2025-01-03'));
+});
+test('date input renders the bounded picker without agenda and returns selection and touch', async (t) => {
+  const s = scene(t),
+    calls = [],
+    props = {
+      label: 'Date',
+      min: '2024-02-10',
+      max: '2024-02-29',
+      locale: '!',
+      onValueChange: (v) => calls.push(v),
+      onTouch: () => calls.push('touch'),
+    };
+  await s.render(ui.NeuDateInput, props);
+  await s.fire(s.by('Date'));
+  assert.ok(!s.text().includes('Agenda'));
+  assert.ok(s.by('2024-02-09').props.disabled);
+  await s.fire(s.by('2024-02-29'));
+  assert.deepEqual(calls, ['2024-02-29', 'touch']);
+  assert.equal(s.by('Date').props.accessibilityValue.text, '2024-02-29');
+  assert.equal(s.all('Modal').length, 0);
+  await s.render(ui.NeuDateInput, { ...props, readonly: true });
+  assert.ok(s.by('Date').props.disabled);
+});
+test('scheduler sorts valid time ranges, resets selection on week change and adapts to measured width', async (t) => {
+  const s = scene(t),
+    calls = [],
+    late = { id: 'a', title: 'Late', date: '2024-02-29', start: '13:00', end: '14:00' },
+    early = { ...late, id: 'b', title: 'Early', start: '09:00' },
+    events = Object.freeze([
+      late,
+      early,
+      { ...late, title: 'Reverse', end: '12:00' },
+      { ...late, title: 'Invalid', start: '24:00' },
+    ]);
+  await s.render(ui.NeuScheduler, {
+    events,
+    defaultDate: '2024-02-29',
+    firstDay: 0,
+    locale: '!',
+    onSelected: (item) => calls.push(item),
+    onSelectionChange: (v) => calls.push(v),
+    onDateChange: (d) => calls.push(d),
+  });
+  assert.ok(s.text().includes('09:00 – 14:00'));
+  assert.ok(!s.by('Reverse') && !s.by('Invalid'));
+  assert.ok(s.text().indexOf('Early') < s.text().indexOf('Late'));
+  await s.fire(s.by('Early'));
+  assert.equal(calls[1], early);
+  assert.ok(s.by('Early').props.accessibilityState.selected);
+  const layout = (width) =>
+    s.fire(s.all('View')[0], 'onLayout', { nativeEvent: { layout: { width } } });
+  await layout(700);
+  assert.equal(s.text().filter((x) => x === 'No events').length, 6);
+  await layout(319);
+  assert.equal(style(s.by('2024-02-29')).width, '22%');
+  await s.fire(s.by('Next week'));
+  assert.deepEqual(calls.slice(-2), ['2024-03-07', '']);
+  assert.ok(!s.by('Early'));
+});
+test('scheduler truncates the first and last week at supported dates', async (t) => {
+  const s = scene(t);
+  for (const [date, unavailable] of [
+    ['0001-01-01', 'Previous week'],
+    ['9999-12-31', 'Next week'],
+  ]) {
+    await s.render(ui.NeuScheduler, { date, events: [] });
+    assert.ok(s.by(unavailable).props.disabled);
+    assert.ok(s.by(date).props.accessibilityState.selected);
+  }
+});

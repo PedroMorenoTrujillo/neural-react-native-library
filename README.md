@@ -115,6 +115,10 @@ La [matriz por componente](MATRIX.md) relaciona entradas, salidas, modelos, refe
 
 `NeuModal` admite `header`, `footer` y `children`. `NeuConfirmDialog` permite mantener la confirmación abierta mediante `closeOnConfirm={false}`. `NeuBottomSheet`, `NeuSidebar`, `NeuSpeedDial` y `NeuToast` usan el mismo modelo de apertura. `onDismissed` en los diálogos corresponde al evento nativo de iOS. En Toast indica el descarte del aviso.
 
+## Calendario y agenda
+
+`NeuCalendar` y `NeuDateInput` reciben fechas locales `YYYY-MM-DD`. `NeuCalendar` también admite `month` en formato `YYYY-MM`. Las solicitudes de edición devuelven el evento original para que lo actualice la aplicación. `NeuScheduler` admite `day`, `week` o `auto` y horas locales `HH:mm`.
+
 ## Desarrollo
 
 Ejecutar `npm ci --strict-peer-deps` y `npm test` con Node 22. El segundo comando compila, genera declaraciones y ejecuta las pruebas con primitivas nativas simuladas. El recorrido de dispositivos consume un tarball verificado.

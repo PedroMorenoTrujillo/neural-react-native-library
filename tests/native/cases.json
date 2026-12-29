@@ -463,5 +463,30 @@
         "react": "NeuToast"
       }
     ]
+  },
+  {
+    "scene": 27,
+    "components": [
+      {
+        "entry": "calendar",
+        "selector": "neu-calendar",
+        "react": "NeuCalendar"
+      }
+    ]
+  },
+  {
+    "scene": 28,
+    "components": [
+      {
+        "entry": "date-input",
+        "selector": "neu-date-input",
+        "react": "NeuDateInput"
+      },
+      {
+        "entry": "scheduler",
+        "selector": "neu-scheduler",
+        "react": "NeuScheduler"
+      }
+    ]
   }
 ]

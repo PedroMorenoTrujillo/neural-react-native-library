@@ -157,7 +157,13 @@ for (const { entry, scene, react, selector } of entries)
 const mobile = load('foundation/mobile.css').replace(/\/\*[\s\S]*?\*\//g, '');
 const evidence = require('./native/evidence.json');
 for (const { entry, scene, react, selector } of entries) {
-  const rev = entry === 'spinner' ? '16eef02' : entry === 'tabs' ? '77955cd' : ref;
+  const rev = ['calendar', 'date-input', 'scheduler'].includes(entry)
+    ? '6f8e743'
+    : entry === 'spinner'
+      ? '16eef02'
+      : entry === 'tabs'
+        ? '77955cd'
+        : ref;
   const name = entry + '/' + entry + '.ts',
     own = load(name, rev),
     anchored = own.includes('NeuAnchoredOverlay'),

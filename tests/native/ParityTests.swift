@@ -22,6 +22,56 @@ final class ParityTests: XCTestCase {
         shot.lifetime = .keepAlways
         add(shot)
     }
+    func testCollapse() {
+        continueAfterFailure = false
+        app.launch()
+        tap("Motion","7-ready")
+        check("Una opción disponible")
+        XCTAssertFalse(element("Bloqueada").isEnabled)
+        capture("7light")
+        tap("Segunda opción","7-b")
+        check("Otra opción disponible")
+        capture("7single")
+        XCTAssertFalse(element("Una opción disponible").exists)
+        tap("Change","Reset")
+        tap("Primera opción","7-ba")
+        check("Otra opción disponible")
+        check("Una opción disponible")
+        capture("7dark")
+        tap("Segunda opción","7-a")
+        XCTAssertFalse(element("Otra opción disponible").exists)
+        tap("Next","8-ready")
+        check("Contenido del panel")
+        check("Pie del panel")
+        capture("8light")
+        for mode in ["light","dark"] {
+            if mode == "dark" {
+                tap("Change","Reset")
+                capture("8dark")
+            }
+            tap("Editor","Editing")
+            tap("Detalles del panel","8-shut")
+            check("Idle")
+            capture("8closed"+mode)
+            XCTAssertFalse(element("Editor").exists)
+            XCTAssertFalse(element("Pie del panel").exists)
+            check("Siempre visible")
+            tap("Detalles del panel","8-open")
+            check("Pie del panel")
+        }
+        tap("Next","9-ready")
+        check("Operación completada")
+        check("Contenido extra")
+        capture("9light")
+        tap("Change","Reset")
+        capture("9dark")
+        tap("Reset","Change")
+        tap("Cerrar aviso","9-closed")
+        capture("9closed")
+        XCTAssertFalse(element("Operación completada").exists)
+        check("Información")
+    }
+
     func testParity() {
         continueAfterFailure = false
         app.launch()

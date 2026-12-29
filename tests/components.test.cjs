@@ -5,6 +5,8 @@ const { act, createElement: h } = require('react');
 
 global.IS_REACT_ACT_ENVIRONMENT = true;
 let scheme = 'light';
+const motionListeners = new Set();
+let queue = null;
 // Only replace the platform primitives. Render the packed API in the device suite.
 require.cache[require.resolve('react-native')] = {
   loaded: true,
@@ -14,7 +16,10 @@ require.cache[require.resolve('react-native')] = {
     ActivityIndicator: 'ActivityIndicator',
     Image: 'Image',
     Pressable: 'Pressable',
+    TextInput: { State: { currentlyFocusedInput: () => null } },
+    Easing: { out: (fn) => fn, cubic: (v) => v ** 3 },
     Animated: {
+      View: 'AnimatedView',
       createAnimatedComponent: (x) => x,
       Value: class {
         constructor(value) {
@@ -23,12 +28,39 @@ require.cache[require.resolve('react-native')] = {
         setValue(v) {
           this.value = v;
         }
+        interpolate(config) {
+          return { value: this, config };
+        }
       },
-      timing: (v, { toValue }) => ({ start: () => v.setValue(toValue), stop: () => {} }),
+      timing: (v, config) => {
+        const transition = {
+          config,
+          stopped: false,
+          start(done) {
+            this.finish = () => {
+              if (!this.stopped) v.setValue(config.toValue);
+              done?.({ finished: true });
+            };
+            if (queue) queue.push(this);
+            else this.finish();
+          },
+          stop() {
+            this.stopped = true;
+          },
+        };
+        return transition;
+      },
     },
     AccessibilityInfo: {
       isReduceMotionEnabled: async () => false,
-      addEventListener: () => ({ remove() {} }),
+      addEventListener: (_, fn) => {
+        motionListeners.add(fn);
+        return {
+          remove() {
+            motionListeners.delete(fn);
+          },
+        };
+      },
     },
     ScrollView: 'ScrollView',
     Switch: 'Switch',
@@ -512,4 +544,220 @@ test('the switch keeps the native slot centered in each size', async (t) => {
     assert.deepEqual(style(s.by('Slot')).transform, [{ scale }]);
     assert.equal(style(s.all('View').at(-1)).width, width);
   }
+});
+
+test('accordion preserves original ids, excludes disabled items, and supports multi expansion', async (t) => {
+  const s = scene(t),
+    updates = [],
+    options = items.map((x) => ({ ...x, description: x.id + ' body' }));
+  const props = { items: options, onExpandedChange: (ids) => updates.push(ids) };
+  await s.render(ui.NeuAccordion, props);
+  assert.equal(s.by('Alpha').props.accessibilityState.expanded, false);
+  await s.fire(s.by('Alpha'));
+  assert.ok(s.text().includes('a body'));
+  await s.fire(s.by('Beta'));
+  await s.fire(s.by('Charlie'));
+  assert.ok(!s.text().includes('a body'));
+  await s.render(ui.NeuAccordion, { ...props, multiple: true });
+  await s.fire(s.by('Alpha'));
+  assert.ok(s.text().includes('c body') && s.text().includes('a body'));
+  await s.fire(s.by('Charlie'));
+  await s.render(ui.NeuAccordion, { ...props, disabled: true });
+  await s.fire(s.by('Alpha'));
+  assert.deepEqual(updates, [['a'], ['c'], ['c', 'a'], ['a']]);
+  const indicator = s.all('AnimatedView').find((n) => n.props.accessible === false);
+  assert.deepEqual(style(indicator).transform[0].rotate.config.outputRange, ['0deg', '180deg']);
+});
+test('panel projects custom slots once, keeps the title accessible and guards a fixed header', async (t) => {
+  const s = scene(t),
+    hits = [];
+  const props = {
+    title: 'Panel',
+    header: h('Text', null, 'Heading'),
+    children: h('Text', null, 'Body'),
+    footer: h('Text', null, 'Footer'),
+    onCollapsedChange: (v) => hits.push(v),
+  };
+  await s.render(ui.NeuPanel, { ...props, collapsible: false });
+  assert.equal(s.by('Panel').props.accessibilityRole, 'header');
+  await s.fire(s.by('Panel'));
+  assert.deepEqual(s.text(), ['Heading', 'Body', 'Footer']);
+  await s.render(ui.NeuPanel, props);
+  await s.fire(s.by('Panel'));
+  assert.deepEqual(s.text(), ['Heading', '+']);
+  await s.fire(s.by('Panel'));
+  assert.deepEqual(s.text(), ['Heading', '−', 'Body', 'Footer']);
+  assert.deepEqual(hits, [true, false]);
+});
+test('alert renders the merged info glyph by default and respects custom or hidden icons', async (t) => {
+  const s = scene(t);
+  const props = { message: 'Status' };
+  await s.render(ui.NeuAlert, props);
+  assert.ok(s.all('SvgXml')[0].props.xml.includes('M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0zM12 11v6M12 7v.1'));
+  await s.render(ui.NeuAlert, { ...props, svg: ui.NEU_CHECK_ICON });
+  assert.equal(s.all('SvgXml')[0].props.xml, ui.NEU_CHECK_ICON);
+  await s.render(ui.NeuAlert, { ...props, showIcon: false });
+  assert.equal(s.all('SvgXml').length, 0);
+});
+test('alert uses semantic icons, emits before exit, blocks interaction and hides descendants', async (t) => {
+  const s = scene(t),
+    events = [];
+  await s.render(ui.NeuAlert, {
+    title: 'Saved',
+    message: 'Done',
+    tone: 'success',
+    variant: 'outline',
+    closable: true,
+    onVisibleChange: (v) => events.push(v),
+    onClosed: () => events.push('closed'),
+  });
+  assert.equal(s.all('SvgXml')[0].props.xml, ui.NEU_CHECK_ICON);
+  assert.equal(
+    style(s.all('View').find((n) => n.props.accessibilityRole === 'alert')).borderColor,
+    light.success,
+  );
+  queue = [];
+  try {
+    await s.fire(s.by('Close'));
+    assert.deepEqual(events, [false, 'closed']);
+    const layer = s.all('AnimatedView')[0];
+    assert.equal(layer.props.pointerEvents, 'none');
+    assert.equal(layer.props.importantForAccessibility, 'no-hide-descendants');
+    assert.ok(layer.props.accessibilityElementsHidden);
+    await s.fire(s.by('Close'));
+    assert.deepEqual(events, [false, 'closed']);
+    await act(async () => queue.forEach((a) => a.finish()));
+    assert.deepEqual(s.text(), []);
+    assert.equal(s.all('View').length, 1); // Empty host still participates in parent gap.
+  } finally {
+    queue = null;
+  }
+});
+test('collapse applies first height immediately, ignores nonfinite values, animates changes and cancels stale exits', async (t) => {
+  const s = scene(t),
+    measure = (height) =>
+      s.fire(
+        s.all('View').find((v) => v.props.onLayout),
+        'onLayout',
+        { nativeEvent: { layout: { height } } },
+      );
+  const props = { title: 'Panel', children: h('Text', null, 'Body') };
+  await s.render(ui.NeuPanel, props);
+  const height = () => style(s.all('AnimatedView')[0]).height.value;
+  queue = [];
+  try {
+    await measure(42);
+    await measure(NaN);
+    assert.equal(height(), 42);
+    assert.equal(queue.length, 0);
+    await measure(80);
+    assert.equal(queue.at(-1).config.duration, 216);
+    await act(async () => queue.at(-1).finish());
+    assert.equal(height(), 80);
+    await s.fire(s.by('Panel'));
+    const exiting = queue.slice(-2);
+    assert.ok(exiting.every((a) => a.config.duration === 180));
+    await s.fire(s.by('Panel'));
+    assert.ok(exiting.every((a) => a.stopped));
+    await act(async () => exiting.forEach((a) => a.finish()));
+    assert.ok(s.text().includes('Body'));
+    assert.equal(s.all('AnimatedView')[0].props.pointerEvents, 'auto');
+    await act(async () => motionListeners.forEach((fn) => fn(true)));
+    await measure(-10);
+    assert.equal(height(), 0);
+    await s.fire(s.by('Panel'));
+    assert.equal(s.all('AnimatedView').length, 0);
+  } finally {
+    queue = null;
+  }
+});
+test('motion clamps durations, zero duration skips transitions and controlled props remain authoritative', async (t) => {
+  const { motionDuration } = require('../dist/collapse');
+  assert.equal(motionDuration(Infinity, true), 216);
+  assert.equal(motionDuration(-1, false), 0);
+  assert.equal(motionDuration(900, true), 1000);
+  const s = scene(t),
+    events = [];
+  const render = (collapsed) =>
+    s.render(NeuTheme, {
+      tokens: { duration: 0 },
+      children: h(
+        ui.NeuPanel,
+        { title: 'Zero', collapsed, onCollapsedChange: (v) => events.push(v) },
+        h('Text', null, 'Body'),
+      ),
+    });
+  await render(false);
+  await s.fire(s.by('Zero'));
+  assert.ok(s.text().includes('Body'));
+  assert.deepEqual(events, [true]);
+  await render(true);
+  assert.ok(!s.text().includes('Body'));
+});
+
+test('zero duration delivers blur to a closing descendant, preserves outside focus and cancels pending removal', async (t) => {
+  const state = require('react-native').TextInput.State;
+  let calls = 0;
+  const field = {
+    blur() {
+      calls++;
+    },
+  };
+  const frames = new Map();
+  let frame = 0;
+  const previous = state.currentlyFocusedInput;
+  const request = global.requestAnimationFrame,
+    cancel = global.cancelAnimationFrame;
+  global.requestAnimationFrame = (fn) => {
+    frames.set(++frame, fn);
+    return frame;
+  };
+  global.cancelAnimationFrame = (id) => {
+    frames.delete(id);
+  };
+  const flush = () =>
+    act(async () => {
+      for (const [id, fn] of [...frames]) {
+        frames.delete(id);
+        fn();
+      }
+    });
+  const root = createRoot({ createRefValue: () => ({ contains: (input) => input === field }) });
+  t.after(async () => {
+    await act(async () => root.unmount());
+    state.currentlyFocusedInput = previous;
+    if (request) global.requestAnimationFrame = request;
+    else delete global.requestAnimationFrame;
+    if (cancel) global.cancelAnimationFrame = cancel;
+    else delete global.cancelAnimationFrame;
+  });
+  const render = (closed) =>
+    act(async () =>
+      root.render(
+        h(
+          NeuTheme,
+          { tokens: { duration: 0 } },
+          h(ui.NeuPanel, { title: 'P', collapsed: closed }, h('TextInput')),
+        ),
+      ),
+    );
+  const mounted = () => root.container.queryAll((node) => node.type === 'TextInput').length;
+  await render(false);
+  state.currentlyFocusedInput = () => ({ blur: () => assert.fail('blurred unrelated input') });
+  await render(true);
+  assert.equal(mounted(), 0);
+  await render(false);
+  state.currentlyFocusedInput = () => field;
+  await render(true);
+  assert.equal(calls, 1);
+  assert.equal(mounted(), 1);
+  await flush();
+  await render(false);
+  assert.equal(frames.size, 0);
+  await render(true);
+  await flush();
+  assert.equal(mounted(), 1);
+  await flush();
+  assert.equal(mounted(), 0);
+  assert.equal(calls, 2);
 });

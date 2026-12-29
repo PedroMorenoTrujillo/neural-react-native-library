@@ -54,6 +54,14 @@ Cada selector de Angular se exporta como componente React sin el sufijo Componen
 
 La respuesta háptica es opcional. Proporcionar un driver a NeuHapticsProvider para activarla. nativeHapticsDriver adapta un módulo con impactAsync, notificationAsync y selectionAsync. Sin proveedor no se solicita vibración. El intervalo predeterminado es de 80 ms. Las pruebas comprueban la llamada al driver, sin inferir vibración física.
 
+## Superficies plegables
+
+- `NeuAccordion` recibe `items` y una lista de ids en `expanded` o `defaultExpanded`. Empieza cerrado por defecto. `multiple` permite varias secciones abiertas. `onExpandedChange` devuelve la lista actualizada. Se puede deshabilitar todo el control o una opción concreta.
+- `NeuPanel` empieza abierto. Admite `collapsed`, `defaultCollapsed`, `onCollapsedChange` y `collapsible`. El título obligatorio identifica la cabecera incluso con `header` personalizado. El cuerpo y el pie se proyectan mediante `children` y `footer`.
+- `NeuAlert` requiere `message`. Empieza visible, con tono informativo y sin botón de cierre. Admite `visible`, `defaultVisible`, `title`, `tone`, `variant`, `showIcon`, `svg` y contenido adicional. Con `closable`, al pulsar el botón identificado por `closeLabel` se emite primero `onVisibleChange(false)` y después `onClosed()` al iniciar la salida.
+
+Los tres respetan el movimiento reducido y el token `duration`. Durante la salida, el contenido deja de responder y queda oculto a los lectores de pantalla. El cierre solo desenfoca un editor descendiente. [Pruebas de cierre y foco](PARITY.md#superficies-plegables).
+
 ## Desarrollo
 
 Ejecutar `npm ci --strict-peer-deps` y `npm test` con Node 22. El segundo comando compila, genera declaraciones y ejecuta las pruebas con primitivas nativas simuladas. El recorrido de dispositivos consume un tarball verificado.

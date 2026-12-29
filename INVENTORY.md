@@ -2,7 +2,7 @@
 
 Referencia [33e8f38](https://github.com/PedroMorenoTrujillo/neural-native/tree/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src) y catálogo de apps/showcase/src/app/catalogue-data.ts. Se cuentan entradas públicas, no etiquetas internas.
 
-73 entradas del catálogo. Las 26 sencillas están implementadas y probadas en emulador Android y simulador iOS. Las 47 difíciles quedan pendientes.
+29 de las 73 entradas del catálogo están implementadas y probadas en emulador Android y simulador iOS. Se completaron las 26 sencillas y tres de las 47 difíciles (Accordion, Alert y Panel). Quedan 44 pendientes.
 
 Theme está implementado como proveedor de esquema y tokens. Foundation se reutiliza parcialmente. Haptics incluye proveedor, control de frecuencia y adaptador opcional. Son tres módulos fuera del catálogo. TabPanel pertenece a Tabs.
 
@@ -58,15 +58,15 @@ Las sencillas permiten composición, formatos y acciones locales. Las difíciles
 
 | Entrada | Selector | Líneas | React Native |
 | --- | --- | ---: | --- |
-| accordion | neu-accordion | 57 | Pendiente |
-| alert | neu-alert | 58 | Pendiente |
+| accordion | neu-accordion | 57 | Probado en Android e iOS |
+| alert | neu-alert | 58 | Probado en Android e iOS |
 | bottom-sheet | neu-bottom-sheet | 128 | Pendiente |
 | confirm-dialog | neu-confirm-dialog | 68 | Pendiente |
 | context-menu | neu-context-menu | 76 | Pendiente |
 | image-viewer | neu-image-viewer | 309 | Pendiente |
 | menu | neu-menu | 77 | Pendiente |
 | modal | neu-modal | 131 | Pendiente |
-| panel | neu-panel | 44 | Pendiente |
+| panel | neu-panel | 44 | Probado en Android e iOS |
 | popover | neu-popover | 46 | Pendiente |
 | sidebar | neu-sidebar | 92 | Pendiente |
 | skeleton | neu-skeleton | 91 | Pendiente |

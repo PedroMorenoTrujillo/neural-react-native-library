@@ -5,6 +5,9 @@ import {
   NeuSpinner,
   type NeuTone,
 } from '@neural-ui/react-native';
+import { NeuAccordion } from '@neural-ui/react-native/accordion';
+import { NeuPanel } from '@neural-ui/react-native/panel';
+import { NeuAlert } from '@neural-ui/react-native/alert';
 import { NeuBadge } from '@neural-ui/react-native/badge';
 
 export function Consumer({ tone }: { tone: NeuTone }) {
@@ -65,3 +68,27 @@ export function Inputs() {
 
 // @ts-expect-error Single selection also uses an array of ids.
 const wrong: ComponentProps<typeof UI.NeuToggleButtonGroup> = { label: 'Tabs', value: 'a' };
+
+export function Surfaces() {
+  return (
+    <NeuTheme>
+      <NeuAlert
+        message="Saved"
+        closable
+        onVisibleChange={(visible) => !visible}
+        onClosed={() => {}}
+      />
+      <NeuPanel title="Details" footer={<NeuBadge label="End" />} onCollapsedChange={(v) => !v}>
+        <NeuAccordion
+          items={options}
+          defaultExpanded={['a']}
+          onExpandedChange={(ids) => ids.slice()}
+        />
+      </NeuPanel>
+    </NeuTheme>
+  );
+}
+// @ts-expect-error An alert always requires a message.
+const emptyAlert = <UI.NeuAlert />;
+// @ts-expect-error The panel title remains its accessible name even with a custom header.
+const unlabeledPanel = <UI.NeuPanel header={<NeuBadge label="X" />} />;

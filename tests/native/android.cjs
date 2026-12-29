@@ -83,34 +83,82 @@ const actions = [
     ['Next page', 'page2'],
   ],
 ];
+function motion() {
+  tap('Motion', '7-ready');
+  expect('Una opción disponible');
+  capture('7light');
+  tap('Bloqueada', '7-ready');
+  tap('Segunda opción', '7-b');
+  expect('Otra opción disponible');
+  assert.ok(!node('Una opción disponible'));
+  capture('7single');
+  tap('Change', 'Reset');
+  tap('Primera opción', '7-ba');
+  expect('Otra opción disponible');
+  expect('Una opción disponible');
+  capture('7dark');
+  tap('Segunda opción', '7-a');
+  assert.ok(!node('Otra opción disponible'));
+  tap('Next', '8-ready');
+  expect('Contenido del panel');
+  expect('Pie del panel');
+  capture('8light');
+  for (const mode of ['light', 'dark']) {
+    if (mode === 'dark') {
+      tap('Change', 'Reset');
+      capture('8dark');
+    }
+    tap('Editor', 'Editing');
+    tap('Detalles del panel', '8-shut');
+    expect('Idle');
+    assert.ok(!node('Editor') && !node('Pie del panel'));
+    expect('Siempre visible');
+    capture('8closed' + mode);
+    tap('Detalles del panel', '8-open');
+    expect('Pie del panel');
+  }
+  tap('Next', '9-ready');
+  expect('Operación completada');
+  expect('Contenido extra');
+  capture('9light');
+  tap('Change', 'Reset');
+  capture('9dark');
+  tap('Reset', 'Change');
+  tap('Cerrar aviso', '9-closed');
+  assert.ok(!node('Operación completada'));
+  expect('Información');
+  capture('9closed');
+}
 try {
   shell('am', 'start', '-S', '-n', 'dev.neural.parity/.MainActivity');
   pause(1200);
-  for (let i = 0; i < actions.length; i++) {
-    expect(i + '-ready');
-    if (i === 0) {
-      expect('Nuevo');
-      expect('Descarga · 65%');
-      expect('Cargando');
+  if (process.argv.includes('--motion')) motion();
+  else
+    for (let i = 0; i < actions.length; i++) {
+      expect(i + '-ready');
+      if (i === 0) {
+        expect('Nuevo');
+        expect('Descarga · 65%');
+        expect('Cargando');
+      }
+      if (i === 2) {
+        expect('Ada Lovelace');
+        expect('1 more people');
+        expect('Inicio, Completed');
+        expect('Agua · 1');
+      }
+      capture(i + 'light');
+      tap('Change', 'Reset');
+      if (i === 0) expect('Descarga · 100%');
+      if (i === 1) expect('Obligatorio');
+      if (i === 2) expect('2 more people');
+      capture(i + 'dark');
+      tap('Reset', 'Change');
+      for (const [label, result] of actions[i])
+        tap(label, result === 'Collapse path' ? result : i + '-' + result);
+      if (actions[i].length) capture(i + 'active');
+      if (i < 6) tap('Next', i + 1 + '-ready');
     }
-    if (i === 2) {
-      expect('Ada Lovelace');
-      expect('1 more people');
-      expect('Inicio, Completed');
-      expect('Agua · 1');
-    }
-    capture(i + 'light');
-    tap('Change', 'Reset');
-    if (i === 0) expect('Descarga · 100%');
-    if (i === 1) expect('Obligatorio');
-    if (i === 2) expect('2 more people');
-    capture(i + 'dark');
-    tap('Reset', 'Change');
-    for (const [label, result] of actions[i])
-      tap(label, result === 'Collapse path' ? result : i + '-' + result);
-    if (actions[i].length) capture(i + 'active');
-    if (i < 6) tap('Next', i + 1 + '-ready');
-  }
 } finally {
   shell('rm', '-f', file);
 }

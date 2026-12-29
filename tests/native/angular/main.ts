@@ -4,7 +4,7 @@ import { AppRegistry, Image, Platform, processColor } from 'react-native';
 import { mount } from '@ng-native/platform';
 import { currentConditions, deviceTokens, watchConditions } from '@ng-native/device';
 import { getFabricUIManager, registerPlatformComponents } from '@ng-native/fabric';
-import { View, Text, Pressable } from '@ng-native/components';
+import { View, Text, Pressable, TextInput } from '@ng-native/components';
 import { NeuAvatarComponent } from '@neural-ui/native/avatar';
 import { NeuAvatarGroupComponent } from '@neural-ui/native/avatar-group';
 import { NeuBadgeComponent } from '@neural-ui/native/badge';
@@ -32,6 +32,13 @@ import { NeuTimelineComponent } from '@neural-ui/native/timeline';
 import { NeuToggleButtonGroupComponent } from '@neural-ui/native/toggle-button-group';
 import { NeuToolbarComponent } from '@neural-ui/native/toolbar';
 import { NeuThemeComponent } from '@neural-ui/native/theme';
+import { NeuAccordionComponent } from '@neural-ui/native/accordion';
+import {
+  NeuPanelComponent,
+  NeuPanelHeaderDirective,
+  NeuPanelFooterDirective,
+} from '@neural-ui/native/panel';
+import { NeuAlertComponent } from '@neural-ui/native/alert';
 @Component({
   selector: 'parity-case',
   imports: [
@@ -39,6 +46,12 @@ import { NeuThemeComponent } from '@neural-ui/native/theme';
     Text,
     Pressable,
     NeuThemeComponent,
+    TextInput,
+    NeuAccordionComponent,
+    NeuPanelComponent,
+    NeuPanelHeaderDirective,
+    NeuPanelFooterDirective,
+    NeuAlertComponent,
     NeuAvatarComponent,
     NeuAvatarGroupComponent,
     NeuBadgeComponent,
@@ -66,7 +79,9 @@ import { NeuThemeComponent } from '@neural-ui/native/theme';
     NeuToggleButtonGroupComponent,
     NeuToolbarComponent,
   ],
-  template: ` <neu-theme [scheme]="changed() ? 'dark' : 'light'"
+  template: ` <neu-theme
+    [tokens]="changed() && page() >= 7 ? { duration: 0 } : {}"
+    [scheme]="changed() ? 'dark' : 'light'"
     ><view class="stage">
       <view class="head">
         <pressable accessibilityRole="button" (press)="changed.set(!changed())"
@@ -77,6 +92,11 @@ import { NeuThemeComponent } from '@neural-ui/native/theme';
         <pressable accessibilityRole="button" (press)="next()"
           ><text class="action" [style.color]="color()">Next</text></pressable
         >
+        @if (page() === 0) {
+          <pressable accessibilityRole="button" (press)="page.set(7); changed.set(false)"
+            ><text [style.color]="color()" [style.padding]="8">Motion</text></pressable
+          >
+        }
         <text class="status" [style.color]="color()">{{ page() }}-{{ result() }}</text>
       </view>
       @if (page() === 0) {
@@ -164,11 +184,59 @@ import { NeuThemeComponent } from '@neural-ui/native/theme';
         <neu-breadcrumb [items]="path" (selected)="hit('crumb' + $event.id)" />
         <neu-detail-list [items]="details" (action)="hit('detail' + $event.id)" />
         <neu-pagination [total]="80" (pageChange)="hit('page' + $event)" />
+      }
+      @if (page() === 7) {
+        <neu-accordion
+          [items]="sections"
+          [expanded]="initialIds"
+          [multiple]="changed()"
+          (expandedChange)="hit($event.join('') || 'none')"
+        />
+      }
+      @if (page() === 8) {
+        <neu-panel title="Detalles del panel" (collapsedChange)="hit($event ? 'shut' : 'open')">
+          <text neuPanelHeader [style.color]="color()" [style.fontSize]="18">Detalles</text>
+          <text [style.color]="color()">Contenido del panel</text>
+          <text-input
+            accessibilityLabel="Editor"
+            class="editor"
+            [style.color]="color()"
+            (focus)="editing.set(true)"
+            (blur)="editing.set(false)"
+          />
+          <text neuPanelFooter [style.color]="color()">Pie del panel</text>
+        </neu-panel>
+        <neu-panel title="Panel fijo" [collapsible]="false"
+          ><text [style.color]="color()">Siempre visible</text></neu-panel
+        >
+        <text [style.color]="color()">{{ editing() ? 'Editing' : 'Idle' }}</text>
+      }
+      @if (page() === 9) {
+        <neu-alert
+          title="Guardado"
+          message="Operación completada"
+          [tone]="changed() ? 'warning' : 'success'"
+          [variant]="changed() ? 'outline' : 'soft'"
+          [closable]="true"
+          closeLabel="Cerrar aviso"
+          (visibleChange)="hit($event ? 'shown' : 'hidden')"
+          (closed)="hit('closed')"
+        >
+          <text [style.color]="color()">Contenido extra</text>
+        </neu-alert>
+        <neu-alert message="Información" />
+        <neu-alert message="Atención" tone="danger" variant="outline" />
+        <neu-alert message="Sin icono" [showIcon]="false" />
       }</view
   ></neu-theme>`,
   styles: `
     :host {
       flex: 1;
+    }
+    .editor {
+      height: 44px;
+      font-size: 16px;
+      padding: 8px;
     }
     .stage {
       padding: 24px;
@@ -191,6 +259,13 @@ import { NeuThemeComponent } from '@neural-ui/native/theme';
   `,
 })
 class ParityCase {
+  readonly initialIds = ['a'];
+  readonly editing = signal(false);
+  readonly sections = [
+    { id: 'a', label: 'Primera opción', description: 'Una opción disponible' },
+    { id: 'b', label: 'Segunda opción', description: 'Otra opción disponible' },
+    { id: 'c', label: 'Bloqueada', description: 'No disponible', disabled: true },
+  ];
   readonly changed = signal(false);
   readonly page = signal(0);
   readonly result = signal('ready');
@@ -202,7 +277,7 @@ class ParityCase {
   }
   next() {
     this.changed.set(false);
-    this.page.set((this.page() + 1) % 7);
+    this.page.set((this.page() + 1) % 10);
     this.hit('ready');
   }
   readonly plus =

@@ -1,8 +1,11 @@
 import { registerRootComponent } from 'expo';
 import { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View, TextInput } from 'react-native';
 import {
   NeuTheme,
+  NeuAccordion,
+  NeuPanel,
+  NeuAlert,
   NeuAvatar,
   NeuAvatarGroup,
   NeuBadge,
@@ -68,13 +71,22 @@ const details = [
   { id: 'a', label: 'Nombre', value: 'Ada', action: 'Edit' },
   { id: 'b', label: 'País', value: 'ES' },
 ];
+const sections = [
+  { id: 'a', label: 'Primera opción', description: 'Una opción disponible' },
+  { id: 'b', label: 'Segunda opción', description: 'Otra opción disponible' },
+  { id: 'c', label: 'Bloqueada', description: 'No disponible', disabled: true },
+];
 function ParityCase() {
+  const [editing, setEditing] = useState(false);
   const [changed, setChanged] = useState(false),
     [page, setPage] = useState(0),
     [result, hit] = useState('ready');
   const color = changed ? 'white' : 'black';
   return (
-    <NeuTheme scheme={changed ? 'dark' : 'light'}>
+    <NeuTheme
+      tokens={changed && page >= 7 ? { duration: 0 } : undefined}
+      scheme={changed ? 'dark' : 'light'}
+    >
       <View style={{ padding: 24, paddingTop: 68, gap: 12 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', height: 48, gap: 12 }}>
           <Pressable accessibilityRole="button" onPress={() => setChanged(!changed)}>
@@ -84,12 +96,23 @@ function ParityCase() {
             accessibilityRole="button"
             onPress={() => {
               setChanged(false);
-              setPage((page + 1) % 7);
+              setPage((page + 1) % 10);
               hit('ready');
             }}
           >
             <Text style={{ fontSize: 16, padding: 10, color }}>Next</Text>
           </Pressable>
+          {page === 0 && (
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => {
+                setPage(7);
+                setChanged(false);
+              }}
+            >
+              <Text style={{ color, padding: 8 }}>Motion</Text>
+            </Pressable>
+          )}
           <Text style={{ fontSize: 14, color }}>
             {page}-{result}
           </Text>
@@ -184,6 +207,56 @@ function ParityCase() {
             <NeuBreadcrumb items={path} onSelected={(v) => hit('crumb' + v.id)} />
             <NeuDetailList items={details} onAction={(v) => hit('detail' + v.id)} />
             <NeuPagination total={80} onPageChange={(v) => hit('page' + v)} />
+          </>
+        )}
+
+        {page === 7 && (
+          <NeuAccordion
+            items={sections}
+            defaultExpanded={['a']}
+            multiple={changed}
+            onExpandedChange={(ids) => hit(ids.join('') || 'none')}
+          />
+        )}
+        {page === 8 && (
+          <>
+            <NeuPanel
+              title="Detalles del panel"
+              header={<Text style={{ color, fontSize: 18 }}>Detalles</Text>}
+              footer={<Text style={{ color }}>Pie del panel</Text>}
+              onCollapsedChange={(v) => hit(v ? 'shut' : 'open')}
+            >
+              <Text style={{ color }}>Contenido del panel</Text>
+              <TextInput
+                accessibilityLabel="Editor"
+                style={{ height: 44, fontSize: 16, padding: 8, color }}
+                onFocus={() => setEditing(true)}
+                onBlur={() => setEditing(false)}
+              />
+            </NeuPanel>
+            <NeuPanel title="Panel fijo" collapsible={false}>
+              <Text style={{ color }}>Siempre visible</Text>
+            </NeuPanel>
+            <Text style={{ color }}>{editing ? 'Editing' : 'Idle'}</Text>
+          </>
+        )}
+        {page === 9 && (
+          <>
+            <NeuAlert
+              title="Guardado"
+              message="Operación completada"
+              tone={changed ? 'warning' : 'success'}
+              variant={changed ? 'outline' : 'soft'}
+              closable
+              closeLabel="Cerrar aviso"
+              onVisibleChange={(v) => hit(v ? 'shown' : 'hidden')}
+              onClosed={() => hit('closed')}
+            >
+              <Text style={{ color }}>Contenido extra</Text>
+            </NeuAlert>
+            <NeuAlert message="Información" />
+            <NeuAlert message="Atención" tone="danger" variant="outline" />
+            <NeuAlert message="Sin icono" showIcon={false} />
           </>
         )}
       </View>

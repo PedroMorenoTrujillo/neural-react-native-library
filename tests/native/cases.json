@@ -163,5 +163,35 @@
         "react": "NeuPagination"
       }
     ]
+  },
+  {
+    "scene": 7,
+    "components": [
+      {
+        "entry": "accordion",
+        "selector": "neu-accordion",
+        "react": "NeuAccordion"
+      }
+    ]
+  },
+  {
+    "scene": 8,
+    "components": [
+      {
+        "entry": "panel",
+        "selector": "neu-panel",
+        "react": "NeuPanel"
+      }
+    ]
+  },
+  {
+    "scene": 9,
+    "components": [
+      {
+        "entry": "alert",
+        "selector": "neu-alert",
+        "react": "NeuAlert"
+      }
+    ]
   }
 ]

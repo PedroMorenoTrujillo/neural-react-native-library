@@ -1,4 +1,8 @@
-# Paridad de los 26 componentes sencillos
+# Paridad con Angular Native
+
+[Superficies plegables](#superficies-plegables) documenta el segundo grupo.
+
+## Los 26 componentes sencillos
 
 Verificación local del 29 de diciembre de 2026. La referencia fue [Angular Native de Neural en 33e8f38](https://github.com/PedroMorenoTrujillo/neural-native/tree/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src), con @neural-ui/native 0.1.0-beta.24, @ng-native 0.34.1 y los contratos de sus pruebas de presentación, controles, formularios, selección, temas, navegación y distribución. El catálogo de la referencia contiene 73 entradas. Esta fase cubre las 26 identificadas como sencillas en [INVENTORY.md](INVENTORY.md).
 
@@ -56,12 +60,51 @@ export EXPO_OFFLINE=1 EXPO_NO_TELEMETRY=1 NODE_ENV=production CI=1
 Definir RUN como react o angular según la ejecución. Con ANDROID_SERIAL apuntando al emulador y SIM_ID al simulador iniciado, ejecutar desde la raíz el bloque siguiente primero en React Native y después en Angular.
 
 ```sh
-(cd .candidate/android && ./gradlew :app:assembleRelease --no-daemon --max-workers=3 -PreactNativeArchitectures=arm64-v8a)
+(cd .candidate/android && ./gradlew :app:createBundleReleaseJsAndAssets --rerun :app:assembleRelease --no-daemon --max-workers=3 -PreactNativeArchitectures=arm64-v8a)
 adb -s "$ANDROID_SERIAL" install -r .candidate/android/app/build/outputs/apk/release/app-release.apk
 node tests/native/android.cjs "$ANDROID_SERIAL" ".native-run/$RUN"
 (cd .candidate/ios && xcodebuild -workspace Neuralparity.xcworkspace -scheme Neuralparity -configuration Release -destination "platform=iOS Simulator,id=$SIM_ID" -derivedDataPath ../../.native-run/build -jobs 3 CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES build)
 xcrun simctl install "$SIM_ID" .native-run/build/Build/Products/Release-iphonesimulator/Neuralparity.app
-(cd .native-run && xcodebuild test -project Parity.xcodeproj -scheme ParityTests -destination "platform=iOS Simulator,id=$SIM_ID" -derivedDataPath TestBuild -parallel-testing-enabled NO -jobs 2 -resultBundlePath "$RUN.xcresult")
+(cd .native-run && xcodebuild test -project Parity.xcodeproj -scheme ParityTests -destination "platform=iOS Simulator,id=$SIM_ID" -derivedDataPath TestBuild -parallel-testing-enabled NO -jobs 2 -only-testing:ParityTests/ParityTests/testParity -resultBundlePath "$RUN.xcresult")
 ```
 
 Para cambiar la escena aislada a la referencia de Angular, ejecutar `node tests/native/reference.cjs` y repetir el bloque de compilación y pruebas. Verificar en los logs de Metro que la entrada cambió de index.jsx a main.ts. Comparar las capturas con los mismos ajustes de pantalla y estado. Al terminar, cerrar los procesos propios, retirar exclusivamente los resultados regenerables y restaurar las dependencias declaradas con npm ci.
+
+## Superficies plegables
+
+El segundo grupo reúne las tres entradas que comparten `NeuCollapseComponent`. Reutilizan los tokens, el control de selección y las acciones existentes, sin necesitar un motor de gestos, un portal o una lista virtualizada. Se contrastaron los templates, `mobile.css`, los estilos locales y los contratos de Angular Native en `33e8f38`.
+
+| Escena | Acciones y comprobaciones |
+| --- | --- |
+| 7 · Accordion | Selección única y múltiple, opción bloqueada, contenido expandido y retirada del contenido al cerrar. |
+| 8 · Panel | Cabecera personalizada, editor con foco, pie proyectado, cierre y reapertura con y sin animación, panel fijo que permanece visible. La señal de edición debe volver a Idle al perder el foco. |
+| 9 · Alert | Variantes tonal y de contorno, iconos semánticos y ocultos, contenido adicional, botón con nombre accesible y cierre. |
+
+Se ejecutaron apps Expo 58.1.2 Release en el Mac, con un emulador Android 35 Pixel 6 arm64 y un simulador iOS 27.3 iPhone 17. El recorrido usa tema claro con duración normal y oscuro con duración cero. Cada implementación recibió 18 pulsaciones en Android y 17 en iOS, donde XCTest comprueba directamente que la opción bloqueada está deshabilitada.
+
+### Fallo de foco en Angular Native
+
+Con `@neural-ui/native@0.1.0-beta.24`, cerrar Panel con duración cero retiraba el editor antes de recibir su evento nativo de desenfoque. El indicador se quedaba en Editing en ambas plataformas. Se reprodujo también en el primer candidato de React. La corrección retiene brevemente el contenido oculto e inactivo para entregar el evento. Al reabrir se cancela la retirada pendiente. La aplicación de prueba comprueba el evento del campo, sin simularlo desde la cabecera.
+
+La referencia final fue un tarball local de la biblioteca Angular de la rama `feature/collapse-focus`, commit `a4c994c` basado en `33e8f38`. La prueba de regresión falló antes del cambio. Pasaron 91 pruebas en siete archivos de Angular, incluidas las dos de foco. La rama de Spinner `feature/spinner-accessibility` en `16eef02` sigue separada. Ninguna de las dos correcciones se ha integrado ni publicado.
+
+### Resultado de la comparación
+
+Se comparó el ancho completo de la zona de contenido tras estabilizar cada acción. Los diez estados son `7light`, `7single`, `7dark`, `8light`, `8closedlight`, `8dark`, `8closeddark`, `9light`, `9dark` y `9closed`.
+
+| Plataforma | Región vertical inclusiva | Pares idénticos | Píxeles distintos |
+| --- | --- | --- | --- |
+| Android 1080 × 2400 | 315–2149 | 10 de 10 | 0 |
+| iOS 1206 × 2622 | 360–2449 | 10 de 10 | 0 |
+
+Los seis estados anteriores al fallo también coincidieron con la versión publicada en las dos plataformas. En Android se compararon 123 apariciones de nodos con nombre o texto en las diez escenas. Coincidieron el orden, nombre, clase, zona, habilitación, capacidad de pulsación, marca y selección. En iOS se usaron las consultas de XCTest para comprobar la presencia, retirada y deshabilitación de los elementos relevantes.
+
+Las primeras comparaciones revelaron que el botón de Alert no estaba centrado y que al cerrar se perdía el espacio entre elementos. Se conservaron los contenedores equivalentes a los hosts de Angular y el trazado único del icono informativo generado por `@ng-native/icons`. Tras estos cambios se regeneró el bundle Android y se verificó la inclusión del nuevo trazado en el mapa de fuentes.
+
+Pasaron la compilación, 27 pruebas unitarias de React, el consumidor TSX y la comprobación de los 79 archivos del tarball instalado. Hay pruebas de duración, interrupción, movimiento reducido, accesibilidad durante la salida, orden de eventos y foco externo. No se midió cada fotograma de animación ni se probaron dispositivos físicos, VoiceOver o TalkBack manualmente. El bloque usa pulsaciones, sin gestos de arrastre.
+
+### Repetir las escenas 7 a 9
+
+Seguir la preparación anterior, con un único candidato a la vez. Ejecutar `node tests/native/android.cjs "$ANDROID_SERIAL" ".native-run/$RUN" --motion` en Android. En el comando de XCTest usar `-only-testing:ParityTests/ParityTests/testCollapse` y una carpeta de resultados distinta para cada ejecución. El botón Motion lleva a las escenas nuevas.
+
+Para reproducir el fallo usar la referencia publicada de la preparación anterior. Para comprobar la corrección, compilar el paquete Angular de `a4c994c` con Angular 22.2.2 y `@ng-native` 0.34.1 y generar su tarball con `npm pack`. Instalar el tarball como dependencia local de la app aislada antes de ejecutar `node tests/native/reference.cjs`. Mantener las dependencias pares en la instalación superior y comprobar que el paquete físico de la candidata contiene la corrección en `dist/foundation/motion.js`. Ejecutar de nuevo ambas compilaciones Release y los recorridos. No se necesitan cambios del showcase.

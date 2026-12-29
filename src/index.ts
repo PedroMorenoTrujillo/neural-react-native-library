@@ -27,3 +27,6 @@ export * from './nav';
 export * from './breadcrumb';
 export * from './detail-list';
 export * from './pagination';
+export * from './accordion';
+export * from './panel';
+export * from './alert';

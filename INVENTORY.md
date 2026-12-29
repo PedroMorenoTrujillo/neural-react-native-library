@@ -2,7 +2,7 @@
 
 Referencia [33e8f38](https://github.com/PedroMorenoTrujillo/neural-native/tree/33e8f388cfc0eb4df42f83cffa85b964cde6cdef/packages/native/src) y catálogo de apps/showcase/src/app/catalogue-data.ts. Se cuentan entradas públicas, no etiquetas internas.
 
-29 de las 73 entradas del catálogo están implementadas y probadas en emulador Android y simulador iOS. Se completaron las 26 sencillas y tres de las 47 difíciles (Accordion, Alert y Panel). Quedan 44 pendientes.
+35 de las 73 entradas del catálogo están implementadas y probadas en emulador Android y simulador iOS. Se completaron las 26 sencillas y 9 de las 47 difíciles. Quedan 38 pendientes.
 
 Theme está implementado como proveedor de esquema y tokens. Foundation se reutiliza parcialmente. Haptics incluye proveedor, control de frecuencia y adaptador opcional. Son tres módulos fuera del catálogo. TabPanel pertenece a Tabs.
 
@@ -83,15 +83,15 @@ Las sencillas permiten composición, formatos y acciones locales. Las difíciles
 | command-palette | neu-command-palette | 69 | Pendiente |
 | date-input | neu-date-input | 101 | Pendiente |
 | filter-bar | neu-filter-bar | 86 | Pendiente |
-| inline-editor | neu-inline-editor | 113 | Pendiente |
-| input | neu-input | 91 | Pendiente |
-| input-mask | neu-input-mask | 90 | Pendiente |
+| inline-editor | neu-inline-editor | 113 | Probado en Android e iOS |
+| input | neu-input | 91 | Probado en Android e iOS |
+| input-mask | neu-input-mask | 90 | Probado en Android e iOS |
 | input-otp | neu-input-otp | 180 | Pendiente |
 | input-tags | neu-input-tags | 127 | Pendiente |
-| number-input | neu-number-input | 108 | Pendiente |
-| password | neu-password | 86 | Pendiente |
+| number-input | neu-number-input | 108 | Probado en Android e iOS |
+| password | neu-password | 86 | Probado en Android e iOS |
 | select | neu-select | 143 | Pendiente |
-| textarea | neu-textarea | 88 | Pendiente |
+| textarea | neu-textarea | 88 | Probado en Android e iOS |
 | tree-select | neu-tree-select | 94 | Pendiente |
 
 ## Difíciles · Listas, datos, navegación compuesta y virtualización

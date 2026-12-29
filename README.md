@@ -62,6 +62,16 @@ La respuesta háptica es opcional. Proporcionar un driver a NeuHapticsProvider p
 
 Los tres respetan el movimiento reducido y el token `duration`. Durante la salida, el contenido deja de responder y queda oculto a los lectores de pantalla. El cierre solo desenfoca un editor descendiente. [Pruebas de cierre y foco](PARITY.md#superficies-plegables).
 
+## Texto y edición
+
+Los campos admiten `value`, `defaultValue` y `onValueChange`. `onTouch` sigue el contrato de cada control. Input y Textarea notifican al perder el foco. Password e InputMask notifican también al aceptar una edición.
+
+- `NeuInput` y `NeuTextarea` comparten etiqueta, ayuda, validación y límite nativo. Textarea usa cuatro líneas, alineación superior y altura mínima de 112.
+- `NeuPassword` admite `revealed`, `defaultRevealed`, `onRevealedChange` y etiquetas para mostrar y ocultar.
+- `NeuInputMask` entrega el valor sin formato. La máscara admite `#` para cifras, `A` para letras ASCII y `*` para caracteres alfanuméricos.
+- `NeuNumberInput` conserva la escritura parcial mientras se edita. El modelo numérico respeta `min`, `max` y `step`, incluidos los extremos fuera de la cuadrícula.
+- `NeuInlineEditor` mantiene un borrador separado, con `editing`, `onEditingChange`, `onSaved` y `onCancelled`.
+
 ## Desarrollo
 
 Ejecutar `npm ci --strict-peer-deps` y `npm test` con Node 22. El segundo comando compila, genera declaraciones y ejecuta las pruebas con primitivas nativas simuladas. El recorrido de dispositivos consume un tarball verificado.

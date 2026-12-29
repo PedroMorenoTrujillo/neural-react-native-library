@@ -83,6 +83,51 @@ const actions = [
     ['Next page', 'page2'],
   ],
 ];
+function typeAt(index, value, status) {
+  refresh();
+  const fields = xml.split('<node ').filter((n) => n.includes('class="android.widget.EditText"'));
+  assert.ok(fields[index], 'Missing input ' + index);
+  const [, x, y, r, b] = fields[index].match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/).map(Number);
+  shell('input', 'tap', String(r - 34), String((y + b) >> 1));
+  pause(480);
+  shell('input', 'keyevent', 'KEYCODE_MOVE_END');
+  shell('input', 'text', value);
+  pause(320);
+  refresh();
+  expect(status);
+  console.log('typed', index, status);
+  if (/mInputShown=true/.test(shell('dumpsys', 'input_method')))
+    shell('input', 'keyevent', 'KEYCODE_BACK');
+  pause(250);
+}
+function themes(n) {
+  expect(n + '-ready');
+  capture(n + 'light');
+  tap('Change', 'Reset');
+  capture(n + 'dark');
+  tap('Reset', 'Change');
+}
+function fields() {
+  themes(10);
+  tap('Mostrar', '10-shown');
+  capture('10shown');
+  tap('Ocultar', '10-hidden');
+  typeAt(0, '1234', '10-aAda123');
+  typeAt(1, '12', '10-n9');
+  tap('Next', '11-ready');
+  themes(11);
+  tap('Increase Total', '11-v4');
+  tap('Increase Total', '11-v5');
+  tap('Decrease Total', '11-v4');
+  tap('Nombre, Eva', '11-edit');
+  capture('11edit');
+  tap('Anular', '11-cancel');
+  tap('Nombre, Eva', '11-edit');
+  typeAt(2, '2', '11-edit');
+  tap('Aplicar', '11-sEva2');
+  typeAt(0, '1234', '11-m1234');
+  expect('12-34');
+}
 function motion() {
   tap('Motion', '7-ready');
   expect('Una opción disponible');
@@ -132,7 +177,8 @@ function motion() {
 try {
   shell('am', 'start', '-S', '-n', 'dev.neural.parity/.MainActivity');
   pause(1200);
-  if (process.argv.includes('--motion')) motion();
+  if (process.argv.includes('--fields')) fields();
+  else if (process.argv.includes('--motion')) motion();
   else
     for (let i = 0; i < actions.length; i++) {
       expect(i + '-ready');

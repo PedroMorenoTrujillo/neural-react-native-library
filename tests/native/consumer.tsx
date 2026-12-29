@@ -92,3 +92,18 @@ export function Surfaces() {
 const emptyAlert = <UI.NeuAlert />;
 // @ts-expect-error The panel title remains its accessible name even with a custom header.
 const unlabeledPanel = <UI.NeuPanel header={<NeuBadge label="X" />} />;
+
+export function Fields() {
+  return (
+    <>
+      <UI.NeuInput label="Search" keyboardType="email-address" onValueChange={(v) => v.trim()} />
+      <UI.NeuTextarea label="Text" maxLength={3} />
+      <UI.NeuPassword label="Secret" onRevealedChange={(v) => !v} />
+      <UI.NeuInputMask label="Day" mask="##" />
+      <UI.NeuNumberInput label="Value" onValueChange={(v) => v.toFixed(2)} />
+      <UI.NeuInlineEditor label="Name" onSaved={(v) => v.trim()} />
+    </>
+  );
+}
+// @ts-expect-error A mask needs a pattern.
+const noPattern = <UI.NeuInputMask label="Date" />;

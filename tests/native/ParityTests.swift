@@ -33,6 +33,42 @@ final class ParityTests: XCTestCase {
         button.press(forDuration: 0.55)
         Thread.sleep(forTimeInterval: 0.4)
     }
+    func themes(_ page: String) {
+        check(page+"-ready")
+        capture(page+"light")
+        tap("Change","Reset")
+        capture(page+"dark")
+        tap("Reset","Change")
+    }
+    func enter(_ field: XCUIElement, _ value: String, _ result: String) {
+        XCTAssertTrue(field.waitForExistence(timeout: 4))
+        field.coordinate(withNormalizedOffset: CGVector(dx: 0.88,dy: 0.5)).tap()
+        field.typeText(value)
+        check(result)
+    }
+    func testFields() {
+        continueAfterFailure = false
+        app.launch()
+        themes("10")
+        tap("Mostrar","10-shown")
+        capture("10shown")
+        tap("Ocultar","10-hidden")
+        enter(app.textFields["Alias"],"1234","10-aAda123")
+        enter(app.textViews["Notas"],"12","10-n9")
+        tap("Next","11-ready")
+        themes("11")
+        tap("Increase Total","11-v4")
+        tap("Increase Total","11-v5")
+        tap("Decrease Total","11-v4")
+        tap("Nombre","11-edit")
+        capture("11edit")
+        tap("Anular","11-cancel")
+        tap("Nombre","11-edit")
+        enter(app.textFields["Nombre"],"2","11-edit")
+        tap("Aplicar","11-sEva2")
+        enter(app.textFields["Código"],"1234","11-m1234")
+        XCTAssertEqual(app.textFields["Código"].value as? String,"12-34")
+    }
     func testCollapse() {
         continueAfterFailure = false
         app.launch()

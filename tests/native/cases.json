@@ -193,5 +193,45 @@
         "react": "NeuAlert"
       }
     ]
+  },
+  {
+    "scene": 10,
+    "components": [
+      {
+        "entry": "input",
+        "selector": "neu-input",
+        "react": "NeuInput"
+      },
+      {
+        "entry": "textarea",
+        "selector": "neu-textarea",
+        "react": "NeuTextarea"
+      },
+      {
+        "entry": "password",
+        "selector": "neu-password",
+        "react": "NeuPassword"
+      }
+    ]
+  },
+  {
+    "scene": 11,
+    "components": [
+      {
+        "entry": "input-mask",
+        "selector": "neu-input-mask",
+        "react": "NeuInputMask"
+      },
+      {
+        "entry": "number-input",
+        "selector": "neu-number-input",
+        "react": "NeuNumberInput"
+      },
+      {
+        "entry": "inline-editor",
+        "selector": "neu-inline-editor",
+        "react": "NeuInlineEditor"
+      }
+    ]
   }
 ]

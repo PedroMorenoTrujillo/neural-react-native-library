@@ -139,6 +139,30 @@
     "./alert": {
       "types": "./dist/alert.d.ts",
       "default": "./dist/alert.js"
+    },
+    "./input": {
+      "types": "./dist/input.d.ts",
+      "default": "./dist/input.js"
+    },
+    "./textarea": {
+      "types": "./dist/textarea.d.ts",
+      "default": "./dist/textarea.js"
+    },
+    "./password": {
+      "types": "./dist/password.d.ts",
+      "default": "./dist/password.js"
+    },
+    "./input-mask": {
+      "types": "./dist/input-mask.d.ts",
+      "default": "./dist/input-mask.js"
+    },
+    "./number-input": {
+      "types": "./dist/number-input.d.ts",
+      "default": "./dist/number-input.js"
+    },
+    "./inline-editor": {
+      "types": "./dist/inline-editor.d.ts",
+      "default": "./dist/inline-editor.js"
     }
   },
   "files": [

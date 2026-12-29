@@ -16,7 +16,9 @@ require.cache[require.resolve('react-native')] = {
     ActivityIndicator: 'ActivityIndicator',
     Image: 'Image',
     Pressable: 'Pressable',
-    TextInput: { State: { currentlyFocusedInput: () => null } },
+    TextInput: Object.assign((props) => h('TextInput', props), {
+      State: { currentlyFocusedInput: () => null },
+    }),
     Easing: { bezier: (...points) => points, out: (fn) => fn, cubic: (v) => v ** 3 },
     Animated: {
       View: 'AnimatedView',
@@ -519,8 +521,12 @@ test('pagination limits the window, handles an empty total and stops at boundari
 test('every component subpath has a matching native fixture and reference selector', () => {
   const fs = require('node:fs');
   const cases = require('./native/cases.json');
-  const jsx = fs.readFileSync(__dirname + '/native/index.jsx', 'utf8');
-  const angular = fs.readFileSync(__dirname + '/native/angular/main.ts', 'utf8');
+  const jsx = ['index.jsx', 'extended.jsx']
+    .map((n) => fs.readFileSync(__dirname + '/native/' + n, 'utf8'))
+    .join('\n');
+  const angular = ['main.ts', 'extended.ts']
+    .map((n) => fs.readFileSync(__dirname + '/native/angular/' + n, 'utf8'))
+    .join('\n');
   const names = cases.flatMap((group) =>
     group.components.map(({ entry, selector, react }) => {
       assert.equal(typeof ui[react], 'function', entry);
@@ -817,4 +823,145 @@ test('a late initial motion preference cannot override a newer native change', a
     accessibility.isReduceMotionEnabled = previous;
     queue = null;
   }
+});
+
+test('input connects its label, required hint, error and native length while blur owns touch', async (t) => {
+  const s = scene(t),
+    events = [];
+  const p = {
+    label: 'Email',
+    defaultValue: 'one',
+    hint: 'Hint',
+    required: true,
+    requiredLabel: 'Necessary',
+    maxLength: 4.7,
+    keyboardType: 'email-address',
+    onTouch: () => events.push('touch'),
+    onValueChange: (v) => events.push(v),
+  };
+  await s.render(ui.NeuInput, p);
+  const n = () => s.by('Email');
+  assert.equal(n().props.accessibilityLabelledBy, s.all('Text')[0].props.nativeID);
+  assert.equal(n().props.accessibilityHint, 'Necessary. Hint');
+  assert.equal(n().props.maxLength, 4);
+  assert.equal(n().props.keyboardType, 'email-address');
+  await s.fire(n(), 'onChangeText', 'two');
+  assert.deepEqual(events, ['two']);
+  await s.fire(n(), 'onBlur');
+  assert.deepEqual(events, ['two', 'touch']);
+  await s.render(ui.NeuInput, {
+    ...p,
+    readonly: true,
+    value: 'new',
+    invalid: true,
+    error: 'Bad',
+    maxLength: -1,
+  });
+  assert.equal(n().props.accessibilityHint, 'Necessary. Bad');
+  assert.equal(n().props.accessibilityState.disabled, true);
+  assert.equal(n().props.maxLength, 0);
+  assert.equal(n().props.editable, false);
+  assert.equal(n().props.value, 'new');
+  assert.equal(s.all('Text').at(-1).props.accessibilityRole, 'alert');
+  await s.fire(n(), 'onChangeText', 'ignored');
+  assert.equal(events.length, 2);
+});
+test('textarea retains multiline metrics, controlled text and a finite limit only', async (t) => {
+  const s = scene(t);
+  await s.render(ui.NeuTextarea, {
+    label: 'Body',
+    value: 'a\nb',
+    maxLength: Infinity,
+    disabled: true,
+  });
+  const n = s.by('Body');
+  assert.equal(n.props.multiline, true);
+  assert.equal(n.props.numberOfLines, 4);
+  assert.equal(n.props.textAlignVertical, 'top');
+  assert.equal(n.props.maxLength, undefined);
+  assert.equal(style(n).minHeight, 112);
+  assert.equal(style(n).opacity, 0.45);
+});
+test('password can reveal a readonly value while disabled blocks the action', async (t) => {
+  const s = scene(t),
+    events = [],
+    p = {
+      label: 'Key',
+      readonly: true,
+      defaultValue: 'abc',
+      onRevealedChange: (v) => events.push(v),
+    };
+  await s.render(ui.NeuPassword, p);
+  assert.ok(s.by('Key').props.secureTextEntry);
+  await s.fire(s.by('Show password'));
+  assert.equal(s.by('Key').props.secureTextEntry, false);
+  assert.equal(s.by('Key').props.value, 'abc');
+  await s.render(ui.NeuPassword, { ...p, disabled: true });
+  await s.fire(s.by('Hide password'));
+  assert.deepEqual(events, [true]);
+});
+test('input mask separates formatted text from the model and accepts filtered native edits', async (t) => {
+  const s = scene(t),
+    events = [];
+  assert.deepEqual(ui.formatMask('a2b-34', 'AA-##'), { raw: 'ab34', display: 'ab-34' });
+  assert.deepEqual(ui.formatMask('1', '* .*'), { raw: '1', display: '1' });
+  await s.render(ui.NeuInputMask, {
+    label: 'Code',
+    mask: '##-##',
+    onValueChange: (v) => events.push(v),
+    onTouch: () => events.push('t'),
+  });
+  assert.equal(s.by('Code').props.placeholder, '__-__');
+  for (const value of ['1', '12', '123', '12-34', '12-3'])
+    await s.fire(s.by('Code'), 'onChangeText', value);
+  assert.equal(s.by('Code').props.value, '12-3');
+  assert.deepEqual(events.slice(-4), ['1234', 't', '123', 't']);
+});
+test('number drafts retain signs, blank and comma; adjacent steps include a short last interval', async (t) => {
+  const s = scene(t),
+    changes = [],
+    p = { label: 'Count', defaultValue: 5, max: 5, step: 2, onValueChange: (v) => changes.push(v) };
+  await s.render(ui.NeuNumberInput, p);
+  const field = () => s.by('Count');
+  assert.equal(s.by('Increase Count').props.disabled, true);
+  await s.fire(s.by('Decrease Count'));
+  await s.fire(s.by('Increase Count'));
+  assert.deepEqual(changes, [4, 5]);
+  for (const x of ['', '-', '.', ',', '2,']) {
+    await s.fire(field(), 'onChangeText', x);
+    assert.equal(field().props.value, x);
+  }
+  await s.fire(field(), 'onBlur');
+  assert.equal(field().props.value, '2');
+  await s.fire(field(), 'onChangeText', '-');
+  await s.render(ui.NeuNumberInput, { ...p, value: 4 });
+  assert.equal(field().props.value, '4');
+  await s.render(ui.NeuNumberInput, { ...p, value: 2 });
+  assert.equal(field().props.value, '2');
+  const { stepBounded } = require('../dist/numeric');
+  assert.equal(stepBounded(0.3, 0, 0.3, 0.1, -1), 0.2);
+});
+test('inline editor preserves a required draft, cancels and emits successful edits in order', async (t) => {
+  const s = scene(t),
+    events = [];
+  await s.render(ui.NeuInlineEditor, {
+    label: 'Name',
+    required: true,
+    defaultValue: 'Eva',
+    onValueChange: (v) => events.push(v),
+    onEditingChange: (v) => events.push(v),
+    onSaved: (v) => events.push('saved ' + v),
+    onCancelled: () => events.push('cancel'),
+    onTouch: () => events.push('touch'),
+  });
+  await s.fire(s.by('Name'));
+  await s.fire(s.by('Name'), 'onChangeText', ' ');
+  assert.equal(s.by('Save').props.disabled, true);
+  await s.fire(s.by('Name'), 'onSubmitEditing');
+  await s.fire(s.by('Cancel'));
+  await s.fire(s.by('Name'));
+  assert.equal(s.by('Name').props.value, 'Eva');
+  await s.fire(s.by('Name'), 'onChangeText', 'Ada');
+  await s.fire(s.by('Save'));
+  assert.deepEqual(events, [true, false, 'cancel', true, 'Ada', 'touch', false, 'saved Ada']);
 });

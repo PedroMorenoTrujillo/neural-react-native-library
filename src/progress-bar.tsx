@@ -1,3 +1,4 @@
+import { ProgressFill } from './progress-fill';
 import { StyleSheet, Text, View } from 'react-native';
 import { NEU_LIGHT_TOKENS, neuTonePalette, type NeuTone } from './foundation';
 import { clamp, finite } from './numbers';
@@ -35,7 +36,7 @@ export function NeuProgressBar({
         aria-valuenow={percent}
         accessibilityValue={{ min: 0, max: 100, now: percent }}
       >
-        <View style={{ height: 6, width: `${percent}%`, backgroundColor: color }} />
+        <ProgressFill percent={percent} color={color} />
       </View>
     </View>
   );

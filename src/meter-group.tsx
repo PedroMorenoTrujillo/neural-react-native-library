@@ -1,3 +1,4 @@
+import { ProgressFill } from './progress-fill';
 import { webGroup } from './control';
 import { View, Text } from 'react-native';
 import { type NeuOption, type NeuTone, neuTonePalette } from './foundation';
@@ -38,7 +39,7 @@ export function NeuMeterGroup({
               accessibilityValue={{ min: 0, max: 100, now: percent }}
               style={{ height: 6, borderRadius: 4, overflow: 'hidden', backgroundColor: s.tonal }}
             >
-              <View style={{ width: `${percent}%`, height: 6, backgroundColor: color }} />
+              <ProgressFill percent={percent} color={color} />
             </View>
           </View>
         );

@@ -79,7 +79,7 @@ export function NeuCalendar({
   defaultValue = '',
   onValueChange,
   month: controlled,
-  defaultMonth = todayISO().slice(0, 7),
+  defaultMonth,
   onMonthChange,
   locale = 'en',
   firstDay = 1,
@@ -109,7 +109,7 @@ export function NeuCalendar({
 }: NeuCalendarProps) {
   const s = useMobile(),
     [date, setDate] = useModel(value, defaultValue, onValueChange),
-    [month, setMonth] = useModel(controlled, defaultMonth, onMonthChange);
+    [month, setMonth] = useModel(controlled, defaultMonth ?? todayISO().slice(0, 7), onMonthChange);
   const [view, change] = useState<'days' | 'months' | 'years'>('days'),
     [start, block] = useState(0);
   const year = (isoDate(month + '-01') ?? isoDate(todayISO())!).getUTCFullYear(),
@@ -149,7 +149,10 @@ export function NeuCalendar({
     if (low && high && low > high) return m;
     return low && m < low ? low : high && m > high ? high : m;
   }
-  const previousDate = useRef<string | undefined>(undefined);
+  // An explicit starting month can differ from the selected day on reopen.
+  const previousDate = useRef<string | undefined>(
+    controlled === undefined && defaultMonth && isoDate(defaultMonth + '-01') ? date : undefined,
+  );
   useLayoutEffect(() => {
     const selected = date !== previousDate.current && isoDate(date) ? date.slice(0, 7) : month;
     previousDate.current = date;

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useLayoutEffect } from 'react';
 import { View, Text } from 'react-native';
 import { Action } from './control';
 import { NeuBottomSheet } from './bottom-sheet';
@@ -27,6 +27,12 @@ export function NeuDateInput(props: NeuDateInputProps) {
   const field = useField(props),
     { s, value, input, off, accept } = field,
     [open, set] = useState(false);
+  // The sheet unmounts its contents on dismissal. Retain the browsing month
+  // until the owner changes the selected date, without committing navigation.
+  const [browsing, browse] = useState<{ selected: string; month: string }>();
+  useLayoutEffect(() => {
+    if (browsing && browsing.selected !== value) browse(undefined);
+  }, [value, browsing]);
   const text = isoDate(value) ? formatDate(value, locale, { dateStyle: 'medium' }) : placeholder;
   function choose(d: string) {
     if (off || !isoDate(d) || (isoDate(min) && d < min) || (isoDate(max) && d > max)) return;
@@ -57,6 +63,8 @@ export function NeuDateInput(props: NeuDateInputProps) {
         <NeuCalendar
           label={label}
           showAgenda={false}
+          defaultMonth={browsing?.selected === value ? browsing.month : undefined}
+          onMonthChange={(month) => browse({ selected: value, month })}
           value={value}
           min={min}
           max={max}

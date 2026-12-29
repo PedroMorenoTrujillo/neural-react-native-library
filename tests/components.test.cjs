@@ -275,7 +275,8 @@ test('download text, progress semantics and width agree for every boundary', asy
     assert.equal(track.props.accessibilityLabel, 'Descarga');
     assert.equal(track.props.accessibilityRole, 'progressbar');
     assert.deepEqual(track.props.accessibilityValue, { min: 0, max: 100, now: expected });
-    assert.equal(style(track.children[0]).width, expected + '%');
+    assert.equal(style(track.children[0]).width.value.value, expected);
+    assert.deepEqual(style(track.children[0]).width.config.outputRange, ['0%', '100%']);
   }
   const tree = await render(
     h(
@@ -999,6 +1000,28 @@ test('input mask separates formatted text from the model and accepts filtered na
     await s.fire(s.by('Code'), 'onChangeText', value);
   assert.equal(s.by('Code').props.value, '12-3');
   assert.deepEqual(events.slice(-4), ['1234', 't', '123', 't']);
+});
+test('number edits reject letters and malformed paste before blur without changing the model', async (t) => {
+  const s = scene(t), changes = [];
+  await s.render(ui.NeuNumberInput, {
+    label: 'Count', defaultValue: 2, min: -10, max: 10, step: 0.5,
+    onValueChange: (v) => changes.push(v),
+  });
+  const field = () => s.by('Count');
+  for (const text of ['2a', '1e2', '2 3', '3..2', '4,5.', '3-4', '€5', '12kg', '++']) {
+    await s.fire(field(), 'onChangeText', text);
+    assert.equal(field().props.value, '2');
+  }
+  assert.deepEqual(changes, []);
+  for (const text of ['', '-', '-,', '-,5', '+', '+3.', '+3.5', '123']) {
+    await s.fire(field(), 'onChangeText', text);
+    assert.equal(field().props.value, text);
+  }
+  await s.fire(field(), 'onChangeText', '1z23');
+  assert.equal(field().props.value, '123');
+  assert.deepEqual(changes, [-0.5, 3, 3.5, 10]);
+  await s.fire(field(), 'onBlur');
+  assert.equal(field().props.value, '10');
 });
 test('number drafts retain signs, blank and comma; adjacent steps include a short last interval', async (t) => {
   const s = scene(t),
@@ -1767,6 +1790,24 @@ test('drawer waits for a valid width and commits choice before dismissal and nav
   await s.fire(s.by('Charlie'));
   assert.deepEqual(calls, ['c', false, 'toc']);
 });
+test('speed dial action edges follow light, dark and custom ink on flat surfaces', async (t) => {
+  const s = scene(t);
+  for (const tokens of [light, dark, { ...light, muted: '#563a79' }]) {
+    await s.render(NeuTheme, {
+      tokens,
+      children: h(ui.NeuSpeedDial, { open: true, actions: items }),
+    });
+    const [label, circle] = s.by('Alpha').children.map(style);
+    assert.equal(label.backgroundColor, tokens.surface);
+    assert.equal(circle.backgroundColor, tokens.tonal);
+    assert.equal(circle.width, 48);
+    for (const part of [label, circle]) {
+      assert.equal(part.borderWidth, 1);
+      assert.equal(part.borderColor, tokens.muted);
+      assert.ok(ui.neuContrastRatio(part.backgroundColor, part.borderColor) >= 3);
+    }
+  }
+});
 test('speed dial hides closed actions from focus and rotates the symbol without remounting', async (t) => {
   const s = scene(t),
     calls = [];
@@ -1877,6 +1918,27 @@ test('calendar year selection enforces month bounds and gracefully falls back on
   await s.fire(s.by('2025-01'));
   assert.deepEqual(calls, ['2025-02', '2025-01']);
   assert.ok(s.by('2025-01-03'));
+});
+test('date input keeps browsing separate from the selected date across dismissal', async (t) => {
+  const s = scene(t), calls = [];
+  const props = {
+    label: 'Date', value: '2026-10-13', min:'2026-10-01', max:'2027-01-31',
+    onValueChange: (v) => calls.push(v),
+  };
+  await s.render(ui.NeuDateInput, props);
+  await s.fire(s.by('Date'));
+  assert.ok(s.by('Previous month').props.disabled);
+  for (let n=0; n<3; n++) await s.fire(s.by('Next month'));
+  assert.ok(s.by('Next month').props.disabled);
+  await s.fire(s.by('Close'));
+  await s.fire(s.by('Date'));
+  assert.ok(s.by('2027-01-15'));
+  assert.deepEqual(calls, []);
+  await s.fire(s.by('2027-01-15'));
+  assert.deepEqual(calls, ['2027-01-15']);
+  await s.render(ui.NeuDateInput, {...props, value:'2026-11-18'});
+  await s.fire(s.by('Date'));
+  assert.ok(s.by('2026-11-18').props.accessibilityState.selected);
 });
 test('date input renders the bounded picker without agenda and returns selection and touch', async (t) => {
   const s = scene(t),
@@ -2472,4 +2534,37 @@ test('web anchored dialogs announce their trigger independently of the dismiss a
   Platform.OS = 'ios';
   await s.render(ui.NeuMenu, { label: 'Project', defaultOpen: true });
   assert.equal(s.all('Modal')[0].props['aria-label'], undefined);
+});
+
+test('progress and meter reverse in place and settle immediately with reduced motion', async (t) => {
+  const s = scene(t);
+  queue = [];
+  try {
+    for (const Component of [NeuProgressBar, ui.NeuMeterGroup]) {
+      const set = (value) => s.render(Component, Component === NeuProgressBar
+        ? { label: 'Files', value }
+        : { items: [{ id: 'a', label: 'Files', value }], max: 100 });
+      queue.length = 0;
+      await set(25);
+      const width = () => style(s.by('Files').children[0]).width.value;
+      const progress = width();
+      assert.equal(progress.value, 25);
+      assert.equal(queue.length, 0);
+      await set(75);
+      assert.equal(queue[0].config.duration, 216);
+      assert.equal(queue[0].config.useNativeDriver, false);
+      progress.setValue(49);
+      await set(18);
+      assert.ok(queue[0].stopped);
+      assert.equal(progress, width());
+      assert.equal(width().value, 49);
+      assert.equal(s.by('Files').props.accessibilityValue.now, 18);
+      await act(async () => motionListeners.forEach((fn) => fn(true)));
+      assert.ok(queue[1].stopped);
+      assert.equal(width().value, 18);
+      await set(95);
+      assert.equal(width().value, 95);
+      assert.equal(queue.length, 2);
+    }
+  } finally { queue = null; }
 });

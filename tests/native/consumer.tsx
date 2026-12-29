@@ -120,6 +120,12 @@ export function Fields() {
       <UI.NeuSelect label="City" />
       <UI.NeuTreeSelect label="Folder" />
       <UI.NeuCascadeSelect label="Path" />
+      <UI.NeuModal title="Heading" />
+      <UI.NeuConfirmDialog title="Heading" message="Message" />
+      <UI.NeuBottomSheet title="Sheet" />
+      <UI.NeuSidebar title="Drawer" />
+      <UI.NeuSpeedDial />
+      <UI.NeuToast message="Message" />
     </>
   );
 }

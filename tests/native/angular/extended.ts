@@ -1,3 +1,9 @@
+import { NeuModalComponent } from '@neural-ui/native/modal';
+import { NeuConfirmDialogComponent } from '@neural-ui/native/confirm-dialog';
+import { NeuBottomSheetComponent } from '@neural-ui/native/bottom-sheet';
+import { NeuSidebarComponent } from '@neural-ui/native/sidebar';
+import { NeuSpeedDialComponent } from '@neural-ui/native/speed-dial';
+import { NeuToastComponent } from '@neural-ui/native/toast';
 import { NeuMenuComponent } from '@neural-ui/native/menu';
 import { NeuContextMenuComponent } from '@neural-ui/native/context-menu';
 import { NeuPopoverComponent } from '@neural-ui/native/popover';
@@ -43,6 +49,12 @@ import { NeuThemeComponent } from '@neural-ui/native/theme';
 @Component({
   selector: 'extended-case',
   imports: [
+    NeuModalComponent,
+    NeuConfirmDialogComponent,
+    NeuBottomSheetComponent,
+    NeuSidebarComponent,
+    NeuSpeedDialComponent,
+    NeuToastComponent,
     NeuMenuComponent,
     NeuContextMenuComponent,
     NeuPopoverComponent,
@@ -331,6 +343,72 @@ import { NeuThemeComponent } from '@neural-ui/native/theme';
           [nodes]="nodes"
           (valueChange)="hit('y' + $event)"
         /><neu-cascade-select label="Ruta" [nodes]="nodes" (valueChange)="hit('z' + $event)" />
+      }
+      @if (page() === 24) {
+        <pressable accessibilityRole="button" (press)="surface.set('m')"
+          ><text [style.color]="color()">Dialogo</text></pressable
+        >
+        <pressable accessibilityRole="button" (press)="surface.set('c')"
+          ><text [style.color]="color()">Confirmar</text></pressable
+        >
+        <neu-modal
+          title="Ficha"
+          [open]="surface() === 'm'"
+          (openChange)="surface.set('')"
+          (closed)="hit($event)"
+          ><neu-input label="Alias" value="Ana"
+        /></neu-modal>
+        <neu-confirm-dialog
+          [open]="surface() === 'c'"
+          (openChange)="surface.set('')"
+          title="Eliminar"
+          message="Quitar registro"
+          intent="danger"
+          (confirmed)="hit('yes')"
+          (cancelled)="hit('no')"
+        />
+      }
+      @if (page() === 25) {
+        <pressable accessibilityRole="button" (press)="surface.set('b')"
+          ><text [style.color]="color()">Hoja</text></pressable
+        >
+        <pressable accessibilityRole="button" (press)="surface.set('s')"
+          ><text [style.color]="color()">Lateral</text></pressable
+        >
+        <neu-bottom-sheet
+          title="Detalles"
+          [height]="dark() ? 'auto' : 'md'"
+          [open]="surface() === 'b'"
+          (openChange)="surface.set('')"
+          (closed)="hit('bye')"
+          ><text [style.color]="color()">Contenido</text></neu-bottom-sheet
+        >
+        <neu-sidebar
+          [open]="surface() === 's'"
+          (openChange)="surface.set('')"
+          title="Destinos"
+          [items]="cities"
+          value="p"
+          [fullWidth]="dark()"
+          (navigate)="hit($event)"
+          ><text [style.color]="color()">Fin</text></neu-sidebar
+        >
+      }
+      @if (page() === 26) {
+        <pressable accessibilityRole="button" (press)="surface.set('t')"
+          ><text [style.color]="color()">Aviso</text></pressable
+        >
+        <view [style.height]="320" [style.justifyContent]="'flex-end'"
+          ><neu-speed-dial [actions]="cities" (activated)="hit($event)"
+        /></view>
+        <neu-toast
+          message="Actualizado"
+          [open]="surface() === 't'"
+          (openChange)="surface.set('')"
+          actionLabel="Undo"
+          [tone]="dark() ? 'success' : 'neutral'"
+          (action)="hit('undo')"
+        />
       }</view
   ></neu-theme>`,
   styles: `
@@ -363,6 +441,7 @@ import { NeuThemeComponent } from '@neural-ui/native/theme';
   `,
 })
 class ParityCase {
+  readonly surface = signal('');
   readonly lanes = [
     { id: 'a', label: 'Inicio' },
     { id: 'b', label: 'Fin', limit: 1 },

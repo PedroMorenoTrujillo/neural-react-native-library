@@ -1,4 +1,12 @@
 import {
+  NeuModal,
+  NeuConfirmDialog,
+  NeuBottomSheet,
+  NeuSidebar,
+  NeuSpeedDial,
+  NeuToast,
+} from '@neural-ui/react-native';
+import {
   NeuMenu,
   NeuContextMenu,
   NeuPopover,
@@ -108,6 +116,8 @@ const lanes = [
   ];
 
 function Extended() {
+  const [surface, show] = useState('');
+  const overlay = (id) => ({ open: surface === id, onOpenChange: (o) => show(o ? id : '') });
   const [page, setPage] = useState(START_SCENE),
     [dark, setDark] = useState(false),
     [result, hit] = useState('ready');
@@ -396,6 +406,72 @@ function Extended() {
             />
             <NeuTreeSelect label="Archivo" nodes={nodes} onValueChange={(id) => hit('y' + id)} />
             <NeuCascadeSelect label="Ruta" nodes={nodes} onValueChange={(id) => hit('z' + id)} />
+          </>
+        )}
+        {page === 24 && (
+          <>
+            <Pressable accessibilityRole="button" onPress={() => show('m')}>
+              <Text style={{ color }}>Dialogo</Text>
+            </Pressable>
+            <Pressable accessibilityRole="button" onPress={() => show('c')}>
+              <Text style={{ color }}>Confirmar</Text>
+            </Pressable>
+            <NeuModal title="Ficha" {...overlay('m')} onClosed={(v) => hit(v)}>
+              <NeuInput label="Alias" defaultValue="Ana" />
+            </NeuModal>
+            <NeuConfirmDialog
+              {...overlay('c')}
+              title="Eliminar"
+              message="Quitar registro"
+              intent="danger"
+              onConfirmed={() => hit('yes')}
+              onCancelled={() => hit('no')}
+            />
+          </>
+        )}
+        {page === 25 && (
+          <>
+            <Pressable accessibilityRole="button" onPress={() => show('b')}>
+              <Text style={{ color }}>Hoja</Text>
+            </Pressable>
+            <Pressable accessibilityRole="button" onPress={() => show('s')}>
+              <Text style={{ color }}>Lateral</Text>
+            </Pressable>
+            <NeuBottomSheet
+              title="Detalles"
+              height={dark ? 'auto' : 'md'}
+              {...overlay('b')}
+              onClosed={() => hit('bye')}
+            >
+              <Text style={{ color }}>Contenido</Text>
+            </NeuBottomSheet>
+            <NeuSidebar
+              {...overlay('s')}
+              title="Destinos"
+              items={cities}
+              defaultValue="p"
+              fullWidth={dark}
+              onNavigate={(v) => hit(v)}
+            >
+              <Text style={{ color }}>Fin</Text>
+            </NeuSidebar>
+          </>
+        )}
+        {page === 26 && (
+          <>
+            <Pressable accessibilityRole="button" onPress={() => show('t')}>
+              <Text style={{ color }}>Aviso</Text>
+            </Pressable>
+            <View style={{ height: 320, justifyContent: 'flex-end' }}>
+              <NeuSpeedDial actions={cities} onActivated={(v) => hit(v)} />
+            </View>
+            <NeuToast
+              message="Actualizado"
+              {...overlay('t')}
+              actionLabel="Undo"
+              tone={dark ? 'success' : 'neutral'}
+              onAction={() => hit('undo')}
+            />
           </>
         )}
       </View>

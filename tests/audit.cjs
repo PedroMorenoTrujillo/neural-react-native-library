@@ -116,6 +116,10 @@ function reactProps(name, src) {
       if (value) defaults.set('closeLabel', value[1]);
     }
   }
+  if (/use(?:Presentation|Open)\(props/.test(file.text)) {
+    const value = read('src/presentation.tsx').match(/defaultOpen\s*=\s*(false|true)/);
+    if (value) defaults.set('defaultOpen', value[1]);
+  }
   return checker.getPropertiesOfType(checker.getTypeAtLocation(iface)).map((p) => {
     const type = checker.typeToString(
       checker.getTypeOfSymbolAtLocation(p, iface),
@@ -162,7 +166,7 @@ for (const { entry, scene, react, selector } of entries) {
     jsx = [
       read(src),
       ...(anchored ? [read('src/anchored-overlay.tsx')] : []),
-      ...['choice-field', 'menu-options']
+      ...['choice-field', 'menu-options', 'presentation']
         .filter((n) => read(src).includes("'./" + n + "'"))
         .map((n) => read('src/' + n + '.tsx')),
     ].join('\n'),
@@ -247,6 +251,9 @@ for (const { entry, scene, react, selector } of entries) {
       /\b(usePresence|useButtonOpacity|useReducedMotion|Animated\.\w+|Easing\.\w+|onResponder\w+|onTouch\w+|onPress\w*|Collapse|Action)\b/g,
     ),
   );
+  const children = entries.filter(
+    (item) => item.entry !== entry && new RegExp('<' + item.selector + '(?=[\\s/>])').test(own),
+  );
   const pathNg =
     'https://github.com/PedroMorenoTrujillo/neural-native/blob/' + ref + '/' + prefix + name;
   const scan = Object.entries(evidence).find(([key]) => key === entry)?.[1];
@@ -269,6 +276,11 @@ for (const { entry, scene, react, selector } of entries) {
   if (anchored)
     write(
       '- Superficie compartida de Angular en la rama local `feature/anchored-opacity` (`c2e22e5`). El fundido se aplica al contenedor fijo en esa rama y a la ventana emergente en React.',
+    );
+  if (children.length)
+    write(
+      '- Componentes internos y sus estilos ' +
+        children.map((child) => '[' + child.react + '](#' + child.entry + ')').join(' · '),
     );
   write('- Angular ' + seq(inputsList));
   write('- React ' + seq(rnList));

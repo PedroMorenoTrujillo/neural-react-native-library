@@ -130,6 +130,16 @@ final class ParityTests: XCTestCase {
         check("18-v100")
         tap("Decrease Nivel","18-v90")
     }
+    func testSurfaceMotion() {
+        continueAfterFailure = false
+        app.launch()
+        check("24-ready")
+        Thread.sleep(forTimeInterval: 0.8)
+        tap("Dialogo","Ficha")
+        Thread.sleep(forTimeInterval: 0.65)
+        tap("Close","24-action")
+        Thread.sleep(forTimeInterval: 0.65)
+    }
     func testOverlayMotion() {
         continueAfterFailure = false
         app.launch()
@@ -224,6 +234,53 @@ final class ParityTests: XCTestCase {
         capture("23path")
         tap("Carta","23-za")
         capture("23active")
+    }
+    func testSurfaces() {
+        continueAfterFailure = false
+        app.launch()
+        check("24-ready")
+        tap("Dialogo","Ficha")
+        capture("24modal")
+        let field = app.textFields["Alias"].firstMatch
+        field.tap()
+        field.typeText("Z")
+        XCTAssertEqual(field.value as? String,"AnaZ")
+        tap("Close","24-action")
+        tap("Confirmar","Confirm")
+        capture("24confirm")
+        tap("Cancel","24-no")
+        tap("Change","Reset")
+        tap("Confirmar","Confirm")
+        capture("24dark")
+        tap("Confirm","24-yes")
+        tap("Next","25-ready")
+        tap("Hoja","Detalles")
+        capture("25sheet")
+        let header = element("Detalles").coordinate(withNormalizedOffset:CGVector(dx:0.5,dy:0.5))
+        header.press(forDuration:0.12,thenDragTo:header.withOffset(CGVector(dx:0,dy:160)))
+        check("25-bye")
+        tap("Lateral","Destinos")
+        capture("25side")
+        tap("Roma","25-r")
+        tap("Change","Reset")
+        tap("Hoja","Detalles")
+        capture("25dark")
+        tap("Close","25-bye")
+        tap("Lateral","Destinos")
+        capture("25full")
+        tap("Close navigation","Next")
+        tap("Next","26-ready")
+        themes("26")
+        tap("Quick actions","Paris")
+        capture("26dial")
+        tap("Roma","26-r")
+        tap("Aviso","Undo")
+        capture("26toast")
+        tap("Undo","26-undo")
+        tap("Change","Reset")
+        tap("Aviso","Dismiss")
+        capture("26notice")
+        tap("Dismiss","Reset")
     }
     func testData() {
         continueAfterFailure = false

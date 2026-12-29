@@ -111,6 +111,10 @@ La [matriz por componente](MATRIX.md) relaciona entradas, salidas, modelos, refe
 
 `NeuMenu`, `NeuContextMenu` y `NeuPopover` aceptan `open`, `defaultOpen` y `onOpenChange`. `NeuSelect`, `NeuTreeSelect` y `NeuCascadeSelect` usan `value`, `defaultValue` y `onValueChange`. Para selección múltiple utiliza `multiple`, `values` y `onValuesChange`. La búsqueda se activa con `searchable`.
 
+## Diálogos y avisos
+
+`NeuModal` admite `header`, `footer` y `children`. `NeuConfirmDialog` permite mantener la confirmación abierta mediante `closeOnConfirm={false}`. `NeuBottomSheet`, `NeuSidebar`, `NeuSpeedDial` y `NeuToast` usan el mismo modelo de apertura. `onDismissed` en los diálogos corresponde al evento nativo de iOS. En Toast indica el descarte del aviso.
+
 ## Desarrollo
 
 Ejecutar `npm ci --strict-peer-deps` y `npm test` con Node 22. El segundo comando compila, genera declaraciones y ejecuta las pruebas con primitivas nativas simuladas. El recorrido de dispositivos consume un tarball verificado.

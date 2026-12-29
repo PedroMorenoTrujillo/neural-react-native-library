@@ -418,5 +418,50 @@
         "react": "NeuCascadeSelect"
       }
     ]
+  },
+  {
+    "scene": 24,
+    "components": [
+      {
+        "entry": "modal",
+        "selector": "neu-modal",
+        "react": "NeuModal"
+      },
+      {
+        "entry": "confirm-dialog",
+        "selector": "neu-confirm-dialog",
+        "react": "NeuConfirmDialog"
+      }
+    ]
+  },
+  {
+    "scene": 25,
+    "components": [
+      {
+        "entry": "bottom-sheet",
+        "selector": "neu-bottom-sheet",
+        "react": "NeuBottomSheet"
+      },
+      {
+        "entry": "sidebar",
+        "selector": "neu-sidebar",
+        "react": "NeuSidebar"
+      }
+    ]
+  },
+  {
+    "scene": 26,
+    "components": [
+      {
+        "entry": "speed-dial",
+        "selector": "neu-speed-dial",
+        "react": "NeuSpeedDial"
+      },
+      {
+        "entry": "toast",
+        "selector": "neu-toast",
+        "react": "NeuToast"
+      }
+    ]
   }
 ]

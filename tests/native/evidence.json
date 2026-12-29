@@ -241,5 +241,29 @@
   "cascade-select": {
     "perf": "Escena 23 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 30.0/34.8 y Angular 31.6/36.8. iOS React 32.9/34.5 y Angular 32.0/32.7. Muestra compartida, sin aislar el componente.",
     "states": "Navegación por nivel, retroceso, hoja desactivada, ruta y selección. En Android difiere un píxel en algunos límites."
+  },
+  "modal": {
+    "states": "Título, cabecera y pie personalizados, cierre nativo o por acción, contenido no descartable. En iOS se editó Alias y se cerró con el teclado activo. Se midió el fundido en ambas plataformas.",
+    "perf": "Escena 24 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 33.2/34.9 y Angular 33.5/36.6. iOS React 33.6/34.3 y Angular 33.0/33.3. Muestra compartida, sin aislar el componente."
+  },
+  "confirm-dialog": {
+    "states": "Intención danger, confirmación y cancelación, modo ocupado y confirmación sin cierre automático. En Android varía el último píxel del borde inferior.",
+    "perf": "Escena 24 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 33.2/34.9 y Angular 33.5/36.6. iOS React 33.6/34.3 y Angular 33.0/33.3. Muestra compartida, sin aislar el componente."
+  },
+  "bottom-sheet": {
+    "states": "Alturas auto y md en dispositivos virtuales. Todas las alturas, umbral estricto de 80 puntos y cancelación del gesto en pruebas unitarias. Deslizamiento real de cabecera y botón de cierre.",
+    "perf": "Escena 25 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 34.0/34.7 y Angular 33.0/34.4. iOS React 33.2/34.8 y Angular 33.3/34.8. Muestra compartida, sin aislar el componente."
+  },
+  "sidebar": {
+    "states": "Medición inicial, panel al 86 % y ancho completo, opción desactivada, cambio de destino y cierre. En Android los límites inferiores de tres filas varían un píxel.",
+    "perf": "Escena 25 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 34.0/34.7 y Angular 33.0/34.4. iOS React 33.2/34.8 y Angular 33.3/34.8. Muestra compartida, sin aislar el componente."
+  },
+  "speed-dial": {
+    "states": "Expansión, rotación, selección y exclusión del foco al cerrar. En iOS hay diferencias pequeñas de composición del rótulo desactivado.",
+    "perf": "Escena 26 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 33.5/34.8 y Angular 32.2/44.7. iOS React 33.6/34.9 y Angular 32.1/33.5. Muestra compartida, sin aislar el componente."
+  },
+  "toast": {
+    "states": "Aviso neutral y success, cierre manual, acción y descarte. Se probó la sustitución del temporizador con reloj simulado.",
+    "perf": "Escena 26 en ms, mediana/máximo de dos callbacks de fotograma tras cambiar el tema. Android React 33.5/34.8 y Angular 32.2/44.7. iOS React 33.6/34.9 y Angular 32.1/33.5. Muestra compartida, sin aislar el componente."
   }
 }

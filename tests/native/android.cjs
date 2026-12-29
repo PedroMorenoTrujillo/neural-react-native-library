@@ -266,6 +266,54 @@ function overlays() {
   tap('Carta', '23-za');
   capture('23active');
 }
+function surfaces() {
+  expect('24-ready');
+  tap('Dialogo', 'Ficha');
+  capture('24modal');
+  tap('Close', '24-action');
+  tap('Confirmar', 'Confirm');
+  capture('24confirm');
+  tap('Cancel', '24-no');
+  tap('Change', 'Reset');
+  tap('Confirmar', 'Confirm');
+  capture('24dark');
+  tap('Confirm', '24-yes');
+  tap('Next', '25-ready');
+  tap('Hoja', 'Detalles');
+  capture('25sheet');
+  const [l, t, r, b] = node('Detalles')
+      .match(/bounds="[^"]+"/)[0]
+      .match(/\d+/g)
+      .map(Number),
+    x = String((l + r) >> 1),
+    y = (t + b) >> 1;
+  shell('input', 'swipe', x, String(y), x, String(y + 345), '310');
+  pause(500);
+  refresh();
+  expect('25-bye');
+  tap('Lateral', 'Destinos');
+  capture('25side');
+  tap('Roma', '25-r');
+  tap('Change', 'Reset');
+  tap('Hoja', 'Detalles');
+  capture('25dark');
+  tap('Close', '25-bye');
+  tap('Lateral', 'Destinos');
+  capture('25full');
+  tap('Close navigation', 'Next');
+  tap('Next', '26-ready');
+  themes(26);
+  tap('Quick actions', 'Paris');
+  capture('26dial');
+  tap('Roma', '26-r');
+  tap('Aviso', 'Undo');
+  capture('26toast');
+  tap('Undo', '26-undo');
+  tap('Change', 'Reset');
+  tap('Aviso', 'Dismiss');
+  capture('26notice');
+  tap('Dismiss', 'Reset');
+}
 function data() {
   themes(14);
   expect('Primero');
@@ -354,6 +402,7 @@ try {
   else if (process.argv.includes('--rows')) rows();
   else if (process.argv.includes('--lists')) lists();
   else if (process.argv.includes('--overlays')) overlays();
+  else if (process.argv.includes('--surfaces')) surfaces();
   else if (process.argv.includes('--data')) data();
   else if (process.argv.includes('--fields')) fields();
   else if (process.argv.includes('--motion')) motion();

@@ -111,6 +111,7 @@ require.cache[require.resolve('react-native')] = {
         };
       },
     },
+    KeyboardAvoidingView: 'KeyboardAvoidingView',
     ScrollView: 'ScrollView',
     Switch: 'Switch',
     useColorScheme: () => scheme,
@@ -119,7 +120,11 @@ require.cache[require.resolve('react-native')] = {
 };
 require.cache[require.resolve('react-native-safe-area-context')] = {
   loaded: true,
-  exports: { SafeAreaInsetsContext: require('react').createContext(null) },
+  exports: {
+    SafeAreaView: 'SafeAreaView',
+    SafeAreaProvider: 'SafeAreaProvider',
+    SafeAreaInsetsContext: require('react').createContext(null),
+  },
 };
 require.cache[require.resolve('react-native-svg')] = {
   loaded: true,
@@ -1605,3 +1610,150 @@ for (const C of [ui.NeuTreeSelect, ui.NeuCascadeSelect])
     assert.equal(s.by('Pick').props.accessibilityValue.text, 'Charlie');
     assert.equal(s.all('Modal').length, 0);
   });
+
+test('modal projects header and footer, handles native close, honors dismissible', async (t) => {
+  const s = scene(t),
+    calls = [];
+  const props = {
+    title: 'Dialog',
+    defaultOpen: true,
+    header: h('Text', {}, 'Heading'),
+    footer: h('Text', {}, 'Footer'),
+    onClosed: (r) => calls.push(r),
+    onOpened: () => calls.push('show'),
+    onOpenChange: (v) => calls.push(v),
+  };
+  await s.render(ui.NeuModal, { ...props, dismissible: false });
+  assert.ok(!s.by('Close'));
+  assert.deepEqual(s.text(), ['Heading', 'Footer']);
+  await s.fire(s.all('Modal')[0], 'onRequestClose');
+  assert.deepEqual(calls, []);
+  await s.render(ui.NeuModal, props);
+  await s.fire(s.all('Modal')[0], 'onShow');
+  await s.fire(s.all('Modal')[0], 'onRequestClose');
+  assert.deepEqual(calls, ['show', false, 'native']);
+});
+test('confirmation blocks cancellation while busy, emits confirm without forced dismissal', async (t) => {
+  const s = scene(t),
+    calls = [];
+  const props = {
+    title: 'Remove',
+    message: 'Really?',
+    defaultOpen: true,
+    onConfirmed: () => calls.push('yes'),
+    onCancelled: () => calls.push('no'),
+    onOpenChange: (v) => calls.push(v),
+    closeOnConfirm: false,
+  };
+  await s.render(ui.NeuConfirmDialog, { ...props, busy: true });
+  assert.ok(!s.by('Close'));
+  assert.ok(s.by('Cancel').props.disabled);
+  await s.fire(s.all('Modal')[0], 'onRequestClose');
+  assert.deepEqual(calls, []);
+  await s.render(ui.NeuConfirmDialog, props);
+  await s.fire(s.by('Confirm'));
+  assert.deepEqual(calls, ['yes']);
+  await s.fire(s.by('Close'));
+  assert.deepEqual(calls, ['yes', false, 'no']);
+});
+test('sheet height, swipe threshold and cancellation apply only to the header', async (t) => {
+  const s = scene(t),
+    calls = [];
+  for (const [height, size] of Object.entries({
+    sm: '35%',
+    md: '50%',
+    lg: '75%',
+    full: '100%',
+    auto: undefined,
+  })) {
+    await s.render(ui.NeuBottomSheet, {
+      title: 'Sheet',
+      defaultOpen: true,
+      height,
+      onClosed: () => calls.push('done'),
+    });
+    assert.equal(style(s.all('SafeAreaView')[0]).height, size);
+  }
+  const touch = (ev, y) =>
+    s.fire(
+      s.all('View').find((n) => n.props.onTouchStart),
+      'onTouch' + ev,
+      { nativeEvent: { pageY: y } },
+    );
+  await touch('Start', 10);
+  await touch('End', 90);
+  await touch('Start', 0);
+  await touch('Cancel', 20);
+  await touch('End', 93);
+  assert.deepEqual(calls, []);
+  await touch('Start', 10);
+  await touch('End', 91);
+  assert.deepEqual(calls, ['done']);
+});
+test('drawer waits for a valid width and commits choice before dismissal and navigation', async (t) => {
+  const s = scene(t),
+    calls = [];
+  await s.render(ui.NeuSidebar, {
+    title: 'Nav',
+    defaultOpen: true,
+    items,
+    fullWidth: true,
+    defaultValue: 'a',
+    onNavigate: (v) => calls.push('to' + v),
+    onValueChange: (v) => calls.push(v),
+    onOpenChange: (v) => calls.push(v),
+  });
+  const panel = () => s.all('AnimatedView').find((n) => n.props.onLayout);
+  assert.equal(style(panel()).opacity, 0);
+  assert.equal(style(panel()).width, '100%');
+  for (const width of [-1, 0, 320, NaN])
+    await s.fire(panel(), 'onLayout', { nativeEvent: { layout: { width } } });
+  assert.equal(style(panel()).transform[0].translateX.config.outputRange[0], -320);
+  assert.equal(s.by('Alpha').props.accessibilityState.checked, true);
+  assert.ok(s.by('Beta').props.disabled);
+  await s.fire(s.by('Charlie'));
+  assert.deepEqual(calls, ['c', false, 'toc']);
+});
+test('speed dial hides closed actions from focus and rotates the symbol without remounting', async (t) => {
+  const s = scene(t),
+    calls = [];
+  await s.render(ui.NeuSpeedDial, {
+    actions: items,
+    onOpenChange: (v) => calls.push(v),
+    onActivated: (i) => calls.push(i),
+  });
+  assert.equal(s.by('Alpha').props.focusable, false);
+  assert.equal(s.all('AnimatedView')[0].props.importantForAccessibility, 'no-hide-descendants');
+  await s.fire(s.by('Quick actions'));
+  assert.ok(s.by('Alpha').props.focusable);
+  assert.ok(s.by('Beta').props.disabled);
+  assert.deepEqual(style(s.all('AnimatedView')[1]).transform[0].rotate.config.outputRange, [
+    '0deg',
+    '45deg',
+  ]);
+  await s.fire(s.by('Alpha'));
+  assert.deepEqual(calls, [true, false, 'a']);
+});
+test('toast action precedes dismissal and clears its timer, changing duration replaces timeout', async (t) => {
+  const s = scene(t),
+    calls = [];
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const props = {
+    message: 'Sent',
+    actionLabel: 'Undo',
+    duration: 100,
+    defaultOpen: true,
+    onDismissed: () => calls.push('dismiss'),
+    onAction: () => calls.push('undo'),
+  };
+  await s.render(ui.NeuToast, props);
+  await s.fire(s.by('Undo'));
+  await act(async () => t.mock.timers.tick(100));
+  assert.deepEqual(calls, ['undo', 'dismiss']);
+  await s.render(ui.NeuToast, { ...props, open: true });
+  await s.render(ui.NeuToast, { ...props, open: true, duration: 200 });
+  await act(async () => t.mock.timers.tick(120));
+  assert.equal(calls.length, 2);
+  await act(async () => t.mock.timers.tick(80));
+  assert.equal(calls.length, 3);
+});

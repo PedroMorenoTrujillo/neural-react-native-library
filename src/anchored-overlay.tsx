@@ -8,7 +8,7 @@ import {
   type ComponentRef,
   type RefObject,
 } from 'react';
-import { Animated, Keyboard, Modal, ScrollView, View, type KeyboardEvent } from 'react-native';
+import { Animated, Keyboard, Modal, Platform, ScrollView, View, type KeyboardEvent } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { anchoredLayout } from './anchored-layout';
 import { Action } from './control';
@@ -19,6 +19,7 @@ interface Props {
   open: boolean;
   onClose: () => void;
   anchor: Anchor;
+  label: string;
   closeLabel?: string;
   minimumWidth?: number;
   gap?: number;
@@ -28,6 +29,7 @@ export function AnchoredOverlay({
   open,
   onClose,
   anchor,
+  label,
   closeLabel = 'Dismiss options',
   minimumWidth = 160,
   gap = 8,
@@ -89,6 +91,7 @@ export function AnchoredOverlay({
   );
   return (
     <Modal
+      {...(Platform.OS === 'web' && { 'aria-label': label })}
       visible={motion.visible || closing}
       transparent
       animationType="none"

@@ -2455,3 +2455,21 @@ test('web reports a selected button as pressed and a selected tab as selected', 
     assert.equal(s.by('Day').props['aria-pressed'], undefined);
   }
 });
+
+test('web anchored dialogs announce their trigger independently of the dismiss action', async (t) => {
+  const { Platform } = require('react-native');
+  const previous = Platform.OS;
+  t.after(() => { Platform.OS = previous; });
+  Platform.OS = 'web';
+  const s = scene(t);
+  for (const Control of [ui.NeuMenu, ui.NeuPopover, ui.NeuContextMenu]) {
+    await s.render(Control, { label: 'Project', defaultOpen: true });
+    assert.equal(s.all('Modal')[0].props['aria-label'], 'Project');
+  }
+  await s.render(ui.NeuSelect, { label: 'Team', options: items });
+  await s.fire(s.by('Team'));
+  assert.equal(s.all('Modal')[0].props['aria-label'], 'Team');
+  Platform.OS = 'ios';
+  await s.render(ui.NeuMenu, { label: 'Project', defaultOpen: true });
+  assert.equal(s.all('Modal')[0].props['aria-label'], undefined);
+});

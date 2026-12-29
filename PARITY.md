@@ -2,6 +2,12 @@
 
 [Superficies plegables](#superficies-plegables) documenta el segundo grupo. [Medición temporal de las 29 entradas](#paridad-temporal-de-las-29-entradas) recoge las transiciones y la carga.
 
+## Foco de superficies ancladas en React Native Web
+
+En el showcase local se reprodujo un diálogo sin nombre accesible en Menu, Select y Popover. El botón para descartar y el contenido ya tenían nombre. El SDK transmite ahora la etiqueta del activador a Modal en web. ChoiceField usa el texto de reserva cuando falta la etiqueta. No se modifica la rama nativa.
+
+En Chromium con el paquete instalado desde npm pack se comprobaron el nombre del diálogo, Intro, Tab, Mayús+Tab, Escape y el retorno al activador en los tres casos. React Native Web enfoca el primer control de cierre. Angular Web enfoca el diálogo. Tab lleva a la misma acción en ambos. Se mantiene disponible el cierre de teclado, incluso si no hay opciones habilitadas. La regresión unitaria incluye Context Menu y comprueba que iOS no reciba la prop de web. Los simuladores no se volvieron a compilar para este cambio exclusivo de Web.
+
 ## Estado del catálogo
 
 Las [73 entradas](INVENTORY.md) tienen implementación y recorridos en emulador Android y simulador iOS. La [matriz](MATRIX.md) recoge por componente las pruebas, el contrato de propiedades y eventos, los estilos y el rendimiento compartido en 32 escenas. Se comprueban automáticamente las dos paletas base, las fórmulas de 45 variables y la correspondencia entre inventario de pruebas, exportaciones y fichas de resultados.

@@ -62,6 +62,7 @@ export function NeuMenu({
       {/* Preserve the Angular overlay host in the stack even while Modal is hidden. */}
       <View>
         <AnchoredOverlay
+          label={label}
           open={visible}
           onClose={() => set(false)}
           anchor={showTrigger ? target : container}

@@ -65,6 +65,7 @@ export function NeuContextMenu({
         />
       </View>
       <AnchoredOverlay
+        label={label}
         open={visible}
         onClose={() => set(false)}
         anchor={target}

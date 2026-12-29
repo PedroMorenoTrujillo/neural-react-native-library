@@ -88,6 +88,7 @@ export function ChoiceField({
         <FieldMessage field={choice} props={props} />
       </View>
       <AnchoredOverlay
+        label={props.label || placeholder}
         open={open}
         onClose={close}
         anchor={anchor}

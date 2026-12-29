@@ -1,3 +1,4 @@
+import { useWebRowLayout } from './web-row-layout';
 import { useCallback, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   Animated,
@@ -51,8 +52,9 @@ type Item = NeuDataViewItemContext & {
   onPress: () => void;
   custom: boolean;
   virtual: boolean;
+  measure?: (event: LayoutChangeEvent) => void;
 };
-function Row({ item, index, content, onPress, custom, virtual }: Item) {
+function Row({ item, index, content, onPress, custom, virtual, measure }: Item) {
   const s = useFieldStyles();
   const props = {
     accessibilityRole: 'button',
@@ -63,7 +65,7 @@ function Row({ item, index, content, onPress, custom, virtual }: Item) {
   } as const;
   if (virtual)
     return (
-      <View>
+      <View onLayout={measure}>
         <Action {...props} accessible>
           {content}
         </Action>
@@ -187,12 +189,14 @@ export function NeuDataView({
   }, [sorted, q]);
   const virtual =
     virtualHeight !== undefined && Number.isFinite(virtualHeight) && virtualHeight > 0;
+  const web = useWebRowLayout(displayed, 72, 12);
   const render = ({ item, index }: NeuDataViewItemContext) => (
     <Row
       key={item.id}
       item={item}
       index={index}
       virtual={virtual}
+      measure={virtual ? web.measure?.(index) : undefined}
       custom={!!template}
       onPress={() => {
         if (!item.disabled && !loading) onSelected?.(item.id);
@@ -247,6 +251,7 @@ export function NeuDataView({
       ) : virtual ? (
         <FlatList
           data={displayed}
+          getItemLayout={web.getItemLayout}
           keyExtractor={(item) => item.id}
           style={{ height: virtualHeight, flexGrow: 0 }}
           windowSize={5}

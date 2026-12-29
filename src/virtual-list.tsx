@@ -1,3 +1,4 @@
+import { useWebRowLayout } from './web-row-layout';
 import { useImperativeHandle, useRef, type Ref, type ReactNode } from 'react';
 import { FlatList, View, Text } from 'react-native';
 import type { NeuOption } from './foundation';
@@ -45,6 +46,7 @@ export function NeuVirtualList({
     template = itemTemplate ?? children;
   const estimate =
     Number.isFinite(estimatedItemHeight) && estimatedItemHeight > 0 ? estimatedItemHeight : 84;
+  const web = useWebRowLayout(items, estimate, 0, listHeader != null);
   useImperativeHandle(
     ref,
     () => ({
@@ -63,6 +65,7 @@ export function NeuVirtualList({
       <FlatList
         ref={list}
         data={items}
+        getItemLayout={web.getItemLayout}
         keyExtractor={(item) => item.id}
         style={{ height, flexGrow: 0 }}
         windowSize={5}
@@ -76,12 +79,21 @@ export function NeuVirtualList({
             animated: true,
           })
         }
-        ListHeaderComponent={listHeader == null ? undefined : <>{listHeader}</>}
+        ListHeaderComponent={
+          listHeader == null ? undefined : web.onHeader ? (
+            <View onLayout={web.onHeader}>{listHeader}</View>
+          ) : (
+            <>{listHeader}</>
+          )
+        }
         ListFooterComponent={listFooter == null ? undefined : <>{listFooter}</>}
         renderItem={({ item, index }) => {
           const off = disabled || !!item.disabled;
           return (
-            <View style={{ paddingLeft: 4, paddingRight: 12, paddingBottom: 8 }}>
+            <View
+              onLayout={web.measure?.(index)}
+              style={{ paddingLeft: 4, paddingRight: 12, paddingBottom: 8 }}
+            >
               <Action
                 style={{ ...s.surface, ...s.outline }}
                 accessible

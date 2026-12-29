@@ -2358,3 +2358,40 @@ test('web numeric input can shrink between actions and the tabs strip uses intri
   await s.render(ui.NeuTabs, { tabs: items, label: 'Workspace' });
   assert.equal(s.all('ScrollView')[0].props.contentContainerStyle.flexGrow, 0);
 });
+
+test('web virtual rows reserve the unseen tail and remeasure without mixing filtered indices', async (t) => {
+  const { Platform } = require('react-native');
+  const { useWebRowLayout } = require('../dist/web-row-layout');
+  Platform.OS = 'web';
+  t.after(() => {
+    Platform.OS = 'ios';
+  });
+  let result;
+  function Layout({ rows }) {
+    result = useWebRowLayout(rows, 80, 12, true);
+    return null;
+  }
+  const s = scene(t);
+  const rows = Array.from({ length: 300 }, (_, i) => ({ id: String(i), label: String(i) }));
+  await s.render(Layout, { rows });
+  assert.equal(result.getItemLayout(rows, 299).offset, 299 * 92);
+  const height = (h) => ({ nativeEvent: { layout: { height: h } } });
+  await act(async () => {
+    result.measure(0)(height(60));
+    result.measure(1)(height(80));
+    result.onHeader(height(24));
+  });
+  assert.deepEqual(result.getItemLayout(rows, 1), { index: 1, length: 92, offset: 96 });
+  assert.deepEqual(result.getItemLayout(rows, 299), {
+    index: 299,
+    length: 70,
+    offset: 24 + 299 * 82,
+  });
+  await s.render(Layout, { rows: rows.slice(5) });
+  assert.equal(result.getItemLayout(rows, 1).offset, 116);
+  await s.render(ui.NeuDataView, { items: rows, virtualHeight: 280 });
+  assert.equal(typeof s.all('FlatList')[0].props.getItemLayout, 'function');
+  Platform.OS = 'ios';
+  await s.render(ui.NeuVirtualList, { items: rows });
+  assert.equal(s.all('FlatList')[0].props.getItemLayout, undefined);
+});

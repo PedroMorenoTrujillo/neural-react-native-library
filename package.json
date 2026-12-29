@@ -63,6 +63,26 @@
     "./meter-group": {
       "types": "./dist/meter-group.d.ts",
       "default": "./dist/meter-group.js"
+    },
+    "./haptics": {
+      "types": "./dist/haptics.d.ts",
+      "default": "./dist/haptics.js"
+    },
+    "./button": {
+      "types": "./dist/button.d.ts",
+      "default": "./dist/button.js"
+    },
+    "./icon-button": {
+      "types": "./dist/icon-button.d.ts",
+      "default": "./dist/icon-button.js"
+    },
+    "./empty-state": {
+      "types": "./dist/empty-state.d.ts",
+      "default": "./dist/empty-state.js"
+    },
+    "./chip": {
+      "types": "./dist/chip.d.ts",
+      "default": "./dist/chip.js"
     }
   },
   "files": [

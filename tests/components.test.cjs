@@ -14,6 +14,22 @@ require.cache[require.resolve('react-native')] = {
     ActivityIndicator: 'ActivityIndicator',
     Image: 'Image',
     Pressable: 'Pressable',
+    Animated: {
+      createAnimatedComponent: (x) => x,
+      Value: class {
+        constructor(value) {
+          this.setValue(value);
+        }
+        setValue(v) {
+          this.value = v;
+        }
+      },
+      timing: (v, { toValue }) => ({ start: () => v.setValue(toValue), stop: () => {} }),
+    },
+    AccessibilityInfo: {
+      isReduceMotionEnabled: async () => false,
+      addEventListener: () => ({ remove() {} }),
+    },
     ScrollView: 'ScrollView',
     Switch: 'Switch',
     useColorScheme: () => scheme,
@@ -268,4 +284,74 @@ test('meters clamp, stats hide decorative icons, timeline localizes explicit sta
     s.all('Text').map((n) => n.props.accessibilityLabel),
     ['Alpha, Hecho', 'Beta, Pending', 'Charlie'],
   );
+});
+
+test('button states, press payloads, tone and projected empty state', async (t) => {
+  const s = scene(t),
+    hits = [],
+    props = { label: 'Add', onPressed: (e) => hits.push(e), tone: 'danger' };
+  await s.render(ui.NeuButton, { ...props, loading: true });
+  await s.fire(s.by('Add'));
+  assert.equal(s.by('Add').props.accessibilityState.busy, true);
+  assert.equal(s.all('ActivityIndicator')[0].props.accessible, false);
+  await s.render(ui.NeuButton, { ...props, size: 'lg', fullWidth: true, variant: 'outline' });
+  assert.equal(style(s.by('Add')).minHeight, 64);
+  assert.equal(style(s.by('Add')).width, '100%');
+  assert.equal(style(s.by('Add')).borderColor, light.danger);
+  await s.fire(s.by('Add'), 'onPress', 42);
+  await s.render(ui.NeuIconButton, { ...props, svg: ui.NEU_PLUS_ICON, disabled: true });
+  assert.equal(s.all('SvgXml')[0].props.color, light.danger);
+  await s.fire(s.by('Add'));
+  await s.render(ui.NeuEmptyState, {
+    title: 'Empty',
+    actionLabel: 'Add',
+    onAction: () => hits.push('add'),
+  });
+  await s.fire(s.by('Add'));
+  assert.deepEqual(hits, [42, 'add']);
+});
+test('nonselectable chip still allows removal and controlled selection waits for props', async (t) => {
+  const s = scene(t),
+    events = [],
+    props = {
+      label: 'Tag',
+      removable: true,
+      onRemoved: () => events.push('remove'),
+      onSelectedChange: (v) => events.push(v),
+    };
+  await s.render(ui.NeuChip, { ...props, selectable: false });
+  await s.fire(s.by('Tag'));
+  await s.fire(s.by('Remove Tag'));
+  await s.render(ui.NeuChip, { ...props, selected: false });
+  await s.fire(s.by('Tag'));
+  assert.equal(s.by('Tag').props.accessibilityState.checked, false);
+  await s.render(ui.NeuChip, { ...props, disabled: true });
+  await s.fire(s.by('Remove Tag'));
+  assert.deepEqual(events, ['remove', true]);
+});
+test('haptics are opt-in, throttled and isolated from driver failures', () => {
+  const hit = [];
+  assert.equal(new ui.NeuHaptics().play(), false);
+  const haptics = new ui.NeuHaptics(
+    {
+      available: () => true,
+      play: (x) => {
+        hit.push(x);
+      },
+    },
+    { pressStyle: 'heavy', minimumIntervalMs: 1000 },
+  );
+  assert.equal(haptics.play(), true);
+  assert.equal(haptics.play(), false);
+  assert.deepEqual(hit, ['heavy']);
+  assert.equal(
+    new ui.NeuHaptics({
+      available: () => true,
+      play: () => {
+        throw Error();
+      },
+    }).play(),
+    false,
+  );
+  assert.equal(new ui.NeuHaptics(ui.nativeHapticsDriver(null)).available, false);
 });

@@ -76,6 +76,7 @@ export function NeuInputTags({
             accessibilityLabel={label}
             placeholder={placeholder}
             placeholderTextColor={s.t.muted}
+            aria-disabled={disabled || undefined}
             editable={!disabled}
             accessibilityState={{ disabled }}
           />

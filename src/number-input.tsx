@@ -78,6 +78,7 @@ export function NeuNumberInput({
           accessibilityLabel={label}
           accessibilityState={{ disabled: off }}
           keyboardType="decimal-pad"
+          aria-disabled={off || undefined}
           editable={!off}
           style={{ ...s.control, flex: 1, minWidth: 0 }}
           value={current ? draft.text : String(value)}

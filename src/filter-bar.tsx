@@ -70,6 +70,7 @@ export function NeuFilterBar({
           autoCorrect={false}
           onFocus={() => focus(true)}
           onBlur={() => focus(false)}
+          aria-disabled={disabled || undefined}
           editable={!disabled}
           accessibilityState={{ disabled }}
           value={q}

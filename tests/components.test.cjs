@@ -2395,3 +2395,23 @@ test('web virtual rows reserve the unseen tail and remeasure without mixing filt
   await s.render(ui.NeuVirtualList, { items: rows });
   assert.equal(s.all('FlatList')[0].props.getItemLayout, undefined);
 });
+
+test('unavailable text controls expose disabled semantics without a false native override', async (t) => {
+  const s = scene(t);
+  for (const target of [
+    ui.NeuInput,
+    ui.NeuTextarea,
+    ui.NeuInputMask,
+    ui.NeuInputOtp,
+    ui.NeuAutocomplete,
+    ui.NeuNumberInput,
+  ]) {
+    const sample = { label: 'Code', mask: '###', options: items };
+    await s.render(target, { ...sample, disabled: true });
+    const input = s.all('TextInput')[0].props;
+    assert.equal(input.editable, false);
+    assert.equal(input['aria-disabled'], true);
+    await s.render(target, sample);
+    assert.equal(s.all('TextInput')[0].props['aria-disabled'], undefined);
+  }
+});

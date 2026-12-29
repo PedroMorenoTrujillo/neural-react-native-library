@@ -98,6 +98,7 @@ export function NeuSelect(props: NeuSelectProps) {
             accessibilityLabel={searchLabel}
             placeholder={searchPlaceholder}
             placeholderTextColor={s.t.muted}
+            aria-disabled={off || undefined}
             editable={!off}
             accessibilityState={{ disabled: off }}
           />

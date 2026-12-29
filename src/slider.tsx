@@ -85,6 +85,9 @@ export function NeuSlider({
           accessible
           accessibilityRole="adjustable"
           accessibilityLabel={label}
+          aria-valuemin={min}
+          aria-valuemax={max}
+          aria-valuenow={current}
           accessibilityValue={{ min, max, now: current }}
           accessibilityState={{ disabled: off }}
           accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}

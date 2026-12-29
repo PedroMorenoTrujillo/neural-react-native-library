@@ -68,7 +68,7 @@ export function AnchoredOverlay({
   }, [measure]);
   useLayoutEffect(() => {
     if (!open) return;
-    setKeyboard(Keyboard.metrics()?.screenY);
+    setKeyboard(Keyboard.metrics?.()?.screenY);
     const show = (e: KeyboardEvent) => setKeyboard(e.endCoordinates.screenY);
     const a = Keyboard.addListener('keyboardDidShow', show),
       b = Keyboard.addListener('keyboardDidHide', () => setKeyboard(undefined)),

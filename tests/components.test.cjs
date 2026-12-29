@@ -5,6 +5,7 @@ const { act, createElement: h, useId } = require('react');
 
 global.IS_REACT_ACT_ENVIRONMENT = true;
 let scheme = 'light';
+let webFocus;
 const motionListeners = new Set();
 let queue = null;
 function nativeHost(name) {
@@ -13,6 +14,10 @@ function nativeHost(name) {
       ...props,
       ref: ref
         ? (host) => {
+            if (host)
+              host.focus = () => {
+                webFocus = props.accessibilityLabel;
+              };
             if (host)
               host.measureInWindow = (callback) =>
                 name === 'View' || name === 'AnimatedView'
@@ -29,6 +34,7 @@ require.cache[require.resolve('react-native')] = {
   loaded: true,
   exports: {
     Modal: ({ visible, children, ...props }) => (visible ? h('Modal', props, children) : null),
+    Platform: { OS: 'ios' },
     Keyboard: { metrics: () => undefined, addListener: () => ({ remove() {} }) },
     FlatList: 'FlatList',
     SectionList: 'SectionList',
@@ -2274,16 +2280,68 @@ test('upload clamps values, allows retry, ignores progress after removal and abo
 
 test('nested token overrides change metrics locally without inserting a layout view', async (t) => {
   const render = setup(t);
-  const tree = await render(h(NeuTheme, { scheme:'dark', tokens: { muted: '#c6d8f0' } },
-    h(ui.NeuThemeScope, { tokens: { text:'#f7faff', metricSize:40, metricLine:46 } },
-      h(ui.NeuStatsCard, {label:'Focus',value:42})),
-    h(ui.NeuStatsCard, {label:'Orders',value:2})));
-  const [focus, orders] = tree.children.map(card=>card.children[0].children[0].children);
-  assert.equal(style(focus[0]).color,'#c6d8f0');
-  assert.equal(style(focus[1]).color,'#f7faff');
-  assert.equal(style(focus[1]).fontSize,40);
-  assert.equal(style(focus[1]).lineHeight,46);
-  assert.equal(style(orders[1]).color,dark.text);
-  assert.equal(style(orders[1]).fontSize,32);
-  assert.equal(style(orders[1]).lineHeight,38);
+  const tree = await render(
+    h(
+      NeuTheme,
+      { scheme: 'dark', tokens: { muted: '#c6d8f0' } },
+      h(
+        ui.NeuThemeScope,
+        { tokens: { text: '#f7faff', metricSize: 40, metricLine: 46 } },
+        h(ui.NeuStatsCard, { label: 'Focus', value: 42 }),
+      ),
+      h(ui.NeuStatsCard, { label: 'Orders', value: 2 }),
+    ),
+  );
+  const [focus, orders] = tree.children.map((card) => card.children[0].children[0].children);
+  assert.equal(style(focus[0]).color, '#c6d8f0');
+  assert.equal(style(focus[1]).color, '#f7faff');
+  assert.equal(style(focus[1]).fontSize, 40);
+  assert.equal(style(focus[1]).lineHeight, 46);
+  assert.equal(style(orders[1]).color, dark.text);
+  assert.equal(style(orders[1]).fontSize, 32);
+  assert.equal(style(orders[1]).lineHeight, 38);
+});
+
+test('web overlays open without Keyboard.metrics, report expanded and update checkbox state', async (t) => {
+  const { Keyboard, Platform } = require('react-native');
+  const metrics = Keyboard.metrics;
+  t.after(() => {
+    Keyboard.metrics = metrics;
+    Platform.OS = 'ios';
+  });
+  delete Keyboard.metrics;
+  Platform.OS = 'web';
+  const s = scene(t);
+  await s.render(ui.NeuMenu, { label: 'Actions', items });
+  assert.equal(s.by('Actions').props['aria-expanded'], false);
+  await s.fire(s.by('Actions'));
+  assert.equal(s.by('Actions').props['aria-expanded'], true);
+  assert.equal(s.by('Beta').props.disabled, true);
+  await s.render(ui.NeuCheckbox, { label: 'Opt in' });
+  assert.equal(s.by('Opt in').props['aria-checked'], false);
+  await s.fire(s.by('Opt in'));
+  assert.equal(s.by('Opt in').props['aria-checked'], true);
+});
+
+test('web sheet and sidebar take focus on the named close action instead of the backdrop', async (t) => {
+  const { Platform } = require('react-native');
+  Platform.OS = 'web';
+  t.after(() => {
+    Platform.OS = 'ios';
+    webFocus = undefined;
+  });
+  const s = scene(t);
+  for (const component of [ui.NeuBottomSheet, ui.NeuSidebar]) {
+    webFocus = undefined;
+    let opened = 0;
+    await s.render(component, {
+      title: 'Account',
+      open: true,
+      closeLabel: 'Dismiss',
+      onOpened: () => opened++,
+    });
+    await s.fire(s.all('Modal')[0], 'onShow');
+    assert.equal(webFocus, 'Dismiss');
+    assert.equal(opened, 1);
+  }
 });

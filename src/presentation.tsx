@@ -1,5 +1,5 @@
 import { useRef, type ComponentRef, type ReactNode } from 'react';
-import { Animated, KeyboardAvoidingView, Modal, View } from 'react-native';
+import { Platform, Animated, KeyboardAvoidingView, Modal, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { useModel } from './control';
 import { useBlurOnExit, usePresence } from './collapse';
@@ -37,6 +37,7 @@ export function usePresentation(
   open: boolean;
   set: (value: boolean) => void;
   root: React.RefObject<ComponentRef<typeof View> | null>;
+  closeButton: React.RefObject<ComponentRef<typeof View> | null>;
   progress: Animated.Value;
   visible: boolean;
   onShow?: (() => void) | undefined;
@@ -44,15 +45,24 @@ export function usePresentation(
 } {
   const [open, set] = useOpen(props),
     motion = usePresence(open, native, true),
+    closeButton = useRef<ComponentRef<typeof View>>(null),
     root = useRef<ComponentRef<typeof View>>(null),
     closing = useBlurOnExit(open, root);
   return {
     open,
     set,
     root,
+    closeButton,
     progress: motion.progress,
     visible: motion.visible || closing,
-    onShow: props.onOpened,
+    // RN Web's modal trap can initially focus a non-interactive backdrop.
+    onShow:
+      Platform.OS === 'web'
+        ? () => {
+            if (open) closeButton.current?.focus();
+            props.onOpened?.();
+          }
+        : props.onOpened,
     onDismiss: props.onDismissed,
   };
 }

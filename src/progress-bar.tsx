@@ -10,7 +10,12 @@ export interface NeuProgressBarProps {
   tone?: NeuTone;
 }
 
-export function NeuProgressBar({ label, value = 0, max = 100, tone = 'brand' }: NeuProgressBarProps) {
+export function NeuProgressBar({
+  label,
+  value = 0,
+  max = 100,
+  tone = 'brand',
+}: NeuProgressBarProps) {
   const theme = useNeuTheme();
   const tokens = theme ?? NEU_LIGHT_TOKENS;
   const percent = Math.round(clamp((value / Math.max(1, finite(max, 100))) * 100, 0, 100));
@@ -25,7 +30,11 @@ export function NeuProgressBar({ label, value = 0, max = 100, tone = 'brand' }: 
         accessible
         accessibilityRole="progressbar"
         accessibilityLabel={label}
-        accessibilityValue={{ min: 0, max: 100, now: percent }}>
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={percent}
+        accessibilityValue={{ min: 0, max: 100, now: percent }}
+      >
         <View style={{ height: 6, width: `${percent}%`, backgroundColor: color }} />
       </View>
     </View>

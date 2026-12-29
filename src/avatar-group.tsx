@@ -1,3 +1,4 @@
+import { webGroup } from './control';
 import { View, Text } from 'react-native';
 import { type NeuOption, type NeuTone, type NeuSize, neuTonePalette } from './foundation';
 import { NeuAvatar } from './avatar';
@@ -42,6 +43,7 @@ export function NeuAvatarGroup({
       {remaining > 0 && (
         <View
           accessible
+          {...webGroup}
           accessibilityLabel={remaining + ' ' + moreLabel}
           style={[entry, { marginLeft: -12, backgroundColor: p.tonal }]}
         >

@@ -1,3 +1,4 @@
+import { webGroup } from './control';
 import { type ReactNode, useMemo, useState } from 'react';
 import { View, Text, Animated, Image } from 'react-native';
 import { Action } from './control';
@@ -164,6 +165,7 @@ export function NeuGallery(props: NeuGalleryProps) {
     <>
       <View
         style={{ position: 'relative', width: '100%', minWidth: 0, overflow: 'hidden' }}
+        {...webGroup}
         accessibilityLabel={label}
         onLayout={(e) => {
           const w = e.nativeEvent.layout.width;

@@ -119,6 +119,7 @@ export function NeuBottomSheet(props: NeuBottomSheetProps) {
                     backgroundColor: s.tonal,
                   }}
                   accessibilityRole="button"
+                  ref={state.closeButton}
                   accessibilityLabel={closeLabel}
                   onPress={close}
                 >

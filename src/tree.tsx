@@ -1,3 +1,4 @@
+import { webGroup } from './control';
 import { useMemo } from 'react';
 import { View, Text } from 'react-native';
 import { Action, useModel } from './control';
@@ -120,7 +121,7 @@ export function NeuTree({
     onTouch?.();
   }
   return (
-    <View accessibilityLabel={label}>
+    <View {...webGroup} accessibilityLabel={label}>
       {visible.length ? (
         visible.map(({ node, depth, branch, disabled: blocked }) => {
           const off = disabled || blocked,

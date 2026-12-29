@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useLayoutEffect } from 'react';
 import {
+  Platform,
   Pressable,
   type PressableProps,
   type View,
@@ -27,6 +28,9 @@ export function useWidth() {
   return [width, (e: LayoutChangeEvent) => setWidth(e.nativeEvent.layout.width)] as const;
 }
 export type Feedback = NeuHapticFeedback | false;
+// RN Web consumes individual ARIA attributes instead of accessibilityState.
+export const webGroup = Platform.OS === 'web' ? { role: 'group' as const } : {};
+
 export function Action({
   disabled,
   haptic = 'press',
@@ -37,6 +41,14 @@ export function Action({
   const feedback = useNeuHaptics();
   return (
     <Pressable
+      {...(Platform.OS === 'web' && {
+        ...(props.focusable === false && { tabIndex: -1 as const }),
+        'aria-checked': accessibilityState?.checked,
+        'aria-expanded': accessibilityState?.expanded,
+        'aria-selected': accessibilityState?.selected,
+        'aria-busy': accessibilityState?.busy,
+        'aria-valuetext': props.accessibilityValue?.text,
+      })}
       {...props}
       disabled={disabled}
       accessibilityState={{ ...accessibilityState, disabled: !!disabled }}

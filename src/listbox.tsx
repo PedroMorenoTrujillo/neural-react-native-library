@@ -1,3 +1,4 @@
+import { webGroup } from './control';
 import type { ReactNode } from 'react';
 import { View, Text } from 'react-native';
 import { Action, useModel } from './control';
@@ -55,6 +56,7 @@ export function NeuListbox({
     <View
       style={{ gap: plain ? 6 : 12 }}
       accessibilityRole={multiple ? undefined : 'radiogroup'}
+      {...(multiple && webGroup)}
       accessibilityLabel={label}
     >
       {choices.length ? (

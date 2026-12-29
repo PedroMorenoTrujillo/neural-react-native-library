@@ -1,3 +1,4 @@
+import { webGroup } from './control';
 import { useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { type NeuOption, type NeuTone, neuTonePalette } from './foundation';
@@ -39,6 +40,7 @@ export function NeuToggleButtonGroup({
       style={[scroll, { alignSelf: 'stretch', minWidth: 0 }]}
     >
       <View
+        {...webGroup}
         accessibilityLabel={label}
         style={{
           flexDirection: 'row',

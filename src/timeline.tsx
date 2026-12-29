@@ -1,3 +1,4 @@
+import { webGroup } from './control';
 import { View, Text } from 'react-native';
 import type { NeuOption } from './foundation';
 import { useMobile } from './styles';
@@ -15,7 +16,7 @@ export function NeuTimeline({
 }: NeuTimelineProps) {
   const s = useMobile();
   return (
-    <View accessibilityLabel={label}>
+    <View {...webGroup} accessibilityLabel={label}>
       {items.map((item, i) => {
         const last = i === items.length - 1,
           status = item.done === undefined ? '' : item.done ? completedLabel : pendingLabel;
@@ -47,6 +48,7 @@ export function NeuTimeline({
             <View style={{ flex: 1, gap: 6, paddingBottom: last ? 0 : 28 }}>
               <Text
                 style={s.title}
+                {...webGroup}
                 accessibilityLabel={status ? item.label + ', ' + status : item.label}
               >
                 {item.label}

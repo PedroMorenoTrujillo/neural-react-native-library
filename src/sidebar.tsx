@@ -91,6 +91,7 @@ export function NeuSidebar(props: NeuSidebarProps) {
               <Action
                 style={{ width: 48, height: 48, ...center }}
                 accessibilityRole="button"
+                ref={state.closeButton}
                 accessibilityLabel={closeLabel}
                 onPress={close}
               >

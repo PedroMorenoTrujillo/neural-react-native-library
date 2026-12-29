@@ -1,3 +1,4 @@
+import { webGroup } from './control';
 import { useState } from 'react';
 import { View, Text, TextInput } from 'react-native';
 import { useModel } from './control';
@@ -94,7 +95,7 @@ export function NeuFilterBar({
           }}
         />
       </View>
-      <View style={{ ...row, flexWrap: 'wrap', gap: 8 }} accessibilityLabel={label}>
+      <View style={{ ...row, flexWrap: 'wrap', gap: 8 }} {...webGroup} accessibilityLabel={label}>
         {filters.map((o) => (
           <NeuChip
             key={o.id}

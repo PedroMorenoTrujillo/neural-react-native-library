@@ -1,3 +1,4 @@
+import { webGroup } from './control';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Text, View } from 'react-native';
 import { Action, useModel } from './control';
@@ -272,7 +273,7 @@ export function NeuCalendar({
           {years[0]} – {years[years.length - 1]}
         </Text>
       )}
-      <View style={grid} accessibilityLabel={label}>
+      <View style={grid} {...webGroup} accessibilityLabel={label}>
         {view === 'years' ? (
           years.map((y) =>
             period(String(y), String(y), year === y, yearAvailable(y), () => chooseYear(y)),

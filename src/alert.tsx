@@ -87,19 +87,17 @@ export function NeuAlert({
             {children}
           </View>
           {closable && (
-            <View>
-              <NeuIconButton
-                label={closeLabel}
-                svg={CLOSE}
-                tone={tone}
-                variant="text"
-                onPressed={() => {
-                  if (!open) return;
-                  set(false);
-                  onClosed?.();
-                }}
-              />
-            </View>
+            <NeuIconButton
+              label={closeLabel}
+              svg={CLOSE}
+              tone={tone}
+              variant="text"
+              onPressed={() => {
+                if (!open) return;
+                set(false);
+                onClosed?.();
+              }}
+            />
           )}
         </View>
       </Collapse>

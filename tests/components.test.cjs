@@ -17,7 +17,7 @@ require.cache[require.resolve('react-native')] = {
     Image: 'Image',
     Pressable: 'Pressable',
     TextInput: { State: { currentlyFocusedInput: () => null } },
-    Easing: { out: (fn) => fn, cubic: (v) => v ** 3 },
+    Easing: { bezier: (...points) => points, out: (fn) => fn, cubic: (v) => v ** 3 },
     Animated: {
       View: 'AnimatedView',
       createAnimatedComponent: (x) => x,
@@ -332,6 +332,9 @@ test('button states, press payloads, tone and projected empty state', async (t) 
   assert.equal(style(s.by('Add')).borderColor, light.danger);
   await s.fire(s.by('Add'), 'onPress', 42);
   await s.render(ui.NeuIconButton, { ...props, svg: ui.NEU_PLUS_ICON, disabled: true });
+  const host = s.all('View')[0];
+  assert.equal(host.children[0].type, 'Pressable');
+  assert.equal(style(host.children[0]).alignSelf, 'flex-start');
   assert.equal(s.all('SvgXml')[0].props.color, light.danger);
   await s.fire(s.by('Add'));
   await s.render(ui.NeuEmptyState, {
@@ -593,7 +596,9 @@ test('alert renders the merged info glyph by default and respects custom or hidd
   const s = scene(t);
   const props = { message: 'Status' };
   await s.render(ui.NeuAlert, props);
-  assert.ok(s.all('SvgXml')[0].props.xml.includes('M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0zM12 11v6M12 7v.1'));
+  assert.ok(
+    s.all('SvgXml')[0].props.xml.includes('M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0zM12 11v6M12 7v.1'),
+  );
   await s.render(ui.NeuAlert, { ...props, svg: ui.NEU_CHECK_ICON });
   assert.equal(s.all('SvgXml')[0].props.xml, ui.NEU_CHECK_ICON);
   await s.render(ui.NeuAlert, { ...props, showIcon: false });
@@ -760,4 +765,56 @@ test('zero duration delivers blur to a closing descendant, preserves outside foc
   await flush();
   assert.equal(mounted(), 0);
   assert.equal(calls, 2);
+});
+
+test('button follows the CSS ease curve, interrupts a press and snaps on reduced motion', async (t) => {
+  const s = scene(t);
+  const props = { label: 'Save' };
+  const button = () => s.by('Save');
+  await s.render(ui.NeuButton, props);
+  queue = [];
+  try {
+    await s.fire(button(), 'onPressIn');
+    const press = queue.at(-1);
+    assert.deepEqual(press.config.easing, [0.25, 0.1, 0.25, 1]);
+    assert.equal(press.config.duration, 120);
+    assert.equal(press.config.toValue, 0.8);
+    await s.fire(button(), 'onPressOut');
+    assert.ok(press.stopped);
+    assert.equal(queue.at(-1).config.toValue, 1);
+    await s.render(ui.NeuButton, { ...props, loading: true });
+    const loading = queue.at(-1);
+    assert.equal(loading.config.toValue, 0.45);
+    await act(async () => motionListeners.forEach((fn) => fn(true)));
+    assert.ok(loading.stopped);
+    assert.equal(style(button()).opacity.value, 0.45);
+    await s.render(ui.NeuButton, props);
+    assert.equal(style(button()).opacity.value, 1);
+    assert.equal(queue.at(-1), loading);
+  } finally {
+    queue = null;
+  }
+});
+
+test('a late initial motion preference cannot override a newer native change', async (t) => {
+  const accessibility = require('react-native').AccessibilityInfo;
+  const previous = accessibility.isReduceMotionEnabled;
+  let resolveInitial;
+  accessibility.isReduceMotionEnabled = () =>
+    new Promise((resolve) => {
+      resolveInitial = resolve;
+    });
+  const s = scene(t);
+  try {
+    await s.render(ui.NeuButton, { label: 'Save' });
+    await act(async () => motionListeners.forEach((notify) => notify(true)));
+    await act(async () => resolveInitial(false));
+    queue = [];
+    await s.fire(s.by('Save'), 'onPressIn');
+    assert.equal(queue.length, 0);
+    assert.equal(style(s.by('Save')).opacity.value, 0.8);
+  } finally {
+    accessibility.isReduceMotionEnabled = previous;
+    queue = null;
+  }
 });

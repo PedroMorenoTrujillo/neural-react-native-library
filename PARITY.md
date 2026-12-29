@@ -1,6 +1,6 @@
 # Paridad con Angular Native
 
-[Superficies plegables](#superficies-plegables) documenta el segundo grupo.
+[Superficies plegables](#superficies-plegables) documenta el segundo grupo. [Medición temporal de las 29 entradas](#paridad-temporal-de-las-29-entradas) recoge las transiciones y la carga.
 
 ## Los 26 componentes sencillos
 
@@ -108,3 +108,65 @@ Pasaron la compilación, 27 pruebas unitarias de React, el consumidor TSX y la c
 Seguir la preparación anterior, con un único candidato a la vez. Ejecutar `node tests/native/android.cjs "$ANDROID_SERIAL" ".native-run/$RUN" --motion` en Android. En el comando de XCTest usar `-only-testing:ParityTests/ParityTests/testCollapse` y una carpeta de resultados distinta para cada ejecución. El botón Motion lleva a las escenas nuevas.
 
 Para reproducir el fallo usar la referencia publicada de la preparación anterior. Para comprobar la corrección, compilar el paquete Angular de `a4c994c` con Angular 22.2.2 y `@ng-native` 0.34.1 y generar su tarball con `npm pack`. Instalar el tarball como dependencia local de la app aislada antes de ejecutar `node tests/native/reference.cjs`. Mantener las dependencias pares en la instalación superior y comprobar que el paquete físico de la candidata contiene la corrección en `dist/foundation/motion.js`. Ejecutar de nuevo ambas compilaciones Release y los recorridos. No se necesitan cambios del showcase.
+
+## Paridad temporal de las 29 entradas
+
+La prueba temporal usa el mismo APK o aplicación de simulador que el laboratorio, recompilado en Release con una entrada de medición. La referencia de código es `33e8f38` y la comparación se ejecutó contra `@neural-ui/native@0.1.0-beta.24` con `@ng-native` 0.34.1. No se usaron las ramas locales de Spinner ni de foco en esta medición. La escena no contiene un editor.
+
+| Entradas | Movimiento observado en el código |
+| --- | --- |
+| Accordion, Panel, Alert | Altura medida y opacidad con salida cúbica. Accordion también gira la flecha de 0 a 180 grados. Con el token de 120 ms, abrir dura 216 ms y cerrar 180 ms. El límite es 1000 ms. |
+| Spinner, Button, IconButton | Indicadores de carga del sistema. Button añade una transición de opacidad de 120 ms. La pulsación de IconButton cambia de opacidad directamente. |
+| Switch | Control y animación propios del sistema. |
+| ButtonGroup, ToggleButtonGroup, Toolbar | Cambio inmediato de estado al pulsar y soltar. |
+| Avatar, AvatarGroup, Badge, Breadcrumb, Card, Checkbox, Chip, DetailList, Divider, EmptyState, FormField, MeterGroup, Nav, Pagination, ProgressBar, RadioGroup, Rating, StatsCard, Timeline | Sin transición programada en el componente. Esto no cubre efectos propios del sistema al cargar imágenes ni desplazamientos nativos. |
+
+### Qué cambió
+
+La opacidad de Button usaba la curva predeterminada de Animated. El compilador de estilos de Angular Native resuelve la transición sin curva explícita como `cubic-bezier(0.25, 0.1, 0.25, 1)`. Se igualó la curva y se aplicó el cambio antes de pintar. El botón y las superficies comparten la lectura de movimiento reducido. Un aviso del sistema prevalece sobre una respuesta inicial que llegue tarde. La prueba de curva falló antes de corregirla y ahora cubre interrupción y movimiento reducido.
+
+En la fila de prueba se eliminó un contenedor que centraba indebidamente Button. IconButton reproduce su propio host Angular, que sigue la alineación del padre mientras el control interior se alinea al inicio. Se retiró el contenedor equivalente de Alert.
+
+### Cómo se midió
+
+Se sincronizaron los vídeos por el cambio de la banda azul o negra del mismo render que modifica las propiedades. El analizador usa las marcas de tiempo originales y normaliza la anchura a 411 muestras en Android y 402 en iOS. Las distancias entre las bandas de color aíslan las alturas de las tres superficies. El canal rojo muestrea la opacidad del botón sobre el fondo claro. Cada secuencia abre, cierra, invierte dos veces la dirección a intervalos programados de 85 ms, vuelve a cerrar y repite con duración cero. Al final se mantiene pulsado el botón durante 550 ms con ADB o XCTest.
+
+Las cifras son milisegundos desde la marca hasta la primera muestra que se mantiene dentro de dos puntos del destino (tres niveles de rojo para Button). No son las duraciones configuradas en el código. Las parejas indican apertura y cierre de la primera transición completa. En Button indican deshabilitar y habilitar.
+
+| Plataforma y biblioteca | Fotogramas útiles | Accordion | Panel | Alert | Button |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Android Angular | 439 | 202 / 111 | 202 / 178 | 249 / 145 | 119 / 111 |
+| Android React | 435 | 182 / 119 | 251 / 208 | 209 / 189 | 142 / 85 |
+| iOS Angular | 398 | 150 / 133 | 170 / 150 | 170 / 150 | 116 / 133 |
+| iOS React | 407 | 153 / 124 | 170 / 140 | 170 / 140 | 120 / 124 |
+
+La mayor separación en esta tabla es de 49 ms en Android al abrir Panel y de 10 ms en iOS. Los intervalos entre muestras durante los primeros 320 ms alcanzaron 40 ms en Android y 22 ms en iOS. El registro mide capturas del emulador y simulador y puede incluir demoras de medición, planificación y codificación. No demuestra sincronía fotograma a fotograma.
+
+- Las dos inversiones produjeron estados intermedios y la reapertura alcanzó la altura de destino. Al cerrar de nuevo se recuperó la altura mínima. No hubo inversiones inesperadas mayores de tres unidades en las alturas ni en el botón en las fases 1 a 8. Ninguna muestra mostró en blanco el cuerpo negro de Panel con más de 40 puntos desplegados. Esto no descarta defectos más breves que el muestreo.
+- La flecha giró y volvió a su orientación de reposo. El último cambio de la región de la flecha por encima de 0,4 niveles medios de rojo se registró a 154 / 145 ms en Angular y 209 / 189 ms en React para Android. En iOS fue a 170 / 165 ms y 170 / 157 ms respectivamente. El ángulo no se estimó a partir de los píxeles.
+- En la pulsación larga se alcanzó el mismo nivel de rojo en ambas implementaciones (48 en Android y 46 en iOS), compatible con la opacidad 0,8 sobre el fondo. Al soltar volvió a cero. La opacidad en estado deshabilitado es 0,45. Las pruebas unitarias comprueban también la cancelación al soltar antes de completar la transición.
+- Switch conservó la animación propia del sistema. Con el mismo umbral, el último cambio detectado al activarlo y desactivarlo en Android se produjo a 265 / 281 ms en Angular y 281 / 250 ms en React. En iOS fue a 500 / 350 ms y 436 / 355 ms. El token de duración cero de la biblioteca no detiene la animación nativa del interruptor.
+
+### Indicadores de carga y movimiento reducido
+
+Se midió el cambio absoluto medio del canal rojo entre fotogramas en zonas fijas de Spinner, Button e IconButton, en ese orden, entre 500 y 4000 ms después de reactivar la carga. Las muestras se tomaron a la frecuencia variable de cada vídeo. Es una medida de actividad, no de velocidad.
+
+| Plataforma | Angular | React |
+| --- | --- | --- |
+| Android | 2,20 · 0,35 · 0,42 | 2,19 · 0,35 · 0,41 |
+| iOS | 3,39 · 1,09 · 0,64 | 3,33 · 1,08 · 0,63 |
+
+Al detener la carga, los tres valores quedaron a cero en ambas plataformas con los ajustes normales. Tras reactivarla se compararon ventanas de 19 × 19 muestras entre pares de fotogramas separados entre 300 y 1700 ms, agrupados en intervalos de 50 ms. En los tres indicadores de ambas bibliotecas las dos coincidencias más próximas se agruparon en 1450 y 1500 ms en Android y en 800 y 1600 ms en iOS. Las coincidencias no determinan por sí solas el periodo exacto de rotación. En capturas PNG de la escena estabilizada, todas las diferencias entre bibliotecas dentro de la franja de 68 a 760 puntos quedaron dentro de los tres indicadores activos.
+
+Con duración cero no hubo alturas ni opacidades intermedias en los puntos medidos. Se repitió la escena con movimiento reducido del sistema (Android con las tres escalas a cero e iOS con ReduceMotionEnabled). En Android se analizaron 35 fotogramas de Angular y 33 de React. En iOS fueron 355 y 353. Se observaron cambios directos de estado, con hasta 43 ms entre la marca y la primera apertura completa. En Android los indicadores dejaron de girar. En iOS los indicadores y el interruptor conservaron actividad en ambas implementaciones. No se forzó su parada desde la biblioteca.
+
+### Repetir la medición temporal
+
+1. Seguir la preparación del laboratorio anterior. En la candidata de React copiar `tests/native/timing.jsx` como `.candidate/index.jsx`. Para Angular ejecutar `node tests/native/reference.cjs` y copiar `tests/native/angular/timing.ts` como `.candidate/main.ts`. En ambos casos copiar `tests/native/timeline.ts` a `.candidate/timeline.ts` antes de compilar la aplicación Release. Alternar las dos implementaciones en la misma candidata.
+2. En un emulador Pixel 6 API 35 con densidad 420, iniciar `adb -s "$ANDROID_SERIAL" shell screenrecord --time-limit 12 --size 720x1600 --bit-rate 10M /data/local/tmp/timing.mp4` antes de lanzar la aplicación en frío. Usar el número de serie del emulador en cada comando. Tras el arranque esperar 8,3 s y ejecutar `adb -s "$ANDROID_SERIAL" shell input swipe 500 485 500 485 550`. Recuperar el vídeo mediante `adb -s "$ANDROID_SERIAL" pull`.
+3. En el simulador iPhone 17 iOS 27.3 iniciar `xcrun simctl io "$SIM_ID" recordVideo --codec=h264 timing.mp4` antes de ejecutar XCTest con `-only-testing:ParityTests/ParityTests/testTiming`. Detener la grabación con SIGINT. Para el pase de movimiento reducido en iOS se lanzó la app con simctl sin repetir la pulsación larga.
+4. Ejecutar `node tests/native/measure.cjs timing.mp4 android` o sustituir el último argumento por `ios`. Requiere ffmpeg y ffprobe. La salida JSON resume las diez fases. Los valores nulos indican que no hubo una muestra válida en esa ventana. Las regiones están ajustadas a esos dispositivos y al tamaño de texto predeterminado. Conservar el informe de texto y retirar vídeos, capturas y candidatos temporales.
+
+Se inventariaron las 29 entradas y se grabaron las siete con transición o control animado. Theme se usó como proveedor. Las pulsaciones inmediatas de los grupos y Toolbar se cubren con el recorrido base y sus pruebas de estado. No se realizó una prueba física ni una sesión manual con lector de pantalla.
+
+La verificación final usó ocho grabaciones con 2455 fotogramas útiles en total. Pasaron 29 pruebas unitarias, compilación TypeScript, consumo TSX desde el paquete físico e instalación limpia con dependencias pares estrictas. Se verificaron los 79 archivos del tarball y el SHA-512 coincidió con el del candidato final grabado.

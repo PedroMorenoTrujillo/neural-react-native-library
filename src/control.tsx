@@ -1,9 +1,10 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useLayoutEffect } from 'react';
 import {
   Pressable,
   type PressableProps,
   type LayoutChangeEvent,
   Animated,
+  Easing,
   AccessibilityInfo,
 } from 'react-native';
 import { useNeuHaptics, type NeuHapticFeedback } from './haptics';
@@ -46,31 +47,41 @@ export function Action({
     />
   );
 }
-export function useButtonOpacity(disabled: boolean, duration: number) {
-  const [held, setHeld] = useState(false);
+export function useReducedMotion() {
   const [reduced, setReduced] = useState(false);
-  const opacity = useRef(new Animated.Value(disabled ? 0.45 : 1)).current;
   useEffect(() => {
-    let alive = true;
+    let pending = true;
+    const sub = AccessibilityInfo.addEventListener('reduceMotionChanged', (value) => {
+      pending = false;
+      setReduced(value);
+    });
     AccessibilityInfo.isReduceMotionEnabled()
-      .then((v) => {
-        if (alive) setReduced(v);
+      .then((value) => {
+        if (pending) setReduced(value);
       })
       .catch(() => {});
-    const sub = AccessibilityInfo.addEventListener('reduceMotionChanged', setReduced);
     return () => {
-      alive = false;
+      pending = false;
       sub.remove();
     };
   }, []);
-  useEffect(() => {
+  return reduced;
+}
+
+// Default CSS transition timing in Angular Native's mobile renderer.
+const ease = Easing.bezier(0.25, 0.1, 0.25, 1);
+export function useButtonOpacity(disabled: boolean, duration: number) {
+  const [held, setHeld] = useState(false);
+  const reduced = useReducedMotion();
+  const opacity = useRef(new Animated.Value(disabled ? 0.45 : 1)).current;
+  useLayoutEffect(() => {
     if (disabled) setHeld(false);
     const toValue = disabled ? 0.45 : held ? 0.8 : 1;
     if (reduced || duration <= 0) {
       opacity.setValue(toValue);
       return;
     }
-    const a = Animated.timing(opacity, { toValue, duration, useNativeDriver: true });
+    const a = Animated.timing(opacity, { toValue, duration, easing: ease, useNativeDriver: true });
     a.start();
     return () => a.stop();
   }, [disabled, held, opacity, duration, reduced]);

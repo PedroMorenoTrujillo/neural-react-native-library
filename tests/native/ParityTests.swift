@@ -22,6 +22,17 @@ final class ParityTests: XCTestCase {
         shot.lifetime = .keepAlways
         add(shot)
     }
+    // Only run against the timing entry point. Keep system gestures out of the scripted steps.
+    func testTiming() {
+        continueAfterFailure = false
+        app.launch()
+        check("Acción")
+        Thread.sleep(forTimeInterval: 8)
+        let button = element("Acción")
+        XCTAssertTrue(button.isEnabled)
+        button.press(forDuration: 0.55)
+        Thread.sleep(forTimeInterval: 0.4)
+    }
     func testCollapse() {
         continueAfterFailure = false
         app.launch()

@@ -1,13 +1,7 @@
-import {
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type ComponentRef,
-  type ReactNode,
-} from 'react';
-import { AccessibilityInfo, Animated, Easing, TextInput, View } from 'react-native';
+import { useLayoutEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
+import { Animated, Easing, TextInput, View } from 'react-native';
 import { NEU_LIGHT_TOKENS } from './foundation';
+import { useReducedMotion } from './control';
 import { useNeuTheme } from './theme';
 
 export function motionDuration(configured: number, entering: boolean) {
@@ -16,24 +10,8 @@ export function motionDuration(configured: number, entering: boolean) {
 }
 
 function useDuration(open: boolean) {
-  const [reduced, setReduced] = useState(false);
+  const reduced = useReducedMotion();
   const theme = useNeuTheme();
-  useEffect(() => {
-    let pending = true;
-    const sub = AccessibilityInfo.addEventListener('reduceMotionChanged', (value) => {
-      pending = false;
-      setReduced(value);
-    });
-    AccessibilityInfo.isReduceMotionEnabled()
-      .then((value) => {
-        if (pending) setReduced(value);
-      })
-      .catch(() => {});
-    return () => {
-      pending = false;
-      sub.remove();
-    };
-  }, []);
   return reduced ? 0 : motionDuration(theme?.duration ?? NEU_LIGHT_TOKENS.duration, open);
 }
 

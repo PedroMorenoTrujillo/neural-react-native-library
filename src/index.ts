@@ -16,3 +16,7 @@ export * from './button';
 export * from './icon-button';
 export * from './empty-state';
 export * from './chip';
+export * from './checkbox';
+export * from './radio';
+export * from './switch';
+export * from './rating';

@@ -355,3 +355,60 @@ test('haptics are opt-in, throttled and isolated from driver failures', () => {
   );
   assert.equal(new ui.NeuHaptics(ui.nativeHapticsDriver(null)).available, false);
 });
+
+test('checkbox and switch guard changes, preserve touch order and expose errors', async (t) => {
+  for (const C of [ui.NeuCheckbox, ui.NeuSwitch]) {
+    const s = scene(t),
+      events = [],
+      props = {
+        label: 'Accept',
+        error: 'Required',
+        invalid: true,
+        onTouch: () => events.push('touch'),
+        onCheckedChange: (v) => events.push(v),
+      };
+    const tap = () =>
+      s.fire(s.by('Accept'), C === ui.NeuSwitch ? 'onValueChange' : 'onPress', true);
+    for (const guard of ['readonly', 'disabled']) {
+      await s.render(C, { ...props, [guard]: true });
+      await tap();
+    }
+    await s.render(C, props);
+    await tap();
+    assert.deepEqual(events, [true, 'touch']);
+    assert.equal(s.by('Accept').props.accessibilityHint, 'Required');
+    assert.equal(s.all('Text').at(-1).props.accessibilityRole, 'alert');
+    if (C === ui.NeuSwitch)
+      assert.deepEqual(s.by('Accept').props.trackColor, {
+        true: light.danger,
+        false: light.danger,
+      });
+  }
+});
+test('radio emits touch on repeated selection, changes once, skips disabled rows', async (t) => {
+  const s = scene(t),
+    events = [];
+  await s.render(ui.NeuRadioGroup, {
+    label: 'Radio',
+    options: items,
+    onValueChange: (v) => events.push(v),
+    onTouch: () => events.push('touch'),
+  });
+  for (const label of ['Alpha', 'Alpha', 'Beta']) await s.fire(s.by(label));
+  assert.equal(s.by('Alpha').props.accessibilityState.checked, true);
+  assert.deepEqual(events, ['a', 'touch', 'touch']);
+});
+test('rating caps stars, selects one, clears and respects readonly', async (t) => {
+  const s = scene(t),
+    events = [],
+    props = { label: 'Score', max: 30, onValueChange: (v) => events.push(v) };
+  await s.render(ui.NeuRating, props);
+  assert.equal(s.all('SvgXml').length, 10);
+  await s.fire(s.by('3 / 10'));
+  assert.equal(s.by('3 / 10').props.accessibilityState.checked, true);
+  assert.match(s.all('SvgXml')[1].props.xml, /fill="currentColor"/);
+  await s.fire(s.by('Clear rating'));
+  await s.render(ui.NeuRating, { ...props, readonly: true, max: NaN });
+  await s.fire(s.by('1 / 1'));
+  assert.deepEqual(events, [3, 0]);
+});

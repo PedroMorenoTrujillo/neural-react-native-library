@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.tgz
+.candidate/
+.expo/
+.native-run/
+*.log
+.DS_Store

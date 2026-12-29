@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Neural parity",
+    "slug": "neural-parity",
+    "scheme": "neuralparity",
+    "ios": {
+      "bundleIdentifier": "dev.neural.parity"
+    },
+    "android": {
+      "package": "dev.neural.parity"
+    }
+  }
+}

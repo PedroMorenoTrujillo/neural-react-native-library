@@ -1,0 +1,62 @@
+{
+  "name": "@neural-ui/react-native",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Neural UI for React Native",
+  "license": "UNLICENSED",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./badge": {
+      "types": "./dist/badge.d.ts",
+      "default": "./dist/badge.js"
+    },
+    "./divider": {
+      "types": "./dist/divider.d.ts",
+      "default": "./dist/divider.js"
+    },
+    "./progress-bar": {
+      "types": "./dist/progress-bar.d.ts",
+      "default": "./dist/progress-bar.js"
+    },
+    "./spinner": {
+      "types": "./dist/spinner.d.ts",
+      "default": "./dist/spinner.js"
+    },
+    "./theme": {
+      "types": "./dist/theme.d.ts",
+      "default": "./dist/theme.js"
+    },
+    "./foundation": {
+      "types": "./dist/foundation.d.ts",
+      "default": "./dist/foundation.js"
+    }
+  },
+  "files": [
+    "dist",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test tests/*.test.cjs"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1",
+    "react-native": "^0.88.2"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "react": "19.3.1",
+    "react-native": "0.88.2",
+    "test-renderer": "1.3.4",
+    "typescript": "6.0.3",
+    "expo": "58.1.2",
+    "@babel/core": "7.29.7"
+  }
+}

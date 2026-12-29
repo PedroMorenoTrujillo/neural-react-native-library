@@ -2345,3 +2345,16 @@ test('web sheet and sidebar take focus on the named close action instead of the 
     assert.equal(opened, 1);
   }
 });
+
+test('web numeric input can shrink between actions and the tabs strip uses intrinsic width', async (t) => {
+  const { Platform } = require('react-native');
+  Platform.OS = 'web';
+  t.after(() => {
+    Platform.OS = 'ios';
+  });
+  const s = scene(t);
+  await s.render(ui.NeuNumberInput, { label: 'Quantity' });
+  assert.equal(s.all('TextInput')[0].props.style.minWidth, 0);
+  await s.render(ui.NeuTabs, { tabs: items, label: 'Workspace' });
+  assert.equal(s.all('ScrollView')[0].props.contentContainerStyle.flexGrow, 0);
+});

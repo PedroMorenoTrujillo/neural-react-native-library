@@ -79,7 +79,7 @@ export function NeuNumberInput({
           accessibilityState={{ disabled: off }}
           keyboardType="decimal-pad"
           editable={!off}
-          style={{ ...s.control, flex: 1 }}
+          style={{ ...s.control, flex: 1, minWidth: 0 }}
           value={current ? draft.text : String(value)}
           onChangeText={enter}
           onBlur={() => {

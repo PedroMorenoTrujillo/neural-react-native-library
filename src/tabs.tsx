@@ -1,5 +1,5 @@
 import { createContext, useContext, useLayoutEffect, useRef, type ReactNode } from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { Platform, ScrollView, Text, View } from 'react-native';
 import { Action, useModel } from './control';
 import { type NeuOption, neuTonePalette } from './foundation';
 import { center, scroll, useMobile } from './styles';
@@ -61,7 +61,8 @@ export function NeuTabs({
       <View style={{ gap: 12 }}>
         <ScrollView
           horizontal
-          contentContainerStyle={{ flexGrow: 1 }}
+          // The Angular web renderer measures the horizontal strip at its intrinsic width.
+          contentContainerStyle={{ flexGrow: Platform.OS === 'web' ? 0 : 1 }}
           showsHorizontalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
           style={scroll}

@@ -45,7 +45,10 @@ export function Action({
         ...(props.focusable === false && { tabIndex: -1 as const }),
         'aria-checked': accessibilityState?.checked,
         'aria-expanded': accessibilityState?.expanded,
-        'aria-selected': accessibilityState?.selected,
+        // Button selection is a pressed state. Tabs and options support aria-selected.
+        ...(props.accessibilityRole === 'button'
+          ? { 'aria-pressed': accessibilityState?.selected }
+          : { 'aria-selected': accessibilityState?.selected }),
         'aria-busy': accessibilityState?.busy,
         'aria-valuetext': props.accessibilityValue?.text,
       })}

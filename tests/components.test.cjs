@@ -2438,3 +2438,20 @@ test('web excludes closed actions and decorative progress from the accessibility
   assert.equal(layer().inert, undefined);
   assert.equal(layer().accessibilityElementsHidden, true);
 });
+
+test('web reports a selected button as pressed and a selected tab as selected', async (t) => {
+  const { Platform } = require('react-native');
+  const { Action } = require('../dist/control');
+  Platform.OS = 'web';
+  t.after(() => { Platform.OS = 'ios'; });
+  const s = scene(t);
+  for (const selected of [true, false]) {
+    const props = { accessibilityLabel: 'Day', accessibilityState: { selected } };
+    await s.render(Action, { ...props, accessibilityRole: 'button' });
+    assert.equal(s.by('Day').props['aria-pressed'], selected);
+    assert.equal(s.by('Day').props['aria-selected'], undefined);
+    await s.render(Action, { ...props, accessibilityRole: 'tab' });
+    assert.equal(s.by('Day').props['aria-selected'], selected);
+    assert.equal(s.by('Day').props['aria-pressed'], undefined);
+  }
+});
